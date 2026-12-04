@@ -1,0 +1,301 @@
+{
+  "schema_version": "dialogue_experience_survey.v1",
+  "id": "f796a3e7c7fa48c9b9b83b785e847d96",
+  "answered_at": "2026-11-26T13:24:24",
+  "experience": {
+    "id": "d6f6c47dfdf84380bbecfd92b6396f0e",
+    "started_at": "2026-11-26T13:23:30",
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_nu",
+      "scene_id": "return_happy",
+      "scene_label": "楽しい気分で帰宅",
+      "created_at": "2026-11-26T13:10:44"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "楽しい気持ちを分かってもらえる感じ\n何々？と聞いてほしい",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_nu",
+        "scene_id": "return_happy",
+        "scene_label": "楽しい気分で帰宅",
+        "created_at": "2026-11-26T13:10:44"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "robot",
+          "intention": "帰宅した参加者を迎える",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0,
+            "reason": "既存の終了判定基準を使用し、追加の待ち時間は設けない。"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "type": "sentence",
+              "text": "おかえり。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.025,
+                "emphasis": 1.025,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "帰宅の挨拶",
+              "topic": "帰宅",
+              "discourse_group": "dg1",
+              "duration_sec": 0.5579375,
+              "audio": {
+                "key": "05f2ad48f996f69d29b0a857bc21e59f49e6c17437b43112f03ba1411c682611",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c2d1a2565e6c55a0a65c17d8",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.5579375
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "id": "f1",
+              "type": "face",
+              "start_sec": 0,
+              "duration_sec": 0.45,
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 1,
+                "priority": 5
+              },
+              "reason": "s1「おかえり」の帰宅挨拶に、ほんの微かな柔らかさを添える既存表情と時刻を維持。音声全体の実測長は0.5579375秒。対象語句の区間は発話開始基準で0.00〜0.40秒と推定し、前倒し0.00秒、余韻0.05秒として0.00〜0.45秒に配置する。冒頭の語句のため開始を負時刻へ前倒しせず、末尾約0.108秒を自動復帰の余地として残す。単語時刻は未計測であり、厳密な同期を保証するものではない。"
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "speaker": "user",
+          "text": "ただいま！今日、すごく楽しいことがあったんだ。"
+        },
+        {
+          "id": "t3",
+          "speaker": "robot",
+          "intention": "楽しかった出来事の続きを知りたい気持ちを伝える",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0,
+            "reason": "既存の終了判定基準を使用し、追加の待ち時間は設けない。"
+          },
+          "segments": [
+            {
+              "id": "s2",
+              "type": "sentence",
+              "text": "何々？",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.05,
+                "emphasis": 1.1,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "関心を示して続きを促す問いかけ",
+              "topic": "外出中の楽しい出来事",
+              "discourse_group": "dg2",
+              "duration_sec": 0.6373125,
+              "audio": {
+                "key": "bd1a53df019f8b6b04ba87e14f844f5cc53396cb31fd9a4c737b52f2efdfabd8",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "95541ea1a505336aa8aaa2a8",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.6373125
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "id": "f2",
+              "type": "face",
+              "start_sec": 0,
+              "duration_sec": 0.5,
+              "face": {
+                "type": "emotion",
+                "emotion": "PositiveSurprise",
+                "level": 1,
+                "priority": 5
+              },
+              "reason": "s2「何々？」で、出来事を聞く前の前向きな関心を表す既存表情と時刻を維持。音声全体の実測長は0.6373125秒。対象語句の区間は発話開始基準で0.00〜0.45秒と推定し、前倒し0.00秒、余韻0.05秒として0.00〜0.50秒に配置する。冒頭から問いかけのまとまりに合わせ、末尾約0.137秒を自動復帰の余地として残す。単語時刻は未計測であり、厳密な同期を保証するものではない。"
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "speaker": "user",
+          "text": "友達とカフェに行ったら、ラテの泡が口について、ひげみたいになってね。二人で笑いが止まらなくなって、写真まで撮ったんだ。"
+        },
+        {
+          "id": "t5",
+          "speaker": "robot",
+          "intention": "写真に残った出来事に即して、参加者の楽しさを受け止める",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0,
+            "reason": "既存の終了判定基準を使用し、追加の待ち時間は設けない。"
+          },
+          "segments": [
+            {
+              "id": "s3",
+              "type": "sentence",
+              "text": "その写真、見返すたびにまた笑っちゃいそうだね。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.04,
+                "emphasis": 1.08,
+                "joy": 0.5,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "具体的な出来事に即した楽しさの受け止め",
+              "topic": "友達と笑って撮った写真",
+              "discourse_group": "dg3",
+              "duration_sec": 3.5575625,
+              "audio": {
+                "key": "77b1d7abf2506a806e48d8af66883397ae470c02a1a85456d753a9bb8f9f776d",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "5a414bed48611a1687bf0cd6",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.5575625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "id": "f3",
+              "type": "face",
+              "start_sec": 0,
+              "duration_sec": 3.15,
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 2,
+                "priority": 5
+              },
+              "reason": "s3は全体が写真に残った楽しさを受け止める一つのまとまりであり、途中で切り替えず既存のAffiliativeSmile level 2と時刻を維持する。音声全体の実測長は3.5575625秒。中心となる対象語句「見返すたびにまた笑っちゃいそう」の区間は発話開始基準で0.70〜2.90秒と推定。前倒し0.70秒で写真への言及から表情を開始し、余韻0.25秒を含む0.00〜3.15秒に配置する。末尾約0.408秒を基本表情への自動復帰の余地として残し、復帰イベントや末尾pauseは加えない。単語時刻は未計測であり、厳密な同期を保証するものではない。"
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "speaker": "user",
+          "text": "そうなの。友達も「今日いちばんの写真」って言ってた！"
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "questions": [
+    {
+      "id": "request_match",
+      "text": "1. 要望通りに修正されていましたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く要望通りではない",
+      "high_label": "非常に要望通りだった"
+    },
+    {
+      "id": "liking",
+      "text": "2. 今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好みではない",
+      "high_label": "非常に好み"
+    },
+    {
+      "id": "naturalness",
+      "text": "3. 会話はどのくらい自然でしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に不自然",
+      "high_label": "非常に自然"
+    },
+    {
+      "id": "impression",
+      "text": "4. ロボットの総合的な印象はいかがでしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に悪い",
+      "high_label": "非常に良い"
+    }
+  ],
+  "answers": {
+    "request_match": {
+      "score": 2,
+      "reason": ""
+    },
+    "liking": {
+      "score": 2,
+      "reason": ""
+    },
+    "naturalness": {
+      "score": 1,
+      "reason": ""
+    },
+    "impression": {
+      "score": 2,
+      "reason": ""
+    }
+  }
+}

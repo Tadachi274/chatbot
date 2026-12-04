@@ -1,0 +1,290 @@
+{
+  "schema_version": "dialogue_experience_survey.v1",
+  "id": "76833aab183d4acaa4f559593199eca5",
+  "answered_at": "2026-11-26T13:38:08",
+  "experience": {
+    "id": "759c515b6e384a1d9b5b0d8047cbc3dc",
+    "started_at": "2026-11-26T13:36:24",
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_nu",
+      "scene_id": "busy_housework",
+      "scene_label": "家事で忙しい夕方",
+      "created_at": "2026-11-26T13:33:05"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_nu",
+        "scene_id": "busy_housework",
+        "scene_label": "家事で忙しい夕方",
+        "created_at": "2026-11-26T13:33:05"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "r1",
+          "speaker": "robot",
+          "intention": "家事が重なる状況に対し、夕食を優先する選択肢を短く提案する",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。追加待ちは既存の0秒を維持し、不要な待ちを足さない。"
+          },
+          "segments": [
+            {
+              "id": "r1_s1",
+              "type": "sentence",
+              "text": "洗濯物を畳むのは後にして、先に夕飯を進めませんか？",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.12,
+                "pitch": 1.02,
+                "emphasis": 1.1,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "家事の優先順位の提案",
+              "topic": "夕食準備と洗濯物を畳む順序",
+              "discourse_group": "dg1",
+              "duration_sec": 4.3736875,
+              "audio": {
+                "key": "855fb01f9f25f5c93c3f08800dcdad81957a576d945a3bd7781028f209983b3b",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "efebf3decd23986e3fa93a89",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.3736875
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u1",
+          "speaker": "user",
+          "text": "そうだね。今、野菜を切ってるけど、テーブルの片付けも残ってる。"
+        },
+        {
+          "id": "r2",
+          "speaker": "robot",
+          "intention": "残っている片付けを受け止め、今必要な範囲に絞る提案をする",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+          },
+          "segments": [
+            {
+              "id": "r2_s1",
+              "type": "sentence",
+              "text": "片付けもあるんですね。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.12,
+                "pitch": 1.03,
+                "emphasis": 1.05,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "状況の受け止め",
+              "topic": "テーブルの片付け",
+              "discourse_group": "dg2",
+              "duration_sec": 1.2853125,
+              "audio": {
+                "key": "362e223e6786e30bfeb2b46d04d0a5c4fac4949185b1e9722c6476fb3e6f53e5",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "460f963b835eba6d7d94a6ba",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.2853125
+              }
+            },
+            {
+              "id": "r2_s1_audio_gap_r2_s2",
+              "type": "pause",
+              "duration_sec": 0.28
+            },
+            {
+              "id": "r2_s2",
+              "type": "sentence",
+              "text": "今は食べる場所だけ空けておきましょう。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.12,
+                "pitch": 1.02,
+                "emphasis": 1.1,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "作業範囲を絞る提案",
+              "topic": "テーブルの片付け",
+              "discourse_group": "dg3",
+              "duration_sec": 2.528375,
+              "audio": {
+                "key": "e3c0aaab494cc019ef0f955750efbeccfbbbd48dfc8486fbdafc55188ad4f5c6",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "e3905d86be30db5a851d79be",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.528375
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u2",
+          "speaker": "user",
+          "text": "それならできそう。洗濯物は食後でいいかな？"
+        },
+        {
+          "id": "r3",
+          "speaker": "robot",
+          "intention": "洗濯物を後回しにする判断に簡潔に答え、負担を増やさない",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+          },
+          "segments": [
+            {
+              "id": "r3_s1",
+              "type": "sentence",
+              "text": "はい、乾いているので、畳むのは食後で大丈夫です。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.12,
+                "pitch": 1.0,
+                "emphasis": 1.08,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "判断への回答と安心の提供",
+              "topic": "洗濯物を畳む時期",
+              "discourse_group": "dg4",
+              "duration_sec": 3.42975,
+              "audio": {
+                "key": "5b5cee0a10fdd116badd06b8a1155b37e011592d57153b2eb0afdb55f5f9c153",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "525ec2d49fba32747ec3be82",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.42975
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u3",
+          "speaker": "user",
+          "text": "じゃあ、先に炒め物を仕上げるね。"
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "questions": [
+    {
+      "id": "request_match",
+      "text": "1. 要望通りに修正されていましたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く要望通りではない",
+      "high_label": "非常に要望通りだった"
+    },
+    {
+      "id": "liking",
+      "text": "2. 今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好みではない",
+      "high_label": "非常に好み"
+    },
+    {
+      "id": "impression",
+      "text": "3. ロボットの総合的な印象はいかがでしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に悪い",
+      "high_label": "非常に良い"
+    },
+    {
+      "id": "naturalness",
+      "text": "4. 会話はどのくらい自然でしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に不自然",
+      "high_label": "非常に自然"
+    }
+  ],
+  "answers": {
+    "request_match": {
+      "score": 6,
+      "reason": ""
+    },
+    "liking": {
+      "score": 5,
+      "reason": ""
+    },
+    "impression": {
+      "score": 5,
+      "reason": ""
+    },
+    "naturalness": {
+      "score": 5,
+      "reason": ""
+    }
+  }
+}

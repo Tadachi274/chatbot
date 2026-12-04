@@ -1,0 +1,415 @@
+{
+  "schema_version": "dialogue_experience_survey.v1",
+  "id": "9617b257cfdf499dad4ac198b066ef74",
+  "answered_at": "2026-11-26T16:05:20",
+  "experience": {
+    "id": "6d4d1c7f906b4e1a9e3d96d504f423c6",
+    "started_at": "2026-11-26T15:58:05",
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_yn",
+      "scene_id": "return_happy",
+      "scene_label": "楽しい気分で帰宅",
+      "created_at": "2026-11-26T15:02:15"
+    },
+    "request_refs": [
+      0,
+      1,
+      2
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "ただいまと言った時の声や表情を読み取って、お帰りの挨拶の後に、今日何があったか興味を示すような発話や質問をし、対話を楽しませてほしい。話すことで楽しい気分の余韻を味わいたい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 1,
+        "request": "楽しい話の場面では声にもっと抑揚をつけ、声量も大きくして楽しい雰囲気を醸し出してほしい。\n少しまじめな感じで、こちらの楽しい体験の余韻を共有したい。笑ってほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 2,
+        "request": "あまり違いが判らなかったのと、表情が険しくて楽しく聞いている感じがしない。視線がこちらを向いていないし、途中で上のほうに移ったりして、やや違和感あり。\n声だけでなく、語尾などもカジュアルにすればよかった。です・ます調ではなくて。\n不自然というわけではないが、楽しい話をしているという前提では少しクールな感じを与えるので、もう少し楽しい、弾んだ感じが欲しい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0,
+        1,
+        2
+      ],
+      "project": {
+        "participant_id": "user_yn",
+        "scene_id": "return_happy",
+        "scene_label": "楽しい気分で帰宅",
+        "created_at": "2026-11-26T15:02:15"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "head_tracking": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "AffiliativeSmileOpenEyes",
+          "level": 2,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "u1",
+          "speaker": "user",
+          "text": "ただいま！"
+        },
+        {
+          "id": "r1",
+          "speaker": "robot",
+          "intention": "帰宅を迎え、声に表れた楽しそうな様子を受け止めて、今日の出来事へ関心を向ける。",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "今回の明示指示に従い、発話終了判定0.6秒、終了判定後の追加待ち0秒を維持する。発話内の意味境界の間とは区別し、末尾pauseは追加しない。"
+          },
+          "segments": [
+            {
+              "id": "r1_s1",
+              "type": "sentence",
+              "text": "おかえり！",
+              "communicative_function": "帰宅の挨拶",
+              "topic": "帰宅",
+              "discourse_group": "r1_g1",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.04,
+                "pitch": 1.08,
+                "emphasis": 1.26,
+                "joy": 0.6,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 0.5403125,
+              "audio": {
+                "key": "2007fd65932ba2a3a9fe00c718d8ddd47d199ecf8cae477cd74a8f4ef6d5787d",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "7bcd507494d1e596a6c96cdf",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.5403125
+              }
+            },
+            {
+              "id": "r1_s1_audio_gap_r1_s2",
+              "type": "pause",
+              "duration_sec": 0.5
+            },
+            {
+              "id": "r1_s2",
+              "type": "sentence",
+              "text": "声が弾んでて、楽しそうだね。",
+              "communicative_function": "楽しそうな様子の受け止め",
+              "topic": "帰宅時の様子",
+              "discourse_group": "r1_g2",
+              "voice": {
+                "volume": 1.45,
+                "rate": 1.02,
+                "pitch": 1.07,
+                "emphasis": 1.42,
+                "joy": 0.65,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 2.351375,
+              "audio": {
+                "key": "e1424f5419317850eb833ca997de83fbc0d02285ec81d769d7c8a209a565b19a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "cece50f107a38cd492f73e94",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.351375
+              }
+            },
+            {
+              "id": "r1_s2_audio_gap_r1_s3",
+              "type": "pause",
+              "duration_sec": 0.6
+            },
+            {
+              "id": "r1_s3",
+              "type": "sentence",
+              "text": "今日はどんなことがあったの？",
+              "communicative_function": "出来事への関心を示す問いかけ",
+              "topic": "今日の出来事",
+              "discourse_group": "r1_g3",
+              "voice": {
+                "volume": 1.36,
+                "rate": 1.04,
+                "pitch": 1.08,
+                "emphasis": 1.36,
+                "joy": 0.5,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 2.0895625,
+              "audio": {
+                "key": "88f288490aaa5234ec679a8b385227ebd1e334ebfb76b2e7a14569137d04e395",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "8505bd9922288190f00c3267",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.0895625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "id": "r1_face_welcome",
+              "type": "face",
+              "start_sec": 0.0,
+              "duration_sec": 5.83,
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "priority": 5
+              },
+              "reason": "計測済み音声と既存pauseから再照合し、配置を維持する。対象はr1_s1「おかえり！」、r1_s2「声が弾んでて、楽しそうだね。」、r1_s3「今日はどんなことがあったの？」。sentenceの実測区間は順に0〜0.5403125秒、1.0403125〜3.3916875秒、3.9916875〜6.08125秒。笑顔を合わせる中心的な語句区間は発話全体で0〜5.58秒と推定し、前倒し0秒、余韻0.25秒として0〜5.83秒を保持する。冒頭から歓迎を表し、受け止めと質問の境界でも笑顔を途切れさせない。末尾には0.25125秒の自動復帰の余地を残す。語句時刻は未計測の推定であり、厳密な同期や復帰完了を保証しない。表情担当が選んだ種類・レベルと過去の笑顔の継続条件は変更せず、復帰イベントや末尾pauseは追加しない。"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "speaker": "user",
+          "text": "友達と陶芸体験に行ってきたんだ。作ってる途中で、二人とも笑いが止まらなくなっちゃった。"
+        },
+        {
+          "id": "r2",
+          "speaker": "robot",
+          "intention": "陶芸中に笑い合ったという具体的な話を受け、印象的な場面を自然に語ってもらう。",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "今回の明示指示に従い、発話終了判定0.6秒、終了判定後の追加待ち0秒を維持する。利用者の複数文はmulti_sentence_user_turnの予定文間処理で扱い、そのために通常の終了判定を延長しない。"
+          },
+          "segments": [
+            {
+              "id": "r2_s1",
+              "type": "sentence",
+              "text": "器を作りながら、そんなに笑っちゃったんだね。",
+              "communicative_function": "語られた楽しい体験の受け止め",
+              "topic": "友達との陶芸体験",
+              "discourse_group": "r2_g1",
+              "voice": {
+                "volume": 1.48,
+                "rate": 1.03,
+                "pitch": 1.07,
+                "emphasis": 1.46,
+                "joy": 0.65,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 3.1144375,
+              "audio": {
+                "key": "a811e26a554f351e4c940cf818d47096891129c9aa72ebf0f63c3ca4d723900e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "7b400c60780a539cb31fe5dd",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.1144375
+              }
+            },
+            {
+              "id": "r2_s1_audio_gap_r2_s2",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "r2_s2",
+              "type": "sentence",
+              "text": "何がきっかけだったの？",
+              "communicative_function": "印象的な場面を引き出す問いかけ",
+              "topic": "陶芸中に笑ったきっかけ",
+              "discourse_group": "r2_g2",
+              "voice": {
+                "volume": 1.38,
+                "rate": 1.05,
+                "pitch": 1.08,
+                "emphasis": 1.4,
+                "joy": 0.55,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 1.46675,
+              "audio": {
+                "key": "873c7188f99311456d430eda71590be8000a952cee2af46237f56d3681a0e917",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "e447630f8ee8ec9642d7c9b2",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.46675
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "id": "r2_face_reception",
+              "type": "face",
+              "start_sec": 0.0,
+              "duration_sec": 4.88,
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmileOpenEyes",
+                "level": 3,
+                "priority": 5
+              },
+              "reason": "計測済み音声と既存pauseから再照合し、配置を維持する。対象はr2_s1「器を作りながら、そんなに笑っちゃったんだね。」とr2_s2「何がきっかけだったの？」。sentenceの実測区間は0〜3.1144375秒と3.6644375〜5.1311875秒。笑顔を合わせる中心的な語句区間は発話全体で0〜4.63秒と推定し、前倒し0秒、余韻0.25秒として0〜4.88秒を保持する。受け止めから質問へ切り替わる0.55秒の間にも笑顔をつなぎ、末尾には0.2511875秒の基本表情への自動復帰の余地を残す。語句時刻は未計測の推定であり、厳密な同期や復帰完了を保証しない。表情担当が今回選んだ明確な笑顔を維持し、過去の相対要望による強度の追加変更や復帰イベントは行わない。"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "speaker": "user",
+          "text": "友達のカップの持ち手が大きくなりすぎて、『これ、小さなバケツだね』って。そう言ったらもう、二人とも笑っちゃって、しばらく手が止まってた。"
+        },
+        {
+          "id": "r3",
+          "speaker": "robot",
+          "intention": "持ち手をバケツに見立てた面白さを拾い、質問を重ねずに楽しい場面の余韻を共有する。",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "今回の明示指示に従い、発話終了判定0.6秒、終了判定後の追加待ち0秒を維持する。利用者の複数文はmulti_sentence_user_turnの予定文間処理で扱う。余韻のための追加待ちやロボット発話末尾のpauseは設けない。"
+          },
+          "segments": [
+            {
+              "id": "r3_s1",
+              "type": "sentence",
+              "text": "カップなのに、小さなバケツって、なんだか笑っちゃうね。二人で笑って手が止まっちゃう様子、目に浮かぶよ。",
+              "communicative_function": "具体的な面白さを拾って余韻を共有する",
+              "topic": "バケツのようなカップを囲んで笑った場面",
+              "discourse_group": "r3_g1",
+              "voice": {
+                "volume": 1.46,
+                "rate": 1.0,
+                "pitch": 1.06,
+                "emphasis": 1.4,
+                "joy": 0.6,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 8.121875,
+              "audio": {
+                "key": "d91552effef72a5cf69c15b075e0b8da4a1f891519355b16591bf9f5a1c5427a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c4eda41158efc35098d69422",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 8.121875
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "id": "r3_face_shared_enjoyment",
+              "type": "face",
+              "start_sec": 0.0,
+              "duration_sec": 7.82,
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "priority": 5
+              },
+              "reason": "計測済み音声長8.121875秒と照合し、配置を維持する。対象はr3_s1「カップなのに、小さなバケツって、なんだか笑っちゃうね。二人で笑って手が止まっちゃう様子、目に浮かぶよ。」。笑顔を合わせる中心的な語句区間は0〜7.57秒と推定し、前倒し0秒、余韻0.25秒として0〜7.82秒を保持する。同じdiscourse_group内で面白さから余韻の共有まで笑顔をつなぎ、末尾には0.301875秒の基本表情への自動復帰の余地を残す。語句時刻は未計測の推定であり、厳密な同期や復帰完了を保証しない。表情の種類・レベルは変更せず、同一sentence内の句点で音声を分割したり無音を挿入したりしない。過去の楽しい余韻の共有を維持し、復帰イベントや末尾pauseは追加しない。"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "questions": [
+    {
+      "id": "request_match",
+      "text": "1. 要望通りに修正されていましたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く要望通りではない",
+      "high_label": "非常に要望通りだった"
+    },
+    {
+      "id": "liking",
+      "text": "2. 今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好みではない",
+      "high_label": "非常に好み"
+    },
+    {
+      "id": "naturalness",
+      "text": "3. 会話はどのくらい自然でしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に不自然",
+      "high_label": "非常に自然"
+    },
+    {
+      "id": "impression",
+      "text": "4. ロボットの総合的な印象はいかがでしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に悪い",
+      "high_label": "非常に良い"
+    }
+  ],
+  "answers": {
+    "request_match": {
+      "score": 6,
+      "reason": "声の感じと語尾の修正で、かなり良くなって、楽しそうに感じた。"
+    },
+    "liking": {
+      "score": 6,
+      "reason": "よいと思う。ただ、なぜ面白かったかこちらが説明した後に、もう一度内容確認するような発話はいらないと思う。不自然な感じがする。あはははと笑って反応するとか、そうなんだ、マジで？などのような短いフレーズを言って笑う、ぐらいで十分に思う。"
+    },
+    "naturalness": {
+      "score": 5,
+      "reason": "話し方は自然な感じがしたが、話す内容に関しては、２で答えた部分が不自然。"
+    },
+    "impression": {
+      "score": 5,
+      "reason": "表情、視線が一緒に楽しがってくれている印象を受けないので残念。"
+    }
+  }
+}

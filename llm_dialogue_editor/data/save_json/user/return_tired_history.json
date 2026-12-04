@@ -1,0 +1,370 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user",
+  "scene_id": "return_tired",
+  "entries": [
+    {
+      "id": "revision_20261126_130422",
+      "user_request": "",
+      "request_analysis": {
+        "enabled": false,
+        "status": "要望未指定"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "研究者用の基準となる初期対話を、標準の話し方で作成してください。ロボットとユーザーが交互に話す3ラリー、計6ターンとし、ロボットから開始してください。背景情報は変更せず、夕方、外出先から自宅に帰ったユーザーをロボットが迎え、帰宅時の挨拶を交わし、外出や身体的な疲れについて少し話す内容にしてください。必要ならこの後の過ごし方にも触れてかまいません。ロボットはユーザーが今帰宅し、疲れていることを既に知っています。悲しい出来事があった設定にはしないでください。会話成立に必要な具体的内容は背景と矛盾しない範囲で仮定し、情報不足を埋めるだけの確認ラリーは入れないでください。補った内容は参加者について確認された事実として扱わないでください。疲労や例文から話し方の好み、方言、関係性を推測せず、共感の強調や特別な演出を加えないでください。問いかけの伝わりやすさに必要な場合に限り、AITalk用に文末の「？」を使用してください。発話内に異なる伝達目的や話題がある場合は、意味のまとまりを保ってsentenceを分け、機械的な細分化は避けてください。声質・表情・動作・タイミングには変更を依頼しません。"
+          }
+        ],
+        "reason": "参加者の話し方の要望と過去の継続要望はなく、要望分析も無効です。要望なしの研究者用基準会話では言葉担当だけを指定するという明示条件に従い、場面に沿った初期対話の作成のみを依頼します。疲労は会話上の事実として扱い、声質・表情・動作・タイミングの演出へ拡張しません。継続条件および上書きする条件はありません。",
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "return_tired",
+          "label": "疲れて帰宅",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "robot_known": "ユーザーが今帰宅し、疲れている。",
+          "example_user_lines": [
+            "ただいま。今日は疲れたわ。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "relationship": ""
+        },
+        "baseline_without_request": true,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "要望未指定"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ],
+          "summary": "夕方の帰宅場面で、挨拶から外出による身体的な疲れ、帰宅後の休憩へ進む標準的な初期対話を作成しました。ロボット開始の3ラリー・計6ターンです。買い物で歩いたこと、この後は外出せず休憩後に夕食をとることは会話用の仮定であり、参加者について確認された事実ではありません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        }
+      ],
+      "changes": [
+        {
+          "target_ids": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ],
+          "description": "空のturnsに交互の6ターンを追加しました。帰宅と疲労を知っている前提で進め、情報不足を埋めるだけの確認や、悲しい出来事の設定は追加していません。買い物、歩行による足の疲れ、以後の外出予定がないこと、休憩後の夕食は会話成立のための仮定です。"
+        },
+        {
+          "target_ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "description": "各sentenceに伝達目的・話題・まとまりのIDを付与しました。ねぎらいと休憩の提案は伝達目的が異なるため分割し、提案を問いかけとして伝えるs3にのみ「？」を付けました。"
+        },
+        {
+          "target_ids": [
+            "t1",
+            "t3",
+            "t5"
+          ],
+          "description": "新規発話に必要な声質と返答タイミングは基準値で初期化し、個別の演出や調整は行っていません。動作・表情イベントと明示的なpauseは追加せず、音声長は未計測のため記載していません。"
+        },
+        {
+          "target_ids": [],
+          "description": "既存の背景情報、履歴参照、プロジェクト情報、音声生成先・話者、基本表情を維持しました。継続要望はなく、上書きした過去条件もありません。疲労や例文から話し方の好み・方言・関係性を推測していません。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "return_tired",
+        "label": "疲れて帰宅",
+        "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+        "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+        "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+        "robot_known": "ユーザーが今帰宅し、疲れている。",
+        "example_user_lines": [
+          "ただいま。今日は疲れたわ。"
+        ]
+      },
+      "baseline_without_request": true,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T13:03:33"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T13:03:33"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "t1",
+            "speaker": "robot",
+            "intention": "帰宅したユーザーを迎える",
+            "response_timing": {},
+            "segments": [
+              {
+                "id": "s1",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "dg1",
+                "duration_sec": 0.9321875,
+                "audio": {
+                  "key": "245e58f52a41b4a6ff926eba0201f2f705828cacc9bca19be841124c4599748b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "170455a7236808e8a0a082c4",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9321875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "t2",
+            "speaker": "user",
+            "text": "ただいま。買い物であちこち歩いて、足が疲れた。"
+          },
+          {
+            "id": "t3",
+            "speaker": "robot",
+            "intention": "外出をねぎらい、休憩を提案する",
+            "response_timing": {},
+            "segments": [
+              {
+                "id": "s2",
+                "type": "sentence",
+                "text": "お疲れさまでした。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "ねぎらい",
+                "topic": "外出による疲労",
+                "discourse_group": "dg2",
+                "duration_sec": 1.1526875,
+                "audio": {
+                  "key": "83103dacbc48c41d875b40954b85a65b5ebfe346c83f7df99c2c1deb9f4b550c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "1681cb199467438c6b4b6130",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1526875
+                }
+              },
+              {
+                "id": "s2_audio_gap_s3",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "s3",
+                "type": "sentence",
+                "text": "まずは座って、少し休んではどうですか？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "休憩の提案",
+                "topic": "帰宅後の休憩",
+                "discourse_group": "dg3",
+                "duration_sec": 3.087875,
+                "audio": {
+                  "key": "fca73712fd414ad1af72eab65f85534f6ee3c08369f67bb5bf2cc5dbdfc255ea",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "8eba7ff20dea98bd834576e7",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.087875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "t4",
+            "speaker": "user",
+            "text": "そうする。今日はもう外に出る用事もないし。"
+          },
+          {
+            "id": "t5",
+            "speaker": "robot",
+            "intention": "ユーザーが伝えた予定を受けて応答する",
+            "response_timing": {},
+            "segments": [
+              {
+                "id": "s4",
+                "type": "sentence",
+                "text": "それなら、このあとは家でゆっくり過ごせますね。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "予定を受けた応答",
+                "topic": "帰宅後の過ごし方",
+                "discourse_group": "dg4",
+                "duration_sec": 3.686875,
+                "audio": {
+                  "key": "39c2126309e8242101bd6e929fb4181bf7379f5dd1b6286a222b717713eea9ca",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b49587ba71faf53b3aa1ee03",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.686875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "t6",
+            "speaker": "user",
+            "text": "うん。少し休んだら、夕飯にするよ。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T13:04:22"
+    }
+  ]
+}

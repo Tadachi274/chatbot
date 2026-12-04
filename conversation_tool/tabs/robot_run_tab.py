@@ -113,6 +113,32 @@ class RobotRunTab(tk.Frame):
         except Exception:
             return 0.4
 
+
+    def next_staff_response_timing(self):
+        turns = self.prepared_dialogue or []
+        for turn in turns[self.run_index + 1:]:
+            if turn.get("role") == "staff":
+                return turn.get("response_timing") or {}
+        return {}
+
+
+    def current_turn_mic_silence_hold_sec(self):
+        timing = self.next_staff_response_timing()
+        try:
+            if timing.get("silence_hold_sec") is not None:
+                return float(timing.get("silence_hold_sec"))
+        except Exception:
+            pass
+        return self.current_mic_silence_hold_sec()
+
+
+    def current_turn_additional_delay_sec(self):
+        timing = self.next_staff_response_timing()
+        try:
+            return max(0.0, float(timing.get("additional_delay_sec", 0.0)))
+        except Exception:
+            return 0.0
+
     def ensure_tts_client(self):
         if self.tts_client is None:
             from ...robot_style_editor.clients.tts_client import TTSClient
@@ -212,15 +238,24 @@ class RobotRunTab(tk.Frame):
             ui.label(card, text=f"{idx + 1}. {role}", font="small", bg=bg, fg="muted").pack(
                 anchor="w", padx=ui.SPACING["card_x"], pady=(ui.SPACING["small_gap"], 0)
             )
-            ui.label(
+            text_label = ui.label(
                 card,
                 text=turn.get("text", ""),
-                font="section_title" if is_current else "body",
+                font=self.lyric_text_font(turn, is_current),
                 bg=bg,
                 fg="text",
                 wraplength=980,
                 justify="left",
-            ).pack(anchor="w", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["small_gap"]))
+            )
+            text_label.pack(anchor="w", fill="x", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["small_gap"]))
+            card.bind(
+                "<Configure>",
+                lambda event, label=text_label: label.configure(wraplength=max(1, event.width - 2 * ui.SPACING["card_x"])),
+                add="+",
+            )
+
+    def lyric_text_font(self, turn, is_current):
+        return "section_title" if is_current else "body"
 
 
     def current_turns(self):
@@ -409,6 +444,7 @@ class RobotRunTab(tk.Frame):
         self.run_state = "running"
         self.run_index = 0
         self.face_event_generation = 0
+        self.send_current_default_face_once()
         self.start_default_face_keepalive()
         self.render_lyrics_view()
         self.advance_robot_run()
@@ -444,6 +480,8 @@ class RobotRunTab(tk.Frame):
         if turn.get("role") == "customer":
             self.send_customer_default_face_once(turn)
             if self.use_mic_detection_for_run():
+                if self.mic_panel is not None:
+                    self.mic_panel.silence_hold_sec = self.current_turn_mic_silence_hold_sec()
                 self.status_var.set("自分の発話待ちです")
                 if self.mic_panel is not None:
                     self.mic_panel.clear_pause()
@@ -469,6 +507,31 @@ class RobotRunTab(tk.Frame):
 
     def stop_default_face_keepalive(self):
         self.default_face_keepalive_generation += 1
+
+
+    def reset_face_to_neutral(self):
+        try:
+            robot = self.ensure_robot_client()
+            print("[FACE] ニュートラル: /emotion neutral 1 5 3000", flush=True)
+            robot.send("/smile end")
+            robot.send("/emotion neutral 1 5 3000")
+        except Exception as exc:
+            self.status_var.set(f"ニュートラル送信エラー: {exc}")
+
+
+    def send_current_default_face_once(self):
+        try:
+            turns = self.prepared_dialogue or []
+            if not turns:
+                return
+            turn = turns[min(self.run_index, len(turns) - 1)]
+            self.send_face_data(
+                turn.get("default_face") or default_face_data("ニュートラル"),
+                1100,
+                label="基本表情",
+            )
+        except Exception as exc:
+            self.status_var.set(f"基本表情送信エラー: {exc}")
 
 
     def default_face_keepalive_worker(self, generation):
@@ -519,17 +582,39 @@ class RobotRunTab(tk.Frame):
             return
         if self.mic_panel is not None:
             self.mic_panel.stop()
-        threading.Thread(target=self.customer_speech_end_worker, daemon=True).start()
+        threading.Thread(
+            target=self.customer_speech_end_worker,
+            args=(self.run_index, self.default_face_keepalive_generation),
+            daemon=True,
+        ).start()
 
 
-    def customer_speech_end_worker(self):
+    def customer_speech_end_worker(self, index, generation):
+        def active():
+            return (self.run_state == "running" and self.run_index == index
+                    and self.default_face_keepalive_generation == generation)
+
         try:
+            if not active():
+                return
+            self.apply_customer_end_behavior(active)
+            delay = self.current_turn_additional_delay_sec()
+            if delay > 0:
+                self.run_queue.put({"type": "status", "message": f"{delay:.1f}秒待ってからロボが話します"})
+                self.wake_run_queue()
+                time.sleep(delay)
+            if not active():
+                return
             self.run_index += 1
             self.run_queue.put({"type": "advance"})
             self.wake_run_queue()
         except Exception as exc:
-            self.run_queue.put({"type": "error", "message": str(exc)})
-            self.wake_run_queue()
+            if active():
+                self.run_queue.put({"type": "error", "message": str(exc)})
+                self.wake_run_queue()
+
+    def apply_customer_end_behavior(self, active):
+        pass
 
 
     def play_staff_turn_worker(self, turn):
@@ -545,12 +630,21 @@ class RobotRunTab(tk.Frame):
                     continue
                 self.play_prepared_segment(segment)
 
+            delay = self.post_robot_speech_listening_delay_sec()
+            if delay > 0:
+                time.sleep(delay)
+            if self.run_state != "running":
+                return
             self.run_index += 1
             self.run_queue.put({"type": "advance"})
             self.wake_run_queue()
         except Exception as exc:
             self.run_queue.put({"type": "error", "message": str(exc)})
             self.wake_run_queue()
+
+
+    def post_robot_speech_listening_delay_sec(self):
+        return 0.0
 
 
     def play_prepared_segment(self, segment):
@@ -665,7 +759,9 @@ class RobotRunTab(tk.Frame):
             return
         if command.get("type") == "emotion":
             emotion = command.get("emotion", "neutral")
-            if emotion not in SMILE_COMPATIBLE_EMOTIONS:
+            smile_overlay = face.get("smile_overlay", {})
+            use_smile_overlay = bool(smile_overlay.get("enabled", False))
+            if not use_smile_overlay and emotion not in SMILE_COMPATIBLE_EMOTIONS:
                 print("[FACE] smile end: /smile end", flush=True)
                 robot.send("/smile end")
             if command.get("emotion") == "neutral":
@@ -676,6 +772,13 @@ class RobotRunTab(tk.Frame):
                 command_text = f"/emotion {emotion} {level} {priority} {keeptime}"
             print(f"[FACE] {face_label}: {command_text}", flush=True)
             robot.send(command_text)
+            if use_smile_overlay:
+                level = int(smile_overlay.get("level", 3))
+                priority = int(smile_overlay.get("priority", 3))
+                smile_keeptime = int(keeptime)
+                smile_text = f"/smile start {level} {priority} {smile_keeptime}"
+                print(f"[FACE] {face_label} smile: {smile_text}", flush=True)
+                robot.send(smile_text)
             return
 
         axis_commands = face_axis_commands(face, keeptime=keeptime)
@@ -847,6 +950,8 @@ class RobotRunTab(tk.Frame):
                     self.start_prepared_robot_run()
             elif item.get("type") == "advance":
                 self.advance_robot_run()
+            elif item.get("type") == "status":
+                self.status_var.set(item.get("message", ""))
             elif item.get("type") == "error":
                 self.run_state = "stopped"
                 self.start_after_prepare = False

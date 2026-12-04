@@ -1,0 +1,587 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user_nu",
+  "scene_id": "repeat_schedule",
+  "entries": [
+    {
+      "id": "revision_20261126_135307",
+      "user_request": "何回同じこと言っても優しく教えてほしい\n普通の速さで親しい友達のように",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "何回同じこと言っても優しく教えてほしい\n普通の速さで親しい友達のように",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "初期対話を、自分→ロボットの順で交互に話す3ラリー、計6ターンで作成する。午後の自宅で、この後に人と会う予定の時間を尋ねて答え、短い別の会話を挟み、同じ予定の時間を再度尋ねて答える構成にする。会う相手や予定時刻など必要な情報は、明示された背景と矛盾しない会話用の仮定として補い、ロボットは既知とする。情報不足を埋める確認ラリーは入れない。背景情報の原文は変更せず、年齢や家族構成、不安・混乱を推測しない。親しい友達に話すような自然で親しみのある言葉遣いにし、聞き直されても時刻を省略せず優しく答える。繰り返しを責めたり、呆れたり、記憶力を評価したりする表現は避け、過剰な励ましや子ども扱いもしない。再回答は必要な繰り返しとして扱う。異なる伝達目的や話題の切り替わりに間が必要なら、意味のまとまりごとにsentenceを分ける。ロボットの問いかけに柔らかな疑問の語尾が必要な場合だけ、AITalk用に文末の「？」を用いる。"
+          },
+          {
+            "element": "voice",
+            "instruction": "選択済みのAITalk話者nozomi_emo_22_standardを維持する。普通の速さで、親しい友達のような親しみと優しさが伝わる話し方にする。再質問への回答でも、苛立ち、呆れ、責める響きや過度に言い聞かせる調子を出さない。優しさを表すために話速を遅くしない。同じ発話内に異なる伝達目的がある場合は、その意味に応じて自然な抑揚を付け、一律のトーンにまとめない。"
+          },
+          {
+            "element": "face",
+            "instruction": "各ロボット発話の内容に合わせ、親しい友達のような優しい受け答えに適した表情の種類・レベルを提供された対応表から選ぶ。再質問でも苛立ちや呆れを示さず、過剰な笑顔や心配の表情を場面だけから付加しない。細部の顔軸調整は行わない。「任せて」など引き受ける承諾が生成された場合はRewardSmile系ではなくWarmSmile level 2を使う。",
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・声質の確定後、TTSの実音声長に合わせて表情の開始・切り替えを配置する。普通の速さで親しい友達と話す自然な流れを保ち、優しさや再確認を理由に不要な長い待ちを追加しない。同じ意味のまとまり内の間は一貫させ、伝達目的や話題が切り替わる箇所では必要に応じて少し長い文間を設ける。ロボット発話末尾の間は設定しない。"
+          }
+        ],
+        "reason": "初期生成のため全体を対象とし、指定シーンに沿う3ラリーを新規作成する。優しく繰り返し答えることと親しい友達のような話し方を言葉・声・表情へ、普通の速さを声とタイミングへ反映する。継続要望および上書きする条件はない。再質問は自然な再確認として扱い、不安や認知状態を推測しない。動作の変更は必要ないため依頼せず、相手への視線は自動追従に任せる。要望分析は無効のため補足しない。",
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "repeat_schedule",
+          "label": "同じ予定をもう一度尋ねる",
+          "situation": "午後、自宅で過ごしており、この後に人と会う予定がある。",
+          "task": "予定の時間を尋ね、ロボットが答える。短い別の会話を挟み、同じ予定の時刻をもう一度尋ねて答える。例の年齢・相手との関係は、人物設定がない限り決めつけない。",
+          "state": "普段通りで不安や混乱はなく、自然な再確認。",
+          "robot_known": "予定時刻と、少し前に同じ質問をされたこと。",
+          "example_user_lines": [
+            "今日、孫は何時ごろ来るんやった？ → そういえば、孫って何時に来るんやったっけ？（高齢者向け例）",
+            "今日、友達とのランチ何時からやったっけ？ → そういえば、ランチ何時からやったっけ？（若年者向け例）"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "普段通りで不安や混乱はなく、自然な再確認。",
+          "situation": "午後、自宅で過ごしており、この後に人と会う予定がある。",
+          "task": "予定の時間を尋ね、ロボットが答える。短い別の会話を挟み、同じ予定の時刻をもう一度尋ねて答える。例の年齢・相手との関係は、人物設定がない限り決めつけない。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "u1",
+            "r1",
+            "u2",
+            "r2",
+            "u3",
+            "r3"
+          ],
+          "summary": "自分→ロボットの順で交互に話す3ラリー、計6ターンを作成。飲み物選びの短い雑談を挟み、同じ予定の時刻に親しい友達のような言葉で再回答する。会話用の仮定として、会う相手を佐藤さん、予定を今日の午後3時とし、ロボットは把握済みとした。参加者の年齢・家族構成・相手との関係は設定していない。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r3_s1"
+          ],
+          "summary": "選択済みのAITalk話者を維持し、3つのsentenceの声質のみ更新。抽象参考値「親しみ」のtargetを起点に、pitchを1.0→1.05、joyとsadnessを各0.0→0.4へ変更し、普通の速さrate=1.0のまま親しみと優しさを表す設定にした。抑揚は回答・再回答で1.0→1.05、気軽な提案で1.0→1.12とし、再質問だけを強調したり遅くしたりしない。既存の会話用仮定である佐藤さんとの午後3時の予定を維持し、新たな仮定は追加していない。"
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "各ロボット発話に、親しみと優しさを微かに添えるAffiliativeSmile level 1を設定しました。再回答も初回と同じ柔らかさとし、過剰な笑顔や心配、苛立ちの表現は加えていません。基本表情、台詞、声質、音声、返答タイミングは維持しました。既存の「佐藤さんと午後3時に会う」という会話用の仮定を引き継ぎ、新しい設定は補っていません。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "TTS実測長に照らして既存の表情配置を確認し、開始・保持時間は維持しました。各返答の終了判定0.6秒・追加待ち0秒も維持し、再質問への不要な待ちや発話末尾の間は追加していません。変更はタイミングの理由説明のみです。佐藤さんと今日の午後3時に会うという既存の会話用仮定は維持し、参加者の事実として背景情報には追加していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_ids": [
+            "u1",
+            "r1",
+            "u2",
+            "r2",
+            "u3",
+            "r3"
+          ],
+          "description": "空のturnsに、予定の質問と回答、飲み物選びの雑談、同じ予定の再質問と回答を追加した。",
+          "reason": "初期対話の指定構成を満たすため。会話用の仮定は佐藤さんとの今日の午後3時の予定とし、情報不足を埋める確認ラリーは設けていない。背景情報の原文と履歴参照は変更していない。継続要望はなく、過去条件の上書きはない。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r3_s1"
+          ],
+          "description": "親しみのある常体を用い、各sentenceに伝達目的・話題・意味のまとまりを付与した。飲み物の提案には柔らかな問いかけとして「？」を付けた。",
+          "reason": "親しい友達のように話してほしいという要望を反映した。再回答でも午後3時を明示し、繰り返しへの非難、記憶力の評価、過剰な励ましは加えていない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "description": "新規発話の声質には基準値を置き、音声長は未計測としてnullにした。動作とpauseは追加せず、音声生成先・話者・基本表情など既存の担当外設定を維持した。",
+          "reason": "今回は言葉担当のため、声質や表情の演出は変更しない。返答タイミングは既存の終了判定基準値を用い、追加待ちは設けていない。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r3_s1"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "reason": "抽象参考値「親しみ」のtarget相当を採用。pitchとemphasisは各+0.05、joyとsadnessは各+0.4とし、感情値の微小差だけでは変化を感じにくいという利用者評価を踏まえた比較可能な設定にした。sadnessは参考表における親しみの声質成分として使用しており、参加者やロボットの悲しさを推測したものではない。初回答と再回答は同じ優しい声質を保ち、怒り成分、強調の上乗せ、減速による言い聞かせを加えない。継続要望はなく、上書きする過去条件もない。"
+        },
+        {
+          "target_ids": [
+            "r2_s1"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.12,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "reason": "回答と共通の「親しみ」の参考設定を基盤としつつ、伝達目的が気軽な提案であるためemphasisを1.0→1.12に調整。回答の1.05より少し抑揚を付け、既存の疑問符とともに柔らかな問いかけを支える。感情成分を目的の違いだけで大きく変えず、会話全体の連続性を維持した。rate=1.0、volume=1.3、anger=0.0は維持する。"
+        },
+        {
+          "target_id": "r1",
+          "field": "behaviors",
+          "before": [],
+          "after": {
+            "id": "r1_face1",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "start_sec": 0,
+            "duration_sec": 2.9
+          },
+          "reason": "予定時刻の回答に控えめな柔らかさを付加。level 1は明確な笑顔ではなく微かな変化として選択した。r1_s1全体の実測長3.471秒を参照し、復帰専用イベントを追加せず末尾に0.571秒の余地を残した。"
+        },
+        {
+          "target_id": "r2",
+          "field": "behaviors",
+          "before": [],
+          "after": {
+            "id": "r2_face1",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "start_sec": 0,
+            "duration_sec": 1.2
+          },
+          "reason": "気軽な飲み物の提案にも控えめな親しみを付加。上機嫌や強い喜びは推測せず、同じ意味のまとまり内で不要な表情変更は行わない。r2_s1の実測長1.629125秒を参照し、末尾に0.429125秒の復帰余地を残した。"
+        },
+        {
+          "target_id": "r3",
+          "field": "behaviors",
+          "before": [],
+          "after": {
+            "id": "r3_face1",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "start_sec": 0,
+            "duration_sec": 2.9
+          },
+          "reason": "再質問を必要な繰り返しとして扱い、初回と同じ種類・強度・保持時間を選択。苛立ちや呆れ、過度な励まし、心配は加えていない。r3_s1の実測長3.471秒を参照し、末尾に0.571秒の復帰余地を残した。"
+        },
+        {
+          "target_id": "plot",
+          "field": "preserved_values",
+          "reason": "継続要望はなく、上書き対象もない。基本表情と担当外の設定、request_history_refs、interaction_context、全6ターンの構成、音声参照と計測値を維持した。細部の顔軸調整は行っていない。引き受ける承諾表現はないため、WarmSmile level 2は追加していない。既存の会話用の相手名・予定時刻は維持し、参加者の事実として背景情報には書き込んでいない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "field": "response_timing.reason",
+          "before": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0
+          },
+          "after": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0
+          },
+          "reason": "数値は維持し、通常の終了判定と追加待ちの区別を明記した。複数文の自分発話は専用の文間許容機構で扱い、優しさや再確認を理由とする長い待ちを追加しない。継続要望はなく、過去条件の上書きはない。"
+        },
+        {
+          "target_ids": [
+            "r1_face1",
+            "r3_face1"
+          ],
+          "field": "behaviors.reason",
+          "before": {
+            "start_sec": 0,
+            "duration_sec": 2.9
+          },
+          "after": {
+            "start_sec": 0,
+            "duration_sec": 2.9
+          },
+          "reason": "r1_s1・r3_s1の実測音声長はいずれも3.471秒。対象語句「今日の午後3時」は各発話の1.0〜2.2秒と推定し、前倒し1.0秒、余韻0.7秒の配置として既存値を維持した。末尾に0.571秒の自動復帰用の余地があり、復帰用表情や末尾pauseは不要。語句時刻は未計測であり厳密な同期ではない。"
+        },
+        {
+          "target_ids": [
+            "r2_face1"
+          ],
+          "field": "behaviors.reason",
+          "before": {
+            "start_sec": 0,
+            "duration_sec": 1.2
+          },
+          "after": {
+            "start_sec": 0,
+            "duration_sec": 1.2
+          },
+          "reason": "r2_s1の実測音声長は1.629125秒。対象語句「紅茶にしてみる」は0〜1.0秒と推定し、実効前倒し0秒、余韻0.2秒として既存配置を維持した。末尾に0.429125秒の自動復帰用の余地を残す。語句時刻は未計測であり厳密な同期ではない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "field": "segments",
+          "reason": "各ロボ発話は単一sentence・単一discourse_groupであり、発話内に調整可能なsentence間境界はない。同一まとまり内・伝達目的切り替え境界の文間秒数はともに該当なしで、変更前後ともpauseなし。既定のTTS音声間pause 0.4秒も適用対象がない。話題の切り替えは自分発話を挟んで成立しているため、追加の待ちは設けない。音声内への無音追加、sentence分割、発話末尾pauseの追加は行っていない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "repeat_schedule",
+        "label": "同じ予定をもう一度尋ねる",
+        "situation": "午後、自宅で過ごしており、この後に人と会う予定がある。",
+        "task": "予定の時間を尋ね、ロボットが答える。短い別の会話を挟み、同じ予定の時刻をもう一度尋ねて答える。例の年齢・相手との関係は、人物設定がない限り決めつけない。",
+        "state": "普段通りで不安や混乱はなく、自然な再確認。",
+        "robot_known": "予定時刻と、少し前に同じ質問をされたこと。",
+        "example_user_lines": [
+          "今日、孫は何時ごろ来るんやった？ → そういえば、孫って何時に来るんやったっけ？（高齢者向け例）",
+          "今日、友達とのランチ何時からやったっけ？ → そういえば、ランチ何時からやったっけ？（若年者向け例）"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "repeat_schedule",
+          "scene_label": "同じ予定をもう一度尋ねる",
+          "created_at": "2026-11-26T13:49:47"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "repeat_schedule",
+          "scene_label": "同じ予定をもう一度尋ねる",
+          "created_at": "2026-11-26T13:49:47"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "今日、佐藤さんと会うのって何時だったっけ？"
+          },
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "予定時刻を親しみのある言葉で伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "現在の通常の発話終了判定0.6秒を維持し、終了判定後の追加待ちは0秒とする。親しみや優しさを理由に待ちを増やさない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "佐藤さんとは、今日の午後3時に会う予定だよ。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "communicative_function": "予定時刻の回答",
+                "topic": "佐藤さんと会う予定",
+                "discourse_group": "r1_schedule_answer",
+                "duration_sec": 3.471,
+                "audio": {
+                  "key": "996686b7f30678e7d3d17c96a2370d8ff12cbabcd6d8d6258e17f534f2ec3245",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "3e66efa3b6589013c997df3c",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.471
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r1_face1",
+                "type": "face",
+                "start_sec": 0,
+                "duration_sec": 2.9,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                },
+                "reason": "対象はr1_s1の回答「佐藤さんとは、今日の午後3時に会う予定だよ。」。TTS全長は実測3.471秒。表情を添える中心語句「今日の午後3時」の区間は発話開始後1.0〜2.2秒と推定する。回答冒頭から親しみをつなぐため前倒し1.0秒、中心語句後の余韻0.7秒として、開始0秒・保持2.9秒を維持する。末尾には自動復帰用の余地0.571秒を残す。微かな柔らかさという既存の表情意図を保ち、途中の切り替えや復帰用イベントは追加しない。語句時刻は未計測の推定であり、厳密な同期を保証しない。"
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "お茶でも飲もうかな。紅茶とコーヒー、どっちにしよう。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "飲み物選びの雑談に気軽な提案で応じる",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "現在の通常の発話終了判定0.6秒と追加待ち0秒を維持する。直前の自分発話の文間はmulti_sentence_user_turnで扱い、複数文であることを理由に通常の終了判定を長くしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "紅茶にしてみるのはどう？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.12,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "communicative_function": "飲み物の提案",
+                "topic": "飲み物選び",
+                "discourse_group": "r2_drink_suggestion",
+                "duration_sec": 1.629125,
+                "audio": {
+                  "key": "d920266e96dfc1279d9764fdc7d130bfb6010689bfc31c368e2bab4072770c5e",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "8bb9b840129807b0f1060a04",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.629125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face1",
+                "type": "face",
+                "start_sec": 0,
+                "duration_sec": 1.2,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                },
+                "reason": "対象はr2_s1の「紅茶にしてみるのはどう？」。TTS全長は実測1.629125秒。提案の中心語句「紅茶にしてみる」の区間を0〜1.0秒と推定し、開始が発話冒頭のため実効前倒し0秒、中心語句後の余韻0.2秒として、開始0秒・保持1.2秒を維持する。末尾には自動復帰用の余地0.429125秒を残し、短い問いかけの途中で別の表情へ切り替えない。微かな柔らかさという既存の意図を維持する。語句時刻は未計測の推定であり、厳密な同期を保証しない。"
+              }
+            ]
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "紅茶にしようかな。そういえば、佐藤さんと会うのは何時だったっけ？"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "同じ予定への再質問に、時刻を省略せず穏やかに答える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "初回と同じ通常の発話終了判定0.6秒、追加待ち0秒を維持し、再質問を理由に待ちを増やさない。直前の自分発話の文間はmulti_sentence_user_turnで扱い、文間許容のために通常の終了判定を延ばさない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "佐藤さんとは、今日の午後3時に会う予定だよ。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "communicative_function": "予定時刻の再回答",
+                "topic": "佐藤さんと会う予定",
+                "discourse_group": "r3_schedule_answer",
+                "duration_sec": 3.471,
+                "audio": {
+                  "key": "996686b7f30678e7d3d17c96a2370d8ff12cbabcd6d8d6258e17f534f2ec3245",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "3e66efa3b6589013c997df3c",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.471
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r3_face1",
+                "type": "face",
+                "start_sec": 0,
+                "duration_sec": 2.9,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                },
+                "reason": "対象はr3_s1の再回答「佐藤さんとは、今日の午後3時に会う予定だよ。」。TTS全長は実測3.471秒で初回と同じ音声。中心語句「今日の午後3時」の区間は1.0〜2.2秒と推定する。初回と同じ自然な応答を保つため、前倒し1.0秒、中心語句後の余韻0.7秒として、開始0秒・保持2.9秒を維持する。末尾には自動復帰用の余地0.571秒を残す。再質問を理由とする表情の強調、遅延、復帰用イベントは追加しない。語句時刻は未計測の推定であり、厳密な同期を保証しない。"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T13:53:07"
+    }
+  ]
+}

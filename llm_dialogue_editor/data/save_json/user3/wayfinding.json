@@ -1,0 +1,43 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [],
+  "project": {
+    "participant_id": "user3",
+    "scene_id": "wayfinding",
+    "scene_label": " 道案内",
+    "created_at": "2026-10-21T19:09:00"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [],
+  "interaction_context": {
+    "person": "お母さん",
+    "state": "お菓子を食べている",
+    "situation": "家",
+    "task": "雑談の中で注意",
+    "relationship": ""
+  },
+  "updated_at": "2026-10-21T19:09:00"
+}

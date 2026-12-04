@@ -1,0 +1,546 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    2
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "busy_housework",
+    "scene_label": "家事で忙しい夕方",
+    "created_at": "2026-12-03T18:29:00"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 3,
+      "smile_overlay": {
+        "enabled": true,
+        "level": 1
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "4718d9c1-52e7-41bc-9943-9530cf074675",
+          "type": "sentence",
+          "text": "あっ、もう夕飯の時間ですね。",
+          "duration_sec": 2.19275,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.12,
+            "pitch": 1.12,
+            "emphasis": 1.15,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.6
+          },
+          "source_segment_ids": [],
+          "communicative_function": "時刻への気づきの共有",
+          "topic": "夕飯の時間",
+          "discourse_group": "turn_001_group_1",
+          "audio": {
+            "key": "9fa1a63997e15d97ca40389f93c17975133140ae61905aea406420c47f7062b6",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "ef77d16ca32e39a340b35d37",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.19275
+          }
+        },
+        {
+          "id": "4718d9c1-52e7-41bc-9943-9530cf074675_audio_gap_20e0f879-1144-4b41-9dd5-a6ff899c24fc",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "20e0f879-1144-4b41-9dd5-a6ff899c24fc",
+          "type": "sentence",
+          "text": "洗濯物も残ってるし、手が足りないですね。",
+          "duration_sec": 3.0250625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.1,
+            "pitch": 1.1,
+            "emphasis": 1.1,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.6
+          },
+          "source_segment_ids": [],
+          "communicative_function": "家事の負担の認識",
+          "topic": "残っている家事と人手不足",
+          "discourse_group": "turn_001_group_2",
+          "audio": {
+            "key": "cce5cfab11eaf3ef23b4775451b58a719b4fc8ee70f232db1b3e604d826a12c4",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "02a37a547d0a94566d16993c",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.0250625
+          }
+        },
+        {
+          "id": "20e0f879-1144-4b41-9dd5-a6ff899c24fc_audio_gap_e2404f92-cfd0-4e7d-a66c-75f718344d57",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "e2404f92-cfd0-4e7d-a66c-75f718344d57",
+          "type": "sentence",
+          "text": "私も手伝います！",
+          "duration_sec": 1.086125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.1,
+            "pitch": 1.1,
+            "emphasis": 1.3,
+            "joy": 1.0,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "source_segment_ids": [],
+          "communicative_function": "支援の申し出",
+          "topic": "家事の手伝い",
+          "discourse_group": "turn_001_group_3",
+          "audio": {
+            "key": "0da0056fd22038583535a65c04ec7b20159979482c4dc3262985cc4599919ab2",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "5992501b43836b259174318e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.086125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "Surprise",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": false
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 2.25,
+          "reason": "夕飯の時間への突然の気づきを、笑顔ではなく驚きで共有する。",
+          "id": "6ae58df5-a81d-4140-9341-61a6ddf755c6"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "worry",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": false
+            }
+          },
+          "start_sec": 2.49,
+          "duration_sec": 3.23,
+          "reason": "残る洗濯物と人手不足への共感を優先し、忙しい相手に笑顔だけで反応しない。",
+          "id": "74235555-21d3-42fb-a912-f66c1b2f2cb9"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 5.92,
+          "duration_sec": 0.4,
+          "reason": "手伝いを引き受ける意志を温かな笑顔で短く示す。大きな感情変化ではないため約1秒には固定しない。",
+          "id": "362126cc-10ed-4e74-8f0d-0e9798d9cf47"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 6.32,
+          "duration_sec": 0.68,
+          "reason": "支援表明の残りは閉口系の落ち着いた笑顔にし、強い開口笑顔を発話全体に保持しない。",
+          "id": "189fb9e4-267f-4bd0-ba8a-0b45d15f0f97"
+        }
+      ]
+    },
+    {
+      "id": "turn_002",
+      "speaker": "user",
+      "text": "助かる。ご飯も早く作らなきゃ。でも今日は、しっかり食べたいんだよね。"
+    },
+    {
+      "id": "turn_003",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "deb096d5-f02e-4769-b12a-8a6767a8204f",
+          "type": "sentence",
+          "text": "それならカツ丼はどうですか？ ",
+          "duration_sec": 1.7571875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.05,
+            "pitch": 1.08,
+            "emphasis": 1.15,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "source_segment_ids": [],
+          "communicative_function": "献立の提案",
+          "topic": "夕飯のカツ丼",
+          "discourse_group": "turn_003_group_1",
+          "audio": {
+            "key": "32445e74f6bc32839cbebaec949676868dc06011d745a827ede8cb39ce00aaea",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "a354f718c325bf5f6fe96ac6",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.7571875
+          }
+        },
+        {
+          "id": "deb096d5-f02e-4769-b12a-8a6767a8204f_audio_gap_8a04dba4-8e99-47f2-898d-a7cb955440d7",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "8a04dba4-8e99-47f2-898d-a7cb955440d7",
+          "type": "sentence",
+          "text": "惣菜のカツを使えば、玉ねぎと煮て卵でとじるだけで、食べ応えもあります。",
+          "duration_sec": 5.463375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.02,
+            "pitch": 1.05,
+            "emphasis": 1.1,
+            "joy": 0.6,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [],
+          "communicative_function": "調理の手軽さと満足感の説明",
+          "topic": "カツ丼の調理方法と食べ応え",
+          "discourse_group": "turn_003_group_2",
+          "audio": {
+            "key": "d6f261f82a6aebd348bbdcc2763973356d95c93dcd6df150b671375fdba64186",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "4827726a5249cb689e1b2213",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.463375
+          }
+        },
+        {
+          "id": "8a04dba4-8e99-47f2-898d-a7cb955440d7_audio_gap_1ce7c712-1681-4c2d-a7e0-613e1a460e1f",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "1ce7c712-1681-4c2d-a7e0-613e1a460e1f",
+          "type": "sentence",
+          "text": "私も準備できますよ。",
+          "duration_sec": 1.58025,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.06,
+            "pitch": 1.08,
+            "emphasis": 1.15,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "source_segment_ids": [],
+          "communicative_function": "準備の支援の申し出",
+          "topic": "夕飯の準備の手伝い",
+          "discourse_group": "turn_003_group_3",
+          "audio": {
+            "key": "5759dfeff8405863de387ad803929af598ef37cda13b8ac7b1f824f332ed2274",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "08d98bebcc26409ec103ba47",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.58025
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.42,
+          "duration_sec": 0.45,
+          "reason": "しっかり食べたいという希望を受け、カツ丼の提案を明るく提示する。依頼受諾ではないためRewardSmileを用いる。",
+          "id": "fe4a640b-103a-4589-bbcc-6286c82394c0"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.87,
+          "duration_sec": 1.05,
+          "reason": "強い開口笑顔から落ち着いた笑顔へ移る。以後の調理説明も同じ前向きな文脈のため、同一表情を維持するだけのイベントは追加しない。",
+          "id": "a5277ef5-99f0-4c97-97ae-0fd188ccd69a"
+        },
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "reason": "turn_002終了後の応答冒頭「それなら」で、手早さと食べ応えを求める希望の受容を示す。境界のうなづきはこの1回のみとする。",
+          "id": "84650ac3-e7ca-48fa-b54e-2ebc4c2b2e6e"
+        }
+      ]
+    },
+    {
+      "id": "turn_004",
+      "speaker": "user",
+      "text": "いいね！ カツなら買ってあるから、私が作るよ。洗濯物を畳んでしまってもらえる？"
+    },
+    {
+      "id": "turn_005",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "ddd33931-b586-4074-933f-689979af9ffc",
+          "type": "sentence",
+          "text": "もちろん、洗濯物は任せてください。",
+          "duration_sec": 2.663375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.08,
+            "pitch": 1.1,
+            "emphasis": 1.25,
+            "joy": 1.0,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "source_segment_ids": [],
+          "communicative_function": "依頼の受諾",
+          "topic": "洗濯物の片付けの分担",
+          "discourse_group": "turn_005_group_1",
+          "audio": {
+            "key": "6e0469e63ac5e374cbf656d387f84d72e326fd27d3d7f8dd04b30306348a7985",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "4c0ba95e762b7702029f0608",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.663375
+          }
+        },
+        {
+          "id": "ddd33931-b586-4074-933f-689979af9ffc_audio_gap_c629e3ae-f5ba-4fcd-83d8-4b00b288616c",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "c629e3ae-f5ba-4fcd-83d8-4b00b288616c",
+          "type": "sentence",
+          "text": "ああ、畳む場所も埋まってますね。",
+          "duration_sec": 2.325125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.12,
+            "pitch": 1.12,
+            "emphasis": 1.15,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.6
+          },
+          "source_segment_ids": [],
+          "communicative_function": "作業場所の状態の認識",
+          "topic": "洗濯物を畳む場所",
+          "discourse_group": "turn_005_group_2",
+          "audio": {
+            "key": "7f01c5a46ce44e6ce81d7e5ba3552e172285c07bd318fb9e0c0fde055e4b3b44",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "0ba9d0ce9db9701e988ffde3",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.325125
+          }
+        },
+        {
+          "id": "c629e3ae-f5ba-4fcd-83d8-4b00b288616c_audio_gap_f147095f-fbae-4ca6-b410-60046363a602",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "f147095f-fbae-4ca6-b410-60046363a602",
+          "type": "sentence",
+          "text": "先にここを空けて、取りかかります！",
+          "duration_sec": 2.284625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.1,
+            "pitch": 1.1,
+            "emphasis": 1.25,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "source_segment_ids": [],
+          "communicative_function": "作業手順と着手の表明",
+          "topic": "場所を空けて洗濯物に取りかかる手順",
+          "discourse_group": "turn_005_group_3",
+          "audio": {
+            "key": "51b5212d2045781dec594595d4b9eba1f7df2022ee2a88667b32d0a4ca2f7e78",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f9e0bae087599da755462138",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.284625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 0.5,
+          "reason": "「もちろん、洗濯物は任せてください」という依頼受諾に、個別指定のWarmSmileレベル2を短く配置する。",
+          "id": "50f21e1f-f645-4c0b-8c92-5d994701cb62"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.5,
+          "duration_sec": 2.3,
+          "reason": "受諾の続きは落ち着いた閉口系の笑顔とし、開口笑顔を発話全体に保持しない。",
+          "id": "e7e4f784-9358-4b5f-9d38-0865a3f04c1e"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "worry",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": false
+            }
+          },
+          "start_sec": 2.96,
+          "duration_sec": 2.55,
+          "reason": "畳む場所まで埋まっている状況を受け、作業の難しさに合う心配顔へ切り替える。",
+          "id": "dd3f2411-ec44-4aed-bef9-fea5b268b608"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "Hope",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": false
+            }
+          },
+          "start_sec": 5.67,
+          "duration_sec": 2.4,
+          "reason": "先に場所を空けるという解決手順が見えたため、心配から前向きな意欲へ変える。笑顔を重ねず、実行への姿勢を表す。",
+          "id": "4c085ef7-63d4-4375-82e8-ba23309b6920"
+        },
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "reason": "turn_004の洗濯物の片付け依頼に対し、冒頭の「もちろん」に合わせて承諾を示す。境界のうなづきはこの1回のみとする。",
+          "id": "d0800f81-e37b-4840-add1-fe5f8c5f264a"
+        }
+      ]
+    },
+    {
+      "id": "turn_006",
+      "speaker": "user",
+      "text": "ありがとう。じゃあ私は玉ねぎ切っちゃおう。お腹すいてきた！"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-04T14:33:18"
+}

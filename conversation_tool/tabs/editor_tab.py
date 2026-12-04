@@ -1,7 +1,7 @@
 import copy
 import time
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox
 
 from .. import ui_style as ui
 from ..config import (
@@ -27,7 +27,6 @@ from ..config import (
 )
 from ..panels.face_axis_editor_panel import FaceAxisEditorPanel
 from ..panels.voice_editor_panel import VoiceEditorPanel
-from ..pdf_exporter import export_conversation_pdf
 
 
 class ConversationEditorTab(tk.Frame):
@@ -264,40 +263,39 @@ class ConversationEditorTab(tk.Frame):
         header = ui.frame(main, bg="main_card")
         header.pack(fill="x", padx=ui.SPACING["page_x"], pady=(ui.SPACING["page_y"], ui.SPACING["gap"]))
 
-        ui.label(header, text="会話場面", font="app_title", bg="main_card").pack(side="left")
+        ui.label(header, text="場面", font="app_title", bg="main_card").pack(side="left")
         type_options = self.scene_switch_options or self.scene_options
         type_combo = ttk.Combobox(
             header,
             textvariable=self.type_var,
             values=[option["label"] for option in type_options],
             state="disabled" if len(type_options) == 1 else "readonly",
-            width=32,
+            width=12,
         )
-        type_combo.pack(side="left", padx=(ui.SPACING["gap"], ui.SPACING["section_y"]))
+        type_combo.pack(side="left", padx=(ui.SPACING["small_gap"], ui.SPACING["gap"]))
         type_combo.bind("<<ComboboxSelected>>", lambda _event=None: self.on_scene_selected())
 
-        ui.label(header, text="基本表情", font="small", bg="main_card", fg="sub_text").pack(side="left")
         default_face_combo = ttk.Combobox(
             header,
             textvariable=self.default_face_var,
             values=FACE_EXPRESSION_OPTIONS,
             state="readonly",
-            width=18,
+            width=12,
         )
-        default_face_combo.pack(side="left", padx=(ui.SPACING["small_gap"], ui.SPACING["section_y"]))
+        default_face_combo.pack(side="left", padx=(0, ui.SPACING["small_gap"]))
         default_face_combo.bind("<<ComboboxSelected>>", lambda _event=None: self.on_default_face_selected())
-        ui.sub_button(header, text="基本表情を編集", command=self.open_default_face_editor).pack(
-            side="left", padx=(0, ui.SPACING["section_y"])
+        ui.sub_button(header, text="表情編集", command=self.open_default_face_editor).pack(
+            side="left", padx=(0, ui.SPACING["gap"])
         )
 
-        ui.sub_button(header, text="ロボ発話を追加", command=lambda: self.add_utterance(SPEAKER_STAFF, position="top")).pack(
+        ui.sub_button(header, text="+ロボ", command=lambda: self.add_utterance(SPEAKER_STAFF, position="top")).pack(
             side="left", padx=(0, ui.SPACING["small_gap"])
         )
-        ui.sub_button(header, text="自分発話を追加", command=lambda: self.add_utterance(SPEAKER_CUSTOMER, position="top")).pack(
+        ui.sub_button(header, text="+自分", command=lambda: self.add_utterance(SPEAKER_CUSTOMER, position="top")).pack(
             side="left", padx=(0, ui.SPACING["small_gap"])
         )
         ui.action_button(header, text="保存", command=self.save).pack(side="right")
-        ui.sub_button(header, text="PDF出力", command=self.export_pdf).pack(
+        ui.sub_button(header, text="テキスト反映", command=self.open_text_import_dialog).pack(
             side="right", padx=(0, ui.SPACING["small_gap"])
         )
 
@@ -1875,29 +1873,188 @@ class ConversationEditorTab(tk.Frame):
         self.status_var.set(f"保存しました: {path.name}")
 
 
-    def export_pdf(self):
-        self.sync_texts()
-        self.save_workspace_to_active_scene()
-        saved_path = self.store.save()
-        initial_name = f"{saved_path.stem}.pdf"
-        output_path = filedialog.asksaveasfilename(
-            title="会話をPDF出力",
-            initialdir=str(saved_path.parent),
-            initialfile=initial_name,
-            defaultextension=".pdf",
-            filetypes=[("PDF", "*.pdf")],
+    def open_text_import_dialog(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("ChatGPTの会話テキストを反映")
+        dialog.transient(self)
+        dialog.grab_set()
+        width = min(900, max(760, dialog.winfo_screenwidth() - 220))
+        height = min(720, max(560, dialog.winfo_screenheight() - 220))
+        dialog.geometry(f"{width}x{height}")
+        dialog.minsize(700, 520)
+
+        body = ui.frame(dialog, bg="main_card")
+        body.pack(fill="both", expand=True, padx=22, pady=18)
+        ui.label(body, text="会話テキストを反映", font="page_title", bg="main_card").pack(anchor="w")
+        ui.label(
+            body,
+            text="ChatGPTから返ってきた「ロボ：...」「自分：...」形式の会話を貼り付けてください。空行は無視します。",
+            font="body",
+            bg="main_card",
+            fg="sub_text",
+            anchor="w",
+        ).pack(fill="x", pady=(ui.SPACING["small_gap"], ui.SPACING["gap"]))
+
+        text_box = tk.Text(
+            body,
+            height=16,
+            font=ui.FONTS["input"],
+            relief="solid",
+            bd=1,
+            bg=ui.COLORS["card"],
+            fg=ui.COLORS["text"],
+            insertbackground=ui.COLORS["text"],
+            wrap="word",
         )
-        if not output_path:
-            return
+        text_box.pack(fill="both", expand=True)
+        text_box.bind("<Command-v>", lambda event: self.paste_into_text_widget(text_box, event))
+        text_box.bind("<Control-v>", lambda event: self.paste_into_text_widget(text_box, event))
 
+        preview_var = tk.StringVar(value="")
+        preview = ui.variable_label(body, preview_var, font="small", bg="main_card", fg="sub_text", anchor="w")
+        preview.pack(fill="x", pady=(ui.SPACING["gap"], 0))
+
+        tts_duration_var = tk.BooleanVar(value=True)
+        tk.Checkbutton(
+            body,
+            variable=tts_duration_var,
+            text="ロボ発話はTTSから長さを取得する",
+            font=ui.FONTS["small"],
+            bg=ui.COLORS["main_card"],
+            activebackground=ui.COLORS["main_card"],
+            fg=ui.COLORS["text"],
+            anchor="w",
+        ).pack(anchor="w", pady=(ui.SPACING["small_gap"], 0))
+
+        actions = ui.frame(body, bg="main_card")
+        actions.pack(fill="x", pady=(ui.SPACING["section_y"], 0))
+
+        def parsed_rows():
+            rows = self.parse_conversation_text(text_box.get("1.0", "end"))
+            preview_var.set(f"読み取り: {len(rows)}件")
+            return rows
+
+        def apply_rows(replace):
+            rows = parsed_rows()
+            if not rows:
+                messagebox.showwarning("テキスト反映", "反映できる発話がありません", parent=dialog)
+                return
+            if replace and not messagebox.askyesno("置換確認", "現在の会話を貼り付け内容で置き換えますか？", parent=dialog):
+                return
+            imported, duration_message = self.build_imported_utterances_from_text_rows(
+                rows,
+                use_tts_duration=tts_duration_var.get(),
+                parent=dialog,
+            )
+            if imported is None:
+                return
+            self.sync_texts()
+            if replace:
+                self.store.data["utterances"] = imported
+                message = f"会話テキストに置き換えました: {len(imported)}件"
+            else:
+                self.store.data.setdefault("utterances", []).extend(imported)
+                message = f"会話テキストを下に追加しました: {len(imported)}件"
+            self.migrate_utterances()
+            self.save_workspace_to_active_scene()
+            dialog.destroy()
+            self.render_utterances()
+            if duration_message:
+                message = f"{message} / {duration_message}"
+            self.status_var.set(message)
+
+        ui.sub_button(actions, text="戻る", command=dialog.destroy).pack(side="left")
+        ui.sub_button(actions, text="読み取り確認", command=parsed_rows).pack(
+            side="left", padx=(ui.SPACING["small_gap"], 0)
+        )
+        ui.action_button(actions, text="置換して反映", command=lambda: apply_rows(True)).pack(side="right")
+        ui.sub_button(actions, text="下に追加して反映", command=lambda: apply_rows(False)).pack(
+            side="right", padx=(0, ui.SPACING["small_gap"])
+        )
+        dialog.after(120, lambda: self.focus_text_import_box(dialog, text_box))
+
+
+    def focus_text_import_box(self, dialog, text_box):
         try:
-            result = export_conversation_pdf(self.store.data.get("utterances", []), output_path)
-        except Exception as exc:
-            messagebox.showerror("PDF出力", f"PDF出力に失敗しました\n{exc}")
-            return
+            dialog.lift()
+            text_box.focus_force()
+            text_box.mark_set("insert", "1.0")
+        except tk.TclError:
+            pass
 
-        suffix = "（一部省略）" if result.get("truncated") else ""
-        self.status_var.set(f"PDFを出力しました: {result['path'].name}{suffix}")
+
+    def paste_into_text_widget(self, text_widget, event=None):
+        try:
+            text = text_widget.clipboard_get()
+        except tk.TclError:
+            return "break"
+        text_widget.insert("insert", text)
+        return "break"
+
+
+    def build_imported_utterances_from_text_rows(self, rows, use_tts_duration=True, parent=None):
+        imported = [self.build_utterance(row["speaker"], row["text"]) for row in rows]
+        if not use_tts_duration:
+            return imported, "TTS長さ取得なし"
+
+        staff_segments = []
+        for utterance in imported:
+            if utterance.get("speaker") != SPEAKER_STAFF:
+                continue
+            for segment in utterance.get("segments", []):
+                if segment.get("type") == "sentence" and segment.get("text", "").strip():
+                    staff_segments.append((utterance, segment))
+
+        if not staff_segments:
+            return imported, ""
+
+        failed = 0
+        for index, (utterance, segment) in enumerate(staff_segments, start=1):
+            text = segment.get("text", "").strip()
+            self.status_var.set(f"TTS音声から長さを取得しています: {index}/{len(staff_segments)}")
+            self.update_idletasks()
+            try:
+                duration = self.fetch_tts_duration(text, segment.get("voice", default_voice_data()))
+            except Exception as exc:
+                failed += 1
+                duration = self.estimate_tts_duration(text, segment.get("voice", default_voice_data()))
+                self.status_var.set(f"TTS取得に失敗したため推定長を使います: {exc}")
+                self.update_idletasks()
+            segment["duration"] = max(TIME_RESOLUTION, self.round_time(duration))
+            utterance["duration"] = self.calculate_utterance_duration(utterance)
+
+        if failed:
+            return imported, f"TTS長さ取得: {len(staff_segments) - failed}件成功 / {failed}件推定"
+        return imported, f"TTS長さ取得: {len(staff_segments)}件"
+
+
+    def parse_conversation_text(self, text):
+        rows = []
+        current = None
+        role_map = {
+            "ロボ": SPEAKER_STAFF,
+            "ロボット": SPEAKER_STAFF,
+            "robot": SPEAKER_STAFF,
+            "自分": SPEAKER_CUSTOMER,
+            "私": SPEAKER_CUSTOMER,
+            "user": SPEAKER_CUSTOMER,
+        }
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            normalized = line.replace("：", ":")
+            if ":" in normalized:
+                label, value = normalized.split(":", 1)
+                speaker = role_map.get(label.strip().lower()) or role_map.get(label.strip())
+                if speaker is not None:
+                    current = {"speaker": speaker, "text": value.strip()}
+                    if current["text"]:
+                        rows.append(current)
+                    continue
+            if current is not None:
+                current["text"] = f"{current['text']}\n{line}".strip()
+        return [row for row in rows if row.get("text", "").strip()]
 
 
     def try_robot(self):

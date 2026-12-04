@@ -1,0 +1,369 @@
+{
+  "scenario_title": "家事",
+  "utterances": [
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "お帰りなさい。今日もお疲れ様でした。",
+          "duration": 3.3000000000000003,
+          "voice": {
+            "controls": {
+              "friendly": 1.5,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.05,
+              "emphasis": 1.05,
+              "joy": 0.4,
+              "anger": 0.0,
+              "sadness": 0.4
+            },
+            "tts_instructions": {
+              "tts_volume": 1.3,
+              "tts_rate": 1.0,
+              "tts_pitch": 1.05,
+              "tts_emphasis": 1.05,
+              "tts_emo_joy": 0.4,
+              "tts_emo_angry": 0.0,
+              "tts_emo_sad": 0.4
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 4.1,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "ただいま。スピーカーをつけて、何かリラックスできる音楽を流してくれる？",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "分かりました。スピーカーをオンにしますね。照明も少し落としましょうか？",
+          "duration": 6.300000000000001,
+          "voice": {
+            "controls": {
+              "friendly": 1.5,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.05,
+              "emphasis": 1.05,
+              "joy": 0.4,
+              "anger": 0.0,
+              "sadness": 0.4
+            },
+            "tts_instructions": {
+              "tts_volume": 1.3,
+              "tts_rate": 1.0,
+              "tts_pitch": 1.05,
+              "tts_emphasis": 1.05,
+              "tts_emo_joy": 0.4,
+              "tts_emo_angry": 0.0,
+              "tts_emo_sad": 0.4
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 7.1,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "ありがとう。助かります。1時間後にアラームをセットしてもらえる？ 少し眠りたい。",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "分かりました。1時間後、19時30分にアラーム音をセットしました。それでは、ゆっくりおやすみなさい。",
+          "duration": 9.3,
+          "voice": {
+            "controls": {
+              "friendly": 1.5,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.05,
+              "emphasis": 1.05,
+              "joy": 0.4,
+              "anger": 0.0,
+              "sadness": 0.4
+            },
+            "tts_instructions": {
+              "tts_volume": 1.3,
+              "tts_rate": 1.0,
+              "tts_pitch": 1.05,
+              "tts_emphasis": 1.05,
+              "tts_emo_joy": 0.4,
+              "tts_emo_angry": 0.0,
+              "tts_emo_sad": 0.4
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 10.1,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "うん、おやすみ。",
+      "segments": [],
+      "duration": 0.0
+    }
+  ],
+  "user_name": "209",
+  "scenario_id": "housework",
+  "scenario_label": "家事",
+  "conversation_type_id": "housework_main",
+  "conversation_intent": "explanation",
+  "active_scene_id": "housework_main",
+  "updated_at": "2026-08-07T17:21:56",
+  "scenes": {
+    "housework_main": {
+      "scenario_title": "家事",
+      "conversation_type_id": "housework_main",
+      "conversation_intent": "explanation",
+      "default_face_label": "ニュートラル",
+      "default_face": {
+        "id": "emotion_neutral",
+        "label": "ニュートラル",
+        "groups": [],
+        "axes": {},
+        "command": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime": 3000,
+          "text": "/emotion neutral 1 5 3000"
+        },
+        "smile_overlay": {
+          "enabled": false,
+          "level": 3,
+          "priority": 3,
+          "keeptime": 3000
+        }
+      },
+      "utterances": [
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "お帰りなさい。今日もお疲れ様でした。",
+              "duration": 3.3000000000000003,
+              "voice": {
+                "controls": {
+                  "friendly": 1.5,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "tts_instructions": {
+                  "tts_volume": 1.3,
+                  "tts_rate": 1.0,
+                  "tts_pitch": 1.05,
+                  "tts_emphasis": 1.05,
+                  "tts_emo_joy": 0.4,
+                  "tts_emo_angry": 0.0,
+                  "tts_emo_sad": 0.4
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 4.1,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "ただいま。スピーカーをつけて、何かリラックスできる音楽を流してくれる？",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "分かりました。スピーカーをオンにしますね。照明も少し落としましょうか？",
+              "duration": 6.300000000000001,
+              "voice": {
+                "controls": {
+                  "friendly": 1.5,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "tts_instructions": {
+                  "tts_volume": 1.3,
+                  "tts_rate": 1.0,
+                  "tts_pitch": 1.05,
+                  "tts_emphasis": 1.05,
+                  "tts_emo_joy": 0.4,
+                  "tts_emo_angry": 0.0,
+                  "tts_emo_sad": 0.4
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 7.1,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "ありがとう。助かります。1時間後にアラームをセットしてもらえる？ 少し眠りたい。",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "分かりました。1時間後、19時30分にアラーム音をセットしました。それでは、ゆっくりおやすみなさい。",
+              "duration": 9.3,
+              "voice": {
+                "controls": {
+                  "friendly": 1.5,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "tts_instructions": {
+                  "tts_volume": 1.3,
+                  "tts_rate": 1.0,
+                  "tts_pitch": 1.05,
+                  "tts_emphasis": 1.05,
+                  "tts_emo_joy": 0.4,
+                  "tts_emo_angry": 0.0,
+                  "tts_emo_sad": 0.4
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 10.1,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "うん、おやすみ。",
+          "segments": [],
+          "duration": 0.0
+        }
+      ]
+    }
+  },
+  "default_face_label": "ニュートラル",
+  "default_face": {
+    "id": "emotion_neutral",
+    "label": "ニュートラル",
+    "groups": [],
+    "axes": {},
+    "command": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime": 3000,
+      "text": "/emotion neutral 1 5 3000"
+    },
+    "smile_overlay": {
+      "enabled": false,
+      "level": 3,
+      "priority": 3,
+      "keeptime": 3000
+    }
+  }
+}

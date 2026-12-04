@@ -124,6 +124,31 @@ class RobotCommandClient:
     def send_nod(self, amplitude: int, duration: int, times: int, priority: int):
         self.send(f"/nod {amplitude} {duration} {times} {priority}")
 
+    def try_send_nod(self, amplitude: int, duration: int, times: int, priority: int, *, admit):
+        """Send a live nod only if the current socket and turn are available."""
+        if not self._lock.acquire(blocking=False):
+            return False
+        try:
+            sock = self.sock
+            if sock is None:
+                return False
+            timeout = sock.gettimeout()
+            try:
+                sock.settimeout(min(timeout, 0.05) if timeout is not None else 0.05)
+                if not admit():
+                    return False
+                sock.sendall(f"/nod {amplitude} {duration} {times} {priority}".encode() + self.terminator)
+            except OSError:
+                if self.sock is sock:
+                    self.close()
+                return False
+            finally:
+                if self.sock is sock:
+                    sock.settimeout(timeout)
+            return True
+        finally:
+            self._lock.release()
+
     def send_face_axes(self, axes: dict[str, int], velocity: int, priority: int, keeptime: int):
         for axis, value in axes.items():
             self.send_face_axis(

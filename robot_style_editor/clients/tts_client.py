@@ -27,6 +27,7 @@ from ..config import (
 from ...tts import tts_nikola_data as tts
 from ...tts.tts_audioplayer import AudioPlayer
 from ..audio.wav_silence import trim_silence_to_temp_wav
+from ..audio.wav_format import actual_wav_duration_sec
 from . import openai_tts
 
 class TTSClient:
@@ -422,13 +423,7 @@ class TTSClient:
             pass
 
     def get_wav_duration_sec(self, wav_path):
-        wav_path = Path(wav_path)
-
-        with wave.open(str(wav_path), "rb") as wf:
-            frames = wf.getnframes()
-            rate = wf.getframerate()
-
-        return frames / float(rate) 
+        return actual_wav_duration_sec(wav_path)
     
     def play_preview_wav_trimmed_and_get_duration(self, wav_path, buffer_cleanup_sec=0.3):
         """

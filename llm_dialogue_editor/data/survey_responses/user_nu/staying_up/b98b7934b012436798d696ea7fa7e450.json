@@ -1,0 +1,442 @@
+{
+  "schema_version": "dialogue_experience_survey.v1",
+  "id": "b98b7934b012436798d696ea7fa7e450",
+  "answered_at": "2026-11-26T14:01:33",
+  "experience": {
+    "id": "61d280e4950b4bdaa15de360f2247dbc",
+    "started_at": "2026-11-26T14:00:22",
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_nu",
+      "scene_id": "staying_up",
+      "scene_label": "夜ふかし注意",
+      "created_at": "2026-11-26T13:43:18"
+    },
+    "request_refs": [
+      0,
+      1,
+      2
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "優しく諭すように言ってほしい\n落ち着いたトーンで",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 1,
+        "request": "優しく諭すように言ってほしい\n落ち着いたトーンで\n優しすぎるから今すぐ寝る準備してと優しいながらも命令してほしい\nニコラの発話で終わってほしい",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 2,
+        "request": "優しく諭すように言ってほしい\n落ち着いたトーンで\n優しすぎるから今すぐ寝る準備してと優しいながらも命令してほしい\nニコラの発話で終わってほしい\n私の発話途中でニコラが話し始めたのでこちらの発話を待ってほしい\n優しく命令しながらも寄り添った言葉で\n相手を上手に動かす言葉を使って",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0,
+        1,
+        2
+      ],
+      "project": {
+        "participant_id": "user_nu",
+        "scene_id": "staying_up",
+        "scene_label": "夜ふかし注意",
+        "created_at": "2026-11-26T13:43:18"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "r1",
+          "speaker": "robot",
+          "intention": "普段の就寝時間を過ぎていることを穏やかに伝え、今すぐ就寝準備を始めるよう明確に指示する",
+          "response_timing": {
+            "silence_hold_sec": 0.9,
+            "additional_delay_sec": 0.2,
+            "reason": "参加者から実際に発話途中へ割り込まれたとの要望があったため、各ロボット発話に共通する終了判定を0.6秒から0.9秒へ変更し、短い沈黙や言いよどみで返答を始めにくくする。終了判定後の追加待ちは、不必要に応答を遅らせないよう既存の0.2秒を維持する。複数文の文間は実演システムの専用待機機構で扱い、今回の延長は予定文数ではなく割り込みへの対処を理由とする。"
+          },
+          "segments": [
+            {
+              "id": "r1_s1",
+              "type": "sentence",
+              "text": "いつもの寝る時間を、もう30分ほど過ぎているね。",
+              "communicative_function": "就寝時間の超過を知らせる",
+              "topic": "普段の就寝時間",
+              "discourse_group": "r1_g1",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.98,
+                "pitch": 0.98,
+                "emphasis": 1.03,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 3.8016875,
+              "audio": {
+                "key": "5e50db1d3ec96446e589804ad475012b25745bd7066c7f4d902ac90b4b8df3dd",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "b98aa374b27da68fe14942ab",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.8016875
+              }
+            },
+            {
+              "id": "r1_s1_audio_gap_r1_s2",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "r1_s2",
+              "type": "sentence",
+              "text": "今すぐ寝る準備を始めてね。",
+              "communicative_function": "今すぐ就寝準備を始めるよう指示する",
+              "topic": "就寝への切り替え",
+              "discourse_group": "r1_g2",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.98,
+                "pitch": 0.98,
+                "emphasis": 1.22,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 2.0350625,
+              "audio": {
+                "key": "4c900da568dd4b0b2751dac50a7f48a25c2f407c259d1e843d4c068f94b7019a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c247c5c458506d42ab917b79",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.0350625
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u1",
+          "speaker": "user",
+          "text": "まだ眠くないし、もう一本映画を見たいな。"
+        },
+        {
+          "id": "r2",
+          "speaker": "robot",
+          "intention": "楽しみたい気持ちを受け止め、翌朝の予定と睡眠時間の関係を伝え、映画を切り上げるよう優しく指示する",
+          "response_timing": {
+            "silence_hold_sec": 0.9,
+            "additional_delay_sec": 0.2,
+            "reason": "参加者から実際に発話途中へ割り込まれたとの要望があったため、終了判定を0.6秒から0.9秒へ変更し、希望を話す途中の短い沈黙や言いよどみを待つ。終了判定後の追加待ちは既存の0.2秒を維持し、不要な応答遅延を増やさない。予定発話の文数による延長ではなく、複数文の文間は実演システムの専用待機機構で扱う。"
+          },
+          "segments": [
+            {
+              "id": "r2_s1",
+              "type": "sentence",
+              "text": "もう少し楽しみたいんだね。",
+              "communicative_function": "参加者の希望を受け止める",
+              "topic": "映画を楽しみたい気持ち",
+              "discourse_group": "r2_g1",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.98,
+                "pitch": 1.01,
+                "emphasis": 1.05,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 1.806,
+              "audio": {
+                "key": "9676c14f867d0a08f9f9dd9c0f9e1a230f5cbc3cb360f5285a51fa752b08cfb0",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "373ac5d37001332aff2e2feb",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.806
+              }
+            },
+            {
+              "id": "r2_s1_audio_gap_r2_s2",
+              "type": "pause",
+              "duration_sec": 0.5
+            },
+            {
+              "id": "r2_s2",
+              "type": "sentence",
+              "text": "でも、明日は朝9時から予定があるから、もう一本見ると眠る時間が短くなるよ。",
+              "communicative_function": "今夜休む理由を説明する",
+              "topic": "翌朝の予定と睡眠時間",
+              "discourse_group": "r2_g2",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.98,
+                "pitch": 0.98,
+                "emphasis": 1.06,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 6.7440625,
+              "audio": {
+                "key": "4ee56fef8ee7f0d0624c9631e34d65b917fb5125a8f848e81b6d1063131dd635",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "5ad944f97234bd81ac494581",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 6.7440625
+              }
+            },
+            {
+              "id": "r2_s2_audio_gap_r2_s3",
+              "type": "pause",
+              "duration_sec": 0.65
+            },
+            {
+              "id": "r2_s3",
+              "type": "sentence",
+              "text": "次の映画は明日の楽しみに取っておいて、今夜はここまでにしてね。",
+              "communicative_function": "楽しみを残しながら今夜の映画を切り上げるよう指示する",
+              "topic": "次の映画を見るタイミング",
+              "discourse_group": "r2_g3",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.98,
+                "pitch": 0.98,
+                "emphasis": 1.16,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 5.059875,
+              "audio": {
+                "key": "71b5026c03832a258648fa776c98631bf973bc1ee3da914577adc5a597984b78",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "62f9e28736652b882c5e6acd",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.059875
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u2",
+          "speaker": "user",
+          "text": "そうだね。でも、急に寝る気分にはなれないな。"
+        },
+        {
+          "id": "r3",
+          "speaker": "robot",
+          "intention": "すぐ眠ることは求めず、今すぐテレビを消して歯を磨くという取りかかりやすい行動を優しく指示する",
+          "response_timing": {
+            "silence_hold_sec": 0.9,
+            "additional_delay_sec": 0.2,
+            "reason": "参加者から実際に発話途中へ割り込まれたとの要望があったため、通常の終了判定を0.6秒から0.9秒へ変更し、短い沈黙や言いよどみで割り込みにくくする。追加待ちは既存の0.2秒を維持する。u2の予定発話の文間は実演システムの複数文待機機構で扱い、予定文間を数え終えた後の通常判定を0.9秒とする。延長の理由は複数文であることではなく、実際の割り込みへの対処である。"
+          },
+          "segments": [
+            {
+              "id": "r3_s1",
+              "type": "sentence",
+              "text": "すぐに眠ろうとしなくても大丈夫。",
+              "communicative_function": "就寝への心理的な負担を和らげる",
+              "topic": "眠る気分への切り替え",
+              "discourse_group": "r3_g1",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.97,
+                "pitch": 0.99,
+                "emphasis": 1.04,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 2.3196875,
+              "audio": {
+                "key": "5002756bbf8aba2fd973c7bbbdce1ab23b57e1a257724663ef0ccb03c901ae7a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "86cd1f28cbd0277079da44e8",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.3196875
+              }
+            },
+            {
+              "id": "r3_s1_audio_gap_r3_s2",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "r3_s2",
+              "type": "sentence",
+              "text": "まずは今すぐテレビを消して、歯を磨いてね。",
+              "communicative_function": "今すぐテレビを消して歯を磨くよう具体的に指示する",
+              "topic": "就寝準備の進め方",
+              "discourse_group": "r3_g2",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.98,
+                "pitch": 0.98,
+                "emphasis": 1.21,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 3.741625,
+              "audio": {
+                "key": "2a593d57dc94b0fb8f3a9fa84feac1cb756d5fcd8176a3c3e430a2c3a8b8d093",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "e96802f8971c8be6a6d969ac",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.741625
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u3",
+          "speaker": "user",
+          "text": "それならできそう。歯を磨いてくるね。"
+        },
+        {
+          "id": "r4",
+          "speaker": "robot",
+          "intention": "就寝準備へ向かう参加者を短く見送り、会話を締める",
+          "response_timing": {
+            "silence_hold_sec": 0.9,
+            "additional_delay_sec": 0.2,
+            "reason": "参加者から実際に発話途中へ割り込まれたとの要望があったため、通常の終了判定を0.6秒から0.9秒へ変更し、短い沈黙や言いよどみを待ってから見送る。追加待ちは既存の0.2秒を維持する。u3の予定発話の文間は実演システムの複数文待機機構で扱い、予定文間を数え終えた後の通常判定を0.9秒とする。複数文であることだけを理由とした延長ではない。"
+          },
+          "segments": [
+            {
+              "id": "r4_s1",
+              "type": "sentence",
+              "text": "うん、いってらっしゃい。",
+              "communicative_function": "就寝準備に向かう参加者を見送る",
+              "topic": "就寝準備への移行",
+              "discourse_group": "r4_g1",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.97,
+                "pitch": 0.99,
+                "emphasis": 1.04,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.2
+              },
+              "duration_sec": 1.530875,
+              "audio": {
+                "key": "02f65089aa498c98feb11cbb1cd52c4dce8b0430b5cb5b276a4a25d9167b9bdf",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "e8cdcd4a6a3ee311d21fb4d9",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.530875
+              }
+            }
+          ],
+          "behaviors": []
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "questions": [
+    {
+      "id": "request_match",
+      "text": "1. 要望通りに修正されていましたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く要望通りではない",
+      "high_label": "非常に要望通りだった"
+    },
+    {
+      "id": "liking",
+      "text": "2. 今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好みではない",
+      "high_label": "非常に好み"
+    },
+    {
+      "id": "naturalness",
+      "text": "3. 会話はどのくらい自然でしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に不自然",
+      "high_label": "非常に自然"
+    },
+    {
+      "id": "impression",
+      "text": "4. ロボットの総合的な印象はいかがでしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に悪い",
+      "high_label": "非常に良い"
+    }
+  ],
+  "answers": {
+    "request_match": {
+      "score": 7,
+      "reason": ""
+    },
+    "liking": {
+      "score": 6,
+      "reason": ""
+    },
+    "naturalness": {
+      "score": 6,
+      "reason": ""
+    },
+    "impression": {
+      "score": 6,
+      "reason": ""
+    }
+  }
+}

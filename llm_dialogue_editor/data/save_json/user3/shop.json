@@ -1,0 +1,411 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "project": {
+    "participant_id": "user3",
+    "scene_id": "shop",
+    "scene_label": "対話場面",
+    "created_at": "2026-10-06T15:35:43"
+  },
+  "runtime_defaults": {
+    "default_face": {
+      "type": "emotion",
+      "emotion": "WarmSmile",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.4
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    },
+    "gaze_mode": "auto",
+    "head_tracking": "auto"
+  },
+  "request_history_refs": [
+    0
+  ],
+  "turns": [
+    {
+      "id": "turn_user_001",
+      "speaker": "user",
+      "text": "すみません、スーパーの場所が分からなくて。"
+    },
+    {
+      "id": "turn_robot_002",
+      "speaker": "robot",
+      "intention": "参加者の困っている状況を短く受け止め、スーパーまで案内できることを優しく伝える",
+      "response_timing": {
+        "trigger": "user_speech_end",
+        "require_user_speech": true,
+        "silence_hold_sec": 0.45,
+        "additional_delay_sec": 0.05,
+        "reason": "参加者の発話終了を自然に確認し、困っている参加者を待たせない範囲の短い追加待ちを置いて穏やかに応答を開始する"
+      },
+      "segments": [
+        {
+          "id": "turn_robot_002_s001",
+          "type": "sentence",
+          "text": "お困りでしたね、ここからスーパーまでご案内します。",
+          "duration_sec": 3.568125,
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.98,
+            "pitch": 1.03,
+            "emphasis": 1.06,
+            "joy": 0.32,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "empathic_acceptance",
+          "topic": "supermarket_directions",
+          "discourse_group": "turn_robot_002_g001",
+          "audio": {
+            "key": "129d8b692b0b5934133ba6abe1d5f46348e623ac52d331eee238d4d3f38d492d",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "d62f33c62904c5883928e6f2",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.568125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "turn_robot_002_face001",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 3.568125,
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 3,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "reason": "sentence「turn_robot_002_s001」全体（実測3.568125秒）の気遣いと案内の申し出に合わせ、発話開始から親和的で威圧感のない笑顔を保つ。発話全体が対象のため前倒しは0秒、終了後の追加余韻は設けない"
+        },
+        {
+          "id": "turn_robot_002_nod001",
+          "type": "nod",
+          "start_sec": 0.0,
+          "duration_sec": 0.4,
+          "reason": "sentence「turn_robot_002_s001」の対象語句「お困りでしたね」は約0.0〜1.4秒と推定する。語句が発話冒頭から始まるため前倒しは0秒とし、開始に小さなうなずきを合わせる。nodの実行時間は機械設定に従うため余韻目的では延長しない。単語時刻は未計測であり、厳密な同期は保証しない",
+          "strength": "small"
+        }
+      ]
+    },
+    {
+      "id": "turn_user_002",
+      "speaker": "user",
+      "text": "ありがとうございます。お願いします。"
+    },
+    {
+      "id": "turn_robot_003",
+      "speaker": "robot",
+      "intention": "把握しているスーパーまでの経路を、目印とともに簡潔に案内する",
+      "response_timing": {
+        "trigger": "user_speech_end",
+        "require_user_speech": true,
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.05,
+        "reason": "参加者の発話終了を自然な長さの無音で確認し、短い追加待ちの後に穏やかに案内を始める。複数文の文間判定は専用の仕組みに任せ、通常の終了判定を不必要に延ばさない"
+      },
+      "segments": [
+        {
+          "id": "turn_robot_003_s001",
+          "type": "sentence",
+          "text": "はい、ではご案内します。",
+          "duration_sec": 1.8705,
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.99,
+            "pitch": 1.02,
+            "emphasis": 1.05,
+            "joy": 0.28,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "guidance_transition",
+          "topic": "supermarket_directions",
+          "discourse_group": "turn_robot_003_g001",
+          "audio": {
+            "key": "dab0a35ba87b1bca95de564e20765d6656ff8fb3ede62200b41d62d12d52c658",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f3fab88048ab96be30db8963",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.8705
+          }
+        },
+        {
+          "id": "turn_robot_003_p001",
+          "type": "pause",
+          "duration_sec": 0.35,
+          "voice": {}
+        },
+        {
+          "id": "turn_robot_003_s002",
+          "type": "sentence",
+          "text": "ここから",
+          "duration_sec": 0.6033125,
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.99,
+            "pitch": 1.01,
+            "emphasis": 1.04,
+            "joy": 0.22,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "route_instruction",
+          "topic": "initial_direction",
+          "discourse_group": "turn_robot_003_g002",
+          "audio": {
+            "key": "f0236cc0bb50b05d66b5fe675542d1fb157bc3870055d9294438260a9364858b",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "10d9bef411747e69978159fa",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.6033125
+          }
+        },
+        {
+          "id": "turn_robot_003_p001b",
+          "type": "pause",
+          "duration_sec": 0.14,
+          "voice": {}
+        },
+        {
+          "id": "turn_robot_003_s002b",
+          "type": "sentence",
+          "text": "右",
+          "duration_sec": 0.35525,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.98,
+            "pitch": 1.02,
+            "emphasis": 1.14,
+            "joy": 0.22,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "route_instruction",
+          "topic": "initial_direction",
+          "discourse_group": "turn_robot_003_g002",
+          "audio": {
+            "key": "07967e6f1e59a9fbb5332208c8461e87861b42fe8767c584992c065c683642ab",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "4cd144aef4d693b4d5ca55f5",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.35525
+          }
+        },
+        {
+          "id": "turn_robot_003_p001c",
+          "type": "pause",
+          "duration_sec": 0.14,
+          "voice": {}
+        },
+        {
+          "id": "turn_robot_003_s002c",
+          "type": "sentence",
+          "text": "へお進みください。",
+          "duration_sec": 1.1631875,
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.99,
+            "pitch": 1.01,
+            "emphasis": 1.06,
+            "joy": 0.22,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "route_instruction",
+          "topic": "initial_direction",
+          "discourse_group": "turn_robot_003_g002",
+          "audio": {
+            "key": "36908a799c37c930cada1cbb8e143f608165bc9345909716b0c163f7dbd2fbff",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "781373bc20f33b4dc7291485",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.1631875
+          }
+        },
+        {
+          "id": "turn_robot_003_p002",
+          "type": "pause",
+          "duration_sec": 0.3,
+          "voice": {}
+        },
+        {
+          "id": "turn_robot_003_s003",
+          "type": "sentence",
+          "text": "青い案内板を過ぎると、",
+          "duration_sec": 1.7110625,
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.99,
+            "pitch": 1.01,
+            "emphasis": 1.06,
+            "joy": 0.22,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "route_instruction",
+          "topic": "route_landmark",
+          "discourse_group": "turn_robot_003_g003",
+          "audio": {
+            "key": "0b941657cbcb194a10e3a957195377cb8d81aef5e20dec2535c771aa3bc7ce68",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "a12fe6c14d565621d5ea2196",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.7110625
+          }
+        },
+        {
+          "id": "turn_robot_003_p003",
+          "type": "pause",
+          "duration_sec": 0.3,
+          "voice": {}
+        },
+        {
+          "id": "turn_robot_003_s004",
+          "type": "sentence",
+          "text": "フードコートの隣にスーパーがあります。",
+          "duration_sec": 2.5050625,
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.99,
+            "pitch": 1.02,
+            "emphasis": 1.07,
+            "joy": 0.26,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "destination_location",
+          "topic": "supermarket_location",
+          "discourse_group": "turn_robot_003_g004",
+          "audio": {
+            "key": "652662b4cfe0539219a2aa5ee26aacfeb0d2f1bee2b0bb2d1ba2bf8d8936b0a2",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "391a18e5cdf101eea17ae56e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.5050625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "turn_robot_003_face001",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 9.438375,
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 3,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "reason": "turn_robot_003の案内開始から目的地説明の終了まで、更新後の実測音声と文間pauseを合計した約9.438375秒に合わせて温かい表情を保つ。発話全体が対象のため前倒しは0秒、末尾pauseによる余韻は追加しない"
+        },
+        {
+          "id": "turn_robot_003_head001",
+          "type": "head_motion",
+          "start_sec": 2.84,
+          "duration_sec": 0.9,
+          "axes": {
+            "33": 128,
+            "34": 128,
+            "35": 160
+          },
+          "velocity": 1200,
+          "priority": 3,
+          "purpose": "indicate_direction",
+          "reason": "sentence「turn_robot_003_s002b」の対象語句「右」は、先行する実測音声とpauseから約2.964〜3.319秒と見積もる。約0.124秒前から首を向け、言い終わり後約0.421秒の余韻を持たせる。単語時刻は未計測であり厳密な同期は保証しない。参加者から見た右を示すためニコラ自身から見て左へ向き、gazeは併送しない。ニコラ自身から見て右向きではないためAU35の実機補正は不要"
+        }
+      ]
+    },
+    {
+      "id": "turn_user_003",
+      "speaker": "user",
+      "text": "分かりました。ありがとうございます。"
+    },
+    {
+      "id": "turn_robot_004",
+      "speaker": "robot",
+      "intention": "お礼を受け止め、参加者を引き止めず温かく見送る",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.05,
+        "reason": "参加者の発話終了を自然に確認し、短い追加待ちだけで穏やかに応答する。見送りで参加者を引き止めないよう、それ以上の待ちは設けない"
+      },
+      "segments": [
+        {
+          "id": "turn_robot_004_s001",
+          "type": "sentence",
+          "text": "こちらこそ、どうぞお気をつけて。",
+          "duration_sec": 2.4625,
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.98,
+            "pitch": 1.03,
+            "emphasis": 1.06,
+            "joy": 0.32,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "warm_sendoff",
+          "topic": "conversation_closure",
+          "discourse_group": "turn_robot_004_g001",
+          "audio": {
+            "key": "152e5f120ab9f3f424012b090ed1edd83c05a7d1c5c0a916d5f2472205ed4974",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "12a6503b2e63c499b7b98189",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.4625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "turn_robot_004_nod001",
+          "type": "nod",
+          "start_sec": 1.4,
+          "duration_sec": 0.4,
+          "reason": "sentence「turn_robot_004_s001」の対象語句「お気をつけて」は約1.45〜2.35秒と推定する。語句の開始より約0.05秒前の1.4秒から小さなうなずきを始め、温かい見送りを添える。nodの実行時間は機械設定に従うため、余韻目的の延長や反復は行わない。単語時刻は未計測であり厳密な同期は保証しない",
+          "strength": "small"
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-10-21T19:23:44",
+  "interaction_context": {
+    "person": "",
+    "state": "困り",
+    "situation": "スーパーの場所がわからない",
+    "task": "スーパーへの道案内",
+    "relationship": ""
+  }
+}

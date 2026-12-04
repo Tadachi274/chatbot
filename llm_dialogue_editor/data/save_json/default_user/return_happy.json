@@ -1,0 +1,372 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "return_happy",
+    "scene_label": "楽しい気分で帰宅",
+    "created_at": "2026-12-03T16:43:23"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 2,
+      "smile_overlay": {
+        "enabled": true,
+        "level": 1
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "13d7db8d-48f1-4d7a-b0d1-a79c681fae5b",
+          "type": "sentence",
+          "text": "おかえり！",
+          "duration_sec": 0.5819375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.0,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [
+            "13d7db8d-48f1-4d7a-b0d1-a79c681fae5b"
+          ],
+          "communicative_function": "帰宅の挨拶",
+          "topic": "帰宅",
+          "discourse_group": "帰宅の歓迎",
+          "audio": {
+            "key": "9d1d87544958f5b18b716ce88f830b6e7331bedd64a279da5c8dfeef4078a3a4",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "91ed91482075a19676c95c29",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.5819375
+          }
+        },
+        {
+          "id": "fffdf1c3-1e0e-4954-9b47-eac598bfe5de",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "44e7bb9e-9ddb-4018-ac1c-38efe896e028",
+          "type": "sentence",
+          "text": "なんだか楽しそうだね。",
+          "duration_sec": 1.537625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.0,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [
+            "44e7bb9e-9ddb-4018-ac1c-38efe896e028"
+          ],
+          "communicative_function": "相手の様子への言及",
+          "topic": "ユーザーの楽しい気分",
+          "discourse_group": "楽しい様子への気づき",
+          "audio": {
+            "key": "84af4f16cb7454903319bdcc91f61cbf60f56d88f89ac4e17fb444c040c2f516",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "ea7dce1a828990f74a2261dc",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.537625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "a940f028-e49d-49c8-ad6b-4568909fa1a3",
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 1,
+          "reason": "「おかえり！」から大きな歓迎の喜びを明確に見せるため、控えめな笑顔からWarmSmile level 2へ変更します。強い笑顔を約1秒に限定する継続条件を維持します。"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 1,
+          "duration_sec": 1,
+          "reason": "強い笑顔の後に口を開けない落ち着いた笑顔へ移る継続条件を反映します。発話が2秒以上のため、開始から計2秒で保持を終え、以降の基本表情への復帰はシステムに委ねます。",
+          "id": "807528f9-d42a-4ae3-9a4f-09690917f50d"
+        }
+      ]
+    },
+    {
+      "id": "turn_002",
+      "speaker": "user",
+      "text": "ただいま！今日、友達とボウリングに行って、初めてストライク出したんだ！"
+    },
+    {
+      "id": "turn_003",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "19e07b5c-1fc3-49d7-881b-138e6e66dfa9",
+          "type": "sentence",
+          "text": "おお、初ストライクおめでとう！",
+          "duration_sec": 2.2879375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.08,
+            "pitch": 1.1,
+            "emphasis": 1.3,
+            "joy": 0.7,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [
+            "19e07b5c-1fc3-49d7-881b-138e6e66dfa9"
+          ],
+          "communicative_function": "驚きと祝福",
+          "topic": "初めてのストライク",
+          "discourse_group": "初ストライクの祝福",
+          "audio": {
+            "key": "b574d63550a763c8f3d26cded2ef70a96548a3357a985529f2c42391f22a07ac",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "2282caf61dedf4ebe9aa1e03",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.2879375
+          }
+        },
+        {
+          "id": "a848fa6b-083e-4900-a6d9-5205ad23acf6",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "e936efbe-ee27-4bb4-a7ce-7ca39454ca42",
+          "type": "sentence",
+          "text": "友達も盛り上がった？",
+          "duration_sec": 1.4703125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.04,
+            "pitch": 1.08,
+            "emphasis": 1.15,
+            "joy": 0.6,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [
+            "e936efbe-ee27-4bb4-a7ce-7ca39454ca42"
+          ],
+          "communicative_function": "友人の反応についての質問",
+          "topic": "ストライクを出した際の友人の反応",
+          "discourse_group": "友人の反応への問いかけ",
+          "audio": {
+            "key": "ced6bab9bd74d504dbb7ee757c7bd98ceb4ed8dfc72de98feef6654c34723b73",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "17cbeb56a8fec8e29bad357f",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.4703125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "f7796f1a-7a57-46ba-afc3-0815d7bd14c7",
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "PositiveSurprise",
+            "level": 2
+          },
+          "start_sec": 0,
+          "duration_sec": 0.5,
+          "reason": "初ストライクへの短い驚きは今回の変更と競合しないため、既存設定を維持します。"
+        },
+        {
+          "id": "8a7535a7-268f-4332-8e9c-7316689d562a",
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.5,
+          "duration_sec": 1,
+          "reason": "初めての達成を祝う大きな感情表現として、RewardSmile level 3を1秒間維持します。承諾の発話ではないため、承諾時のWarmSmile指定には該当しません。"
+        },
+        {
+          "id": "47ee0728-5e44-48b7-83c5-773f2a4d0aac",
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 1.5,
+          "duration_sec": 1,
+          "reason": "強い笑顔の後に口を開けない落ち着いた笑顔へ移る既存の段階変化を維持します。質問を含む長い発話のため、最初の笑顔から約2秒後の2.5秒で保持を終え、基本表情への自動復帰に委ねます。"
+        }
+      ]
+    },
+    {
+      "id": "turn_004",
+      "speaker": "user",
+      "text": "それが、私より先に飛び上がって喜んでくれて。みんなでハイタッチしちゃった！"
+    },
+    {
+      "id": "turn_005",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "7de3c9e6-419b-4610-af16-bf24bef3e44f",
+          "type": "sentence",
+          "text": "それはうれしいね！",
+          "duration_sec": 1.09925,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.1,
+            "emphasis": 1.25,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "source_segment_ids": [
+            "7de3c9e6-419b-4610-af16-bf24bef3e44f"
+          ],
+          "communicative_function": "喜びへの共感",
+          "topic": "一緒に喜んでくれた友人との体験",
+          "discourse_group": "友人と喜びを共有したことへの共感",
+          "audio": {
+            "key": "4c9e490c408df8dba2442daa36445ca681836a5f6ffec9f6de7725495e707464",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "aefb0fd8991e8f4691c648bc",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.09925
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "3b010369-7f3f-4107-b383-f2ec9fcee23a",
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 1,
+          "reason": "「それはうれしいね！」で友人と喜びを共有した体験への共感を大きく表すため、WarmSmile level 2へ変更します。強い笑顔は約1秒とし、発話中ずっと維持しません。"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 1,
+          "duration_sec": 0.09925,
+          "reason": "強い笑顔の後は口を開けない落ち着いた笑顔へ移る継続条件を反映します。実測発話時間1.09925秒の残りを暫定保持時間とし、発話や音声は延長しません。最終的な配置調整はタイミング担当に委ねます。",
+          "id": "038e35a7-9d92-4725-bcf0-d8f83daaa4c3"
+        }
+      ]
+    },
+    {
+      "id": "turn_006",
+      "speaker": "user",
+      "text": "そう！帰り道もずっとその話してた。また一緒に行きたいな。"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-03T18:11:28"
+}

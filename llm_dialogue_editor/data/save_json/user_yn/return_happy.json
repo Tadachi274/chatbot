@@ -1,0 +1,318 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "project": {
+    "participant_id": "user_yn",
+    "scene_id": "return_happy",
+    "scene_label": "楽しい気分で帰宅",
+    "created_at": "2026-11-26T15:02:15"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "head_tracking": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmileOpenEyes",
+      "level": 2,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "u1",
+      "speaker": "user",
+      "text": "ただいま！"
+    },
+    {
+      "id": "r1",
+      "speaker": "robot",
+      "intention": "帰宅を迎え、声に表れた楽しそうな様子を受け止めて、今日の出来事へ関心を向ける。",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0.0,
+        "reason": "今回の明示指示に従い、発話終了判定0.6秒、終了判定後の追加待ち0秒を維持する。発話内の意味境界の間とは区別し、末尾pauseは追加しない。"
+      },
+      "segments": [
+        {
+          "id": "r1_s1",
+          "type": "sentence",
+          "text": "おかえり！",
+          "communicative_function": "帰宅の挨拶",
+          "topic": "帰宅",
+          "discourse_group": "r1_g1",
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.04,
+            "pitch": 1.08,
+            "emphasis": 1.26,
+            "joy": 0.6,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 0.5403125,
+          "audio": {
+            "key": "2007fd65932ba2a3a9fe00c718d8ddd47d199ecf8cae477cd74a8f4ef6d5787d",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "7bcd507494d1e596a6c96cdf",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.5403125
+          }
+        },
+        {
+          "id": "r1_s1_audio_gap_r1_s2",
+          "type": "pause",
+          "duration_sec": 0.5
+        },
+        {
+          "id": "r1_s2",
+          "type": "sentence",
+          "text": "声が弾んでて、楽しそうだね。",
+          "communicative_function": "楽しそうな様子の受け止め",
+          "topic": "帰宅時の様子",
+          "discourse_group": "r1_g2",
+          "voice": {
+            "volume": 1.45,
+            "rate": 1.02,
+            "pitch": 1.07,
+            "emphasis": 1.42,
+            "joy": 0.65,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 2.351375,
+          "audio": {
+            "key": "e1424f5419317850eb833ca997de83fbc0d02285ec81d769d7c8a209a565b19a",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "cece50f107a38cd492f73e94",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.351375
+          }
+        },
+        {
+          "id": "r1_s2_audio_gap_r1_s3",
+          "type": "pause",
+          "duration_sec": 0.6
+        },
+        {
+          "id": "r1_s3",
+          "type": "sentence",
+          "text": "今日はどんなことがあったの？",
+          "communicative_function": "出来事への関心を示す問いかけ",
+          "topic": "今日の出来事",
+          "discourse_group": "r1_g3",
+          "voice": {
+            "volume": 1.36,
+            "rate": 1.04,
+            "pitch": 1.08,
+            "emphasis": 1.36,
+            "joy": 0.5,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 2.0895625,
+          "audio": {
+            "key": "88f288490aaa5234ec679a8b385227ebd1e334ebfb76b2e7a14569137d04e395",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "8505bd9922288190f00c3267",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.0895625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "r1_face_welcome",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 5.83,
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "priority": 5
+          },
+          "reason": "TTS実測長と既存pauseで再確認し、開始0秒・保持5.83秒を維持する。起点の対象はr1_s1「おかえり！」で、語句区間は約0〜0.5403125秒と推定する。冒頭のため前倒し0秒、歓迎後の保持は5.2896875秒とし、r1_s2「声が弾んでて、楽しそうだね。」の音声区間1.0403125〜3.3916875秒から、r1_s3「今日はどんなことがあったの？」の音声区間3.9916875〜6.08125秒へ温かさをつなぐ。意味境界のpauseは0.5秒・0.6秒のまま、表情の不要な再送はしない。発話末尾まで0.25125秒の自動復帰の余地を残すが、復帰完了は保証しない。語句時刻は未計測の推定であり、厳密な同期ではない。過去の楽しい余韻と落ち着きを維持し、復帰専用イベントや末尾pauseは追加しない。"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "speaker": "user",
+      "text": "友達と陶芸体験に行ってきたんだ。作ってる途中で、二人とも笑いが止まらなくなっちゃった。"
+    },
+    {
+      "id": "r2",
+      "speaker": "robot",
+      "intention": "陶芸中に笑い合ったという具体的な話を受け、印象的な場面を自然に語ってもらう。",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0.0,
+        "reason": "今回の明示指示に従い、発話終了判定0.6秒、終了判定後の追加待ち0秒を維持する。利用者の複数文はmulti_sentence_user_turnの予定文間処理で扱い、そのために通常の終了判定を延長しない。"
+      },
+      "segments": [
+        {
+          "id": "r2_s1",
+          "type": "sentence",
+          "text": "器を作りながら、そんなに笑っちゃったんだね。",
+          "communicative_function": "語られた楽しい体験の受け止め",
+          "topic": "友達との陶芸体験",
+          "discourse_group": "r2_g1",
+          "voice": {
+            "volume": 1.48,
+            "rate": 1.03,
+            "pitch": 1.07,
+            "emphasis": 1.46,
+            "joy": 0.65,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 3.1144375,
+          "audio": {
+            "key": "a811e26a554f351e4c940cf818d47096891129c9aa72ebf0f63c3ca4d723900e",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "7b400c60780a539cb31fe5dd",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.1144375
+          }
+        },
+        {
+          "id": "r2_s1_audio_gap_r2_s2",
+          "type": "pause",
+          "duration_sec": 0.55
+        },
+        {
+          "id": "r2_s2",
+          "type": "sentence",
+          "text": "何がきっかけだったの？",
+          "communicative_function": "印象的な場面を引き出す問いかけ",
+          "topic": "陶芸中に笑ったきっかけ",
+          "discourse_group": "r2_g2",
+          "voice": {
+            "volume": 1.38,
+            "rate": 1.05,
+            "pitch": 1.08,
+            "emphasis": 1.4,
+            "joy": 0.55,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 1.46675,
+          "audio": {
+            "key": "873c7188f99311456d430eda71590be8000a952cee2af46237f56d3681a0e917",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "e447630f8ee8ec9642d7c9b2",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.46675
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "r2_face_reception",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 4.88,
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmileOpenEyes",
+            "level": 3,
+            "priority": 5
+          },
+          "reason": "TTS実測長と既存pauseで再確認し、開始0秒・保持4.88秒を維持する。対象はr2_s1「器を作りながら、そんなに笑っちゃったんだね。」で、語句区間は約0〜3.1144375秒と推定する。冒頭のため前倒し0秒、語句後の保持1.7655625秒で、r2_s2「何がきっかけだったの？」の音声区間3.6644375〜5.1311875秒にも楽しむ表情を自然につなぐ。受け止めから問いかけへの意味境界は既存の0.55秒を維持し、表情は再送しない。発話末尾まで0.2511875秒の自動復帰の余地を残すが、復帰完了は保証しない。語句時刻は未計測の推定であり、厳密な同期ではない。過去の楽しさの共有と落ち着きを維持し、保持時間や強度の累積変更はしない。"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "speaker": "user",
+      "text": "友達のカップの持ち手が大きくなりすぎて、『これ、小さなバケツだね』って。そう言ったらもう、二人とも笑っちゃって、しばらく手が止まってた。"
+    },
+    {
+      "id": "r3",
+      "speaker": "robot",
+      "intention": "面白かった理由を聞き、内容を言い直したり質問を重ねたりせず、短い言葉の反応で楽しさを共有する。",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0.0,
+        "reason": "今回の明示指示に従い、発話終了判定0.6秒、終了判定後の追加待ち0秒を維持する。利用者の複数文はmulti_sentence_user_turnの予定文間処理で扱う。余韻のための追加待ちやロボット発話末尾のpauseは設けない。"
+      },
+      "segments": [
+        {
+          "id": "r3_s1",
+          "type": "sentence",
+          "text": "そうなんだ！",
+          "communicative_function": "短い言葉の反応で楽しさを共有する",
+          "topic": "バケツのようなカップを囲んで笑った場面",
+          "discourse_group": "r3_g1",
+          "voice": {
+            "volume": 1.46,
+            "rate": 1.09,
+            "pitch": 1.16,
+            "emphasis": 1.65,
+            "joy": 1.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 0.5910625,
+          "audio": {
+            "key": "5dc04b0b14572b6c144b2ead7f47b11182689d68dc2a5fd257bd466970518683",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "220ff86c1956935e8e341a6d",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.5910625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "r3_face_shared_enjoyment",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 0.78,
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "priority": 5
+          },
+          "reason": "対象はr3_s1「そうなんだ！」。変更後のTTSについて提供された実測長0.5910625秒を基準とし、対象語句の区間を約0〜0.5910625秒と推定する。単語別時刻は未計測であり、厳密な同期ではない。発話冒頭のため前倒し0秒、開始0秒を維持する。保持時間を0.75秒から0.78秒へ調整し、語句終了後の余韻を0.1889375秒とする。これは旧配置の約0.19秒の余韻を維持するための音声長に伴う調整であり、過去の要望の累積適用ではない。短い反応の途中で笑顔を弱めないよう語句全体を覆い、既存のAffiliativeSmile level 3と軸差分の状態は変更しない。基本表情への段階的復帰はシステムに任せ、表情保持によって後続発話を遅らせない。復帰用イベント、末尾pause、笑い声用の間、首動作、視線指示は追加しない。"
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-11-26T16:24:06"
+}

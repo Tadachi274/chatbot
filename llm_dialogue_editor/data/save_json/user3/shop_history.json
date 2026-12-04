@@ -1,0 +1,3130 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user3",
+  "scene_id": "shop",
+  "entries": [
+    {
+      "id": "revision_20261021_191729",
+      "user_request": "優しく",
+      "request_analysis": {
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-5.6-sol",
+        "source": {
+          "source_file": "要望分析用.xlsx",
+          "sha256": "dab8d92287171e2f6a5cc27d502ca3ce4aaf280ad6350355692acc82711878a2",
+          "policy_version": "request-analysis-v4"
+        },
+        "rules_snapshot": [
+          {
+            "code": "101",
+            "category": "Yes",
+            "label": "笑顔を好む",
+            "example": "笑顔についての好意的な意見を述べている、笑顔が欲しい",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B2:D2"
+          },
+          {
+            "code": "102",
+            "category": "Yes",
+            "label": "人間らしい表情や動きを好む",
+            "example": "人間らしい表情や顔の動きについての好意的な意見",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B3:D3"
+          },
+          {
+            "code": "103",
+            "category": "Yes",
+            "label": "人間らしい声を好む",
+            "example": "人間らしい声やトーン、ロボットの感情に合わせた声色についての言及\n優しい声で話して欲しい、機械的な音声を好まない、声が冷たい感じがする",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B4:D4"
+          },
+          {
+            "code": "104",
+            "category": "Yes",
+            "label": "その他",
+            "example": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について好意的な意見を述べている",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B5:D5"
+          },
+          {
+            "code": "111",
+            "category": "No",
+            "label": "笑顔を好まない",
+            "example": "笑顔について否定的な意見を述べている、笑顔が怖い、",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B6:D6"
+          },
+          {
+            "code": "112",
+            "category": "No",
+            "label": "人間らしい表情を好まない",
+            "example": "人間らしい外見が怖い、ロボットらしい方が安心する",
+            "source_instruction": "",
+            "instruction": "笑顔以外の表情変化とうなづきを入れない。視線追従を止める。停止は首の既定値を定期送信するhead_tracking=fixedで指定し、意図のある首動作は一時的に許可する。",
+            "source_cell": "Sheet1!B7:D7"
+          },
+          {
+            "code": "113",
+            "category": "No",
+            "label": "人間らしい声を好まない",
+            "example": "機械的な音声が良い、声に感情を乗せないでほしい、一定のトーンを好む",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B8:D8"
+          },
+          {
+            "code": "114",
+            "category": "No",
+            "label": "その他",
+            "example": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について否定的な意見を述べている",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B9:D9"
+          },
+          {
+            "code": "201",
+            "category": "Partner",
+            "label": "距離感が近いことを望む",
+            "example": "人間と同じくらいの距離感を望む。\nフランクさやフレンドリーさを望む。",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B13:D13"
+          },
+          {
+            "code": "202",
+            "category": "Partner",
+            "label": "発話重視",
+            "example": "性能面よりも何を言ってくれるかに重きを置く。\n相手を思った言葉を言ってくれると嬉しい。",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B14:D14"
+          },
+          {
+            "code": "203",
+            "category": "Partner",
+            "label": "協働することを望む",
+            "example": "一緒にお手伝いをしたり、一緒に考えたり、共通の目標に向かって共に行動することを望む。\n指示したことを行うだけ、質問に答えてくれるだけでなく、一緒に何かすることを望む",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B15:D15"
+          },
+          {
+            "code": "204",
+            "category": "Partner",
+            "label": "気持ちの理解を望む",
+            "example": "こちら側の気持ちを受けた返事や声色を望む",
+            "source_instruction": "",
+            "instruction": "『一緒に』などの言葉、情報や提案の理由の説明を補足候補とする。全てを入れる義務はない。文脈に合い、不自然・冗長にならない候補だけを必要な範囲で選ぶ。既に協働が伝わるなら追加しなくてよい。",
+            "source_cell": "Sheet1!B16:D16"
+          },
+          {
+            "code": "205",
+            "category": "Partner",
+            "label": "その他",
+            "example": "上記のサブカテゴリに属さないがPartnerとして関わりたい旨について言及している",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B17:D17"
+          },
+          {
+            "code": "211",
+            "category": "Tool",
+            "label": "一定の距離感を保つことを望む",
+            "example": "ロボットと人間に一定の距離感がほしい。ロボットはロボットであってほしい。\nフレンドリーさやフランクさを望まない。",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B18:D18"
+          },
+          {
+            "code": "212",
+            "category": "Tool",
+            "label": "性能重視",
+            "example": "発話や話し方より何ができるかに重きを置く。\nロボットの誤りを気にすることが多い。",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B19:D19"
+          },
+          {
+            "code": "213",
+            "category": "Tool",
+            "label": "気持ちを察しないでほしい",
+            "example": "こちら側の気持ちを理解しないでほしい",
+            "source_instruction": "",
+            "instruction": "",
+            "source_cell": "Sheet1!B20:D20"
+          }
+        ],
+        "result": {
+          "classifications": {
+            "human_likeness": {
+              "value": "Yes",
+              "codes": [
+                "103"
+              ],
+              "evidence": "「優しく」という要望は、機械的・冷淡ではない、穏やかで人間らしい声やトーンを望むものと判断した。"
+            },
+            "relationship": {
+              "value": "Partner",
+              "codes": [
+                "202",
+                "204"
+              ],
+              "evidence": "「優しく」という要望と、利用者が場所が分からず困っている状況から、単に案内情報を提示するだけでなく、気持ちに配慮した言葉や応答を望んでいると判断した。"
+            }
+          },
+          "additions": [
+            {
+              "category": "Yes",
+              "source_codes": [
+                "101",
+                "102"
+              ],
+              "instruction": "穏やかな笑顔を基調とし、表情やうなずきも威圧感のない自然なものにする。",
+              "scope": {
+                "type": "global",
+                "target_ids": []
+              }
+            },
+            {
+              "category": "Partner",
+              "source_codes": [
+                "202",
+                "204"
+              ],
+              "instruction": "困っている状況を受け止める短い気遣いを添えつつ、道案内は引き止めないよう簡潔に伝える。",
+              "scope": {
+                "type": "global",
+                "target_ids": []
+              }
+            }
+          ],
+          "constraints": [],
+          "unsupported": []
+        }
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "困り",
+        "situation": "スーパーの場所がわからない",
+        "task": "スーパーへの道案内",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "優しく",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "会話全体を、場所が分からず困っている参加者に優しく寄り添う表現へ調整する。背景情報に合わせて用件を「スーパーへの道案内」に変更し、困っている状況を受け止める短い気遣いを添えたうえで、ロボットが経路を把握している前提で簡潔に案内する。不足情報を尋ねるだけの確認ラリーは作らない。引き止めない自然な3ラリー（交互の6ターン）を保ち、問いかけを用いる場合は柔らかく伝える必要がある箇所に限って文末の「？」を使用する。"
+          },
+          {
+            "element": "voice",
+            "instruction": "全ロボット発話を、機械的・冷淡にならない穏やかで温かい声色と、威圧感のない優しい調子で話す。道案内は聞き取りやすさを保ち、過度にゆっくりさせず簡潔に伝える。"
+          },
+          {
+            "element": "face",
+            "instruction": "全体を穏やかな笑顔を基調とし、各発話の内容に応じて自然で控えめな表情を設定する。困りごとを受け止める場面では親和的で威圧感のない表情、案内と見送りでは温かい表情にする。"
+          },
+          {
+            "element": "motion",
+            "instruction": "気遣いや応答に合わせ、威圧感のない自然で小さなうなずきを必要な箇所だけに配置する。経路の方向を示す必要がある場合は手や腕ではなく首の向きで表し、head_motionのAU33〜35を使用してgazeを併送しない。相手への視線はgaze_mode=autoとhead_tracking=autoによる自動追従に任せる。"
+          },
+          {
+            "element": "timing",
+            "instruction": "変更後の言葉・声質と実音声長に合わせ、表情・うなずき・方向提示を再配置する。応答は参加者の発話終了を自然に確認してから穏やかに開始しつつ、困っている参加者を待たせたり引き止めたりしない。気遣いと経路説明など伝達目的が切り替わる箇所には少し長めの間を置き、同じ意味のまとまりでは一貫した間にする。ロボット発話末尾の間は設定しない。"
+          }
+        ],
+        "reason": "「優しく」という要望と分析補足を会話全体の言葉、声、表情、自然なうなずき、応答タイミングに反映する。背景情報では参加者がスーパーの場所が分からず困っており、タスクはスーパーへの道案内であるため、既存のトイレ案内は今回の背景と矛盾し、会話内容をスーパー案内へ更新する。困りごとを受け止める短い気遣いは加える一方、案内は簡潔にして参加者を引き止めない。言葉と声質が変わるため、実音声長に合わせた動作・表情・タイミングの再配置も必要となる。過去の継続要望はない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        },
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": true,
+          "status": "完了",
+          "source": {
+            "source_file": "要望分析用.xlsx",
+            "sha256": "dab8d92287171e2f6a5cc27d502ca3ce4aaf280ad6350355692acc82711878a2",
+            "policy_version": "request-analysis-v4"
+          },
+          "result": {
+            "classifications": {
+              "human_likeness": {
+                "value": "Yes",
+                "codes": [
+                  "103"
+                ],
+                "evidence": "「優しく」という要望は、機械的・冷淡ではない、穏やかで人間らしい声やトーンを望むものと判断した。"
+              },
+              "relationship": {
+                "value": "Partner",
+                "codes": [
+                  "202",
+                  "204"
+                ],
+                "evidence": "「優しく」という要望と、利用者が場所が分からず困っている状況から、単に案内情報を提示するだけでなく、気持ちに配慮した言葉や応答を望んでいると判断した。"
+              }
+            },
+            "additions": [
+              {
+                "category": "Yes",
+                "source_codes": [
+                  "101",
+                  "102"
+                ],
+                "instruction": "穏やかな笑顔を基調とし、表情やうなずきも威圧感のない自然なものにする。",
+                "scope": {
+                  "type": "global",
+                  "target_ids": []
+                }
+              },
+              {
+                "category": "Partner",
+                "source_codes": [
+                  "202",
+                  "204"
+                ],
+                "instruction": "困っている状況を受け止める短い気遣いを添えつつ、道案内は引き止めないよう簡潔に伝える。",
+                "scope": {
+                  "type": "global",
+                  "target_ids": []
+                }
+              }
+            ],
+            "constraints": [],
+            "unsupported": []
+          }
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "turn_user_001",
+            "turn_robot_002",
+            "turn_user_002",
+            "turn_robot_003",
+            "turn_user_003",
+            "turn_robot_004"
+          ],
+          "summary": "場所が分からず困っている参加者を短く気遣い、把握済みの経路を使ってスーパーへ簡潔に案内する、交互の3ラリーに更新した。会話用の経路として、現在地から右へ進み、青い案内板を過ぎた先のフードコート隣にスーパーがあると仮定した。既存の声質、表情、動作、タイミング値、request_history_refsは担当外のため維持した。"
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "turn_robot_002_s001",
+            "turn_robot_003_s001",
+            "turn_robot_003_s002",
+            "turn_robot_003_s002b",
+            "turn_robot_003_s002c",
+            "turn_robot_003_s003",
+            "turn_robot_003_s004",
+            "turn_robot_004_s001"
+          ],
+          "summary": "全ロボット発話の声質を、親しみと信頼性を参考にした穏やかで温かい調子へ調整した。音量を基準付近まで上げ、速さは0.98〜0.99として過度に遅くせず、柔らかな高さと抑揚、知覚しやすいjoyを設定した。道案内では明瞭さを優先し、「右」の強調は維持した。発話テキスト、構成、実測音声長、動作、表情、タイミング、音声生成先は変更していない。"
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "turn_robot_002",
+            "turn_robot_003",
+            "turn_robot_004"
+          ],
+          "summary": "全体の基調であるWarmSmile level 1を維持し、困りごとを受け止める最初の発話では親和的なAffiliativeSmile level 2、経路案内と見送りでは穏やかなWarmSmile level 1が続く構成に調整した。発話内容と一致しなかった案内途中の強い笑顔への切り替えは削除し、表情変化を控えめで自然にした。"
+        },
+        {
+          "element": "motion",
+          "target_ids": [
+            "runtime_defaults.head_tracking",
+            "turn_robot_002_nod001",
+            "turn_robot_003_head001"
+          ],
+          "summary": "気遣いの冒頭にあった大きなお辞儀を、威圧感のない小さなうなずきへ変更した。経路の「右」は実音声とpauseに合わせ、参加者から見た右を首のAU35だけで自然に示す配置へ修正した。見送りの既存の小さなうなずきは要望に合うため維持し、相手への視線はgazeを追加せず自動追従に任せた。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "turn_robot_002",
+            "turn_robot_002_face001",
+            "turn_robot_002_nod001",
+            "turn_robot_003",
+            "turn_robot_003_p001c",
+            "turn_robot_003_face001",
+            "turn_robot_003_head001",
+            "turn_robot_004",
+            "turn_robot_004_nod001"
+          ],
+          "summary": "実測済みの音声長を維持し、参加者の発話終了を自然に確認してから短い追加待ちで穏やかに応答するよう調整した。案内開始から経路説明への切り替えは0.35秒、経路説明内は0.14秒、目印・目的地への切り替えは各0.3秒とし、末尾pauseは追加していない。会話内容、声質、表情・動作の種類は変更していない。"
+        }
+      ],
+      "changes": [
+        {
+          "target_ids": [
+            "turn_user_001",
+            "turn_user_002",
+            "turn_user_003"
+          ],
+          "element": "text",
+          "description": "参加者の発話を、スーパーの場所が分からず困っている状況、案内の依頼、理解とお礼が自然につながる内容へ変更した。"
+        },
+        {
+          "target_ids": [
+            "turn_robot_002"
+          ],
+          "element": "text",
+          "description": "不足情報を尋ねず、「お困りでしたね」と短く受け止めたうえで、スーパーまで案内すると優しく伝える表現へ変更した。"
+        },
+        {
+          "target_ids": [
+            "turn_robot_003"
+          ],
+          "element": "text",
+          "description": "用件をトイレ案内からスーパーへの道案内へ変更した。経路を把握している前提で、右方向、青い案内板、フードコート隣という順に簡潔に案内した。経路と目印の配置は話し方を試すための会話用仮定である。"
+        },
+        {
+          "target_ids": [
+            "turn_robot_004"
+          ],
+          "element": "text",
+          "description": "参加者を引き止めず、感謝を受け止めながら優しく見送る短い表現へ変更した。"
+        },
+        {
+          "target_ids": [
+            "turn_robot_002_s001",
+            "turn_robot_003_s001",
+            "turn_robot_003_s002",
+            "turn_robot_003_s002b",
+            "turn_robot_003_s002c",
+            "turn_robot_003_s003",
+            "turn_robot_003_s004",
+            "turn_robot_004_s001"
+          ],
+          "element": "text_metadata",
+          "description": "各ロボットsentenceにcommunicative_function、topic、discourse_groupを付与し、気遣い、案内への移行、進行方向、目印、目的地、見送りの意味のまとまりを区別した。"
+        },
+        {
+          "target_ids": [],
+          "element": "dialogue_structure",
+          "description": "不足情報の確認だけを目的とするラリーは設けず、ロボット3発話と参加者3発話が交互に続く既存の3ラリー構成を維持した。柔らかい問いかけが不要な展開のため、疑問符は追加していない。"
+        },
+        {
+          "target_id": "turn_robot_002_s001",
+          "before": {
+            "rate": 1.02,
+            "pitch": 0.98,
+            "volume": 1.0,
+            "emphasis": 1.04,
+            "joy": 0.14,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 0.98,
+            "pitch": 1.03,
+            "volume": 1.28,
+            "emphasis": 1.06,
+            "joy": 0.32,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "困りごとを受け止める発話に、親しみを参考にした聞き取りやすく温かな声色を与えた。joyは微小差ではなく比較して感じ取りやすい0.32まで上げ、不要な怒りや悲しみは加えていない。"
+        },
+        {
+          "target_id": "turn_robot_003_s001",
+          "before": {
+            "rate": 0.96,
+            "pitch": 0.98,
+            "volume": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.1,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 0.99,
+            "pitch": 1.02,
+            "volume": 1.27,
+            "emphasis": 1.05,
+            "joy": 0.28,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "案内開始を優しく伝えつつ、過度にゆっくりした印象にならない速度へ調整した。"
+        },
+        {
+          "target_ids": [
+            "turn_robot_003_s002",
+            "turn_robot_003_s002b",
+            "turn_robot_003_s002c",
+            "turn_robot_003_s003"
+          ],
+          "before_summary": "rateは0.94〜0.96、pitchは0.97〜1.00、volumeは0.98〜1.04、joyは0.08〜0.10だった。",
+          "after_summary": "rateを0.98〜0.99、pitchを1.01〜1.02、volumeを1.28〜1.30、joyを0.22に調整した。「右」のemphasisは1.14を維持した。",
+          "reason": "同じ道案内のまとまりで温かく安定したトーンを保ち、音量と適度な抑揚で聞き取りやすさを確保した。方向語の明瞭な強調は弱めていない。"
+        },
+        {
+          "target_id": "turn_robot_003_s004",
+          "before": {
+            "rate": 0.96,
+            "pitch": 0.98,
+            "volume": 1.0,
+            "emphasis": 1.02,
+            "joy": 0.1,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 0.99,
+            "pitch": 1.02,
+            "volume": 1.28,
+            "emphasis": 1.07,
+            "joy": 0.26,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "目的地の位置を明瞭に伝えながら、説明の締めが冷淡にならないよう温かさを少し加えた。"
+        },
+        {
+          "target_id": "turn_robot_004_s001",
+          "before": {
+            "rate": 1.02,
+            "pitch": 0.98,
+            "volume": 1.0,
+            "emphasis": 1.03,
+            "joy": 0.14,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 0.98,
+            "pitch": 1.03,
+            "volume": 1.27,
+            "emphasis": 1.06,
+            "joy": 0.32,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "見送りを穏やかで優しい調子にし、親しみが聴感上伝わるようjoyを明確に上げた。威圧感につながる怒りは加えていない。"
+        },
+        {
+          "target_id": "runtime_defaults.default_face",
+          "action": "maintained",
+          "detail": "会話全体を穏やかな笑顔にする既存のWarmSmile level 1は今回の要望に合致するため維持した。"
+        },
+        {
+          "target_id": "turn_robot_002_face001",
+          "action": "updated",
+          "detail": "困りごとを受け止める場面のAffiliativeSmile level 2は維持し、実測音声3.568125秒の発話全体を覆うようduration_secを2.2秒から3.568125秒へ更新した。古い場面を参照していた理由文も、sentence「turn_robot_002_s001」の気遣いと案内の引き受けに対応する内容へ修正した。"
+        },
+        {
+          "target_id": "turn_robot_003_face001",
+          "action": "updated",
+          "detail": "案内全体を温かく控えめな表情で統一するため、WarmSmile level 1のduration_secを4.91秒から、実測音声と既存pauseを合計した9.418375秒へ更新した。"
+        },
+        {
+          "target_id": "turn_robot_003_face002",
+          "action": "removed",
+          "detail": "開始時刻4.91秒は見送りではなく経路の目印を説明する区間であり、理由文と実際の発話内容が一致していなかったため削除した。案内途中でAffiliativeSmile level 2へ強めず、WarmSmile level 1を保つことで自然で控えめな表情にした。"
+        },
+        {
+          "target_id": "turn_robot_004",
+          "action": "maintained_inherited_face",
+          "detail": "直前のWarmSmile level 1は次のemotion指定まで維持されるため、見送りでも温かい表情が継続する。維持だけを目的とした同一faceイベントの再送は追加していない。"
+        },
+        {
+          "target_id": "runtime_defaults.head_tracking",
+          "change": "head_trackingをautoとして明示した。",
+          "reason": "相手への視線維持は首動作やgazeコマンドを追加せず、自動追従に任せる担当指示を反映した。既存のgaze_mode=autoは維持した。"
+        },
+        {
+          "target_id": "turn_robot_002_nod001",
+          "change": "strengthをlargeからsmallへ、start_secを0.1から0.0へ、duration_secを0.8から0.4へ変更した。",
+          "reason": "現在の発話には理由に記載されていた「はい」やお辞儀がなく、困りごとを受け止める「お困りでしたね」に合わせた自然で小さなうなずきが適切なため。"
+        },
+        {
+          "target_id": "turn_robot_003_head001",
+          "change": "start_secを1.32から2.84へ、duration_secを1.19から0.9へ、velocityを35から1200へ、priorityを2から3へ変更し、方向語「右」の発話区間に再配置した。",
+          "reason": "「右」の実音声区間は、先行するsentenceとpauseを含め約2.964秒〜3.319秒であるため、約0.124秒前から首を向け、発話後約0.421秒保持する配置とした。参加者から見た右はニコラ自身から見て左なのでAU35=160を維持し、ニコラ自身の右向きに対する実機補正は不要と判断した。gazeは併送していない。"
+        },
+        {
+          "target_id": "turn_robot_004_nod001",
+          "change": "既存設定を維持した。",
+          "reason": "見送りの「お気をつけて」に合わせたsmallのうなずきは、今回の優しく威圧感のない動作条件を既に満たしているため。"
+        },
+        {
+          "target_id": "request_history_refs",
+          "change": "変更なし。",
+          "reason": "履歴参照はプログラム管理値であり、過去の継続要望もないためそのまま維持した。"
+        },
+        {
+          "target_id": "turn_robot_002",
+          "change": "silence_hold_sec=0.45、additional_delay_sec=0.05を維持し、自然な発話終了確認と短い追加待ちの意図をreasonへ明記した。"
+        },
+        {
+          "target_id": "turn_robot_003",
+          "change": "response_timingをsilence_hold_sec 0.25→0.4、additional_delay_sec 0.0→0.05へ変更した。急ぎ過ぎる終了判定を避けつつ、合計待ちを短く保って参加者を待たせない。"
+        },
+        {
+          "target_id": "turn_robot_003_p001",
+          "change": "案内開始のまとまりturn_robot_003_g001から経路説明turn_robot_003_g002への伝達目的切り替えと判断し、内部の間より長い0.35秒を維持した。"
+        },
+        {
+          "target_id": "turn_robot_003_p001c",
+          "change": "同じ経路説明のまとまりturn_robot_003_g002内で間をそろえるため、turn_robot_003_s002bとturn_robot_003_s002cの間を0.12秒→0.14秒へ変更した。"
+        },
+        {
+          "target_id": "turn_robot_003_p002",
+          "change": "初期方向turn_robot_003_g002から目印turn_robot_003_g003への話題切り替えとして、まとまり内部の0.14秒より長い0.3秒を維持した。"
+        },
+        {
+          "target_id": "turn_robot_003_p003",
+          "change": "目印turn_robot_003_g003から目的地turn_robot_003_g004への話題・伝達目的切り替えとして、0.3秒を維持した。"
+        },
+        {
+          "target_id": "turn_robot_003_face001",
+          "change": "turn_robot_003_p001cの増加分0.02秒を反映し、案内発話全体の実再生時間に合わせてduration_secを9.418375→9.438375へ更新した。"
+        },
+        {
+          "target_id": "turn_robot_003_head001",
+          "change": "対象sentenceはturn_robot_003_s002b、対象語句は「右」。推定区間2.964〜3.319秒、前倒し約0.124秒、余韻約0.421秒としてstart_sec=2.84、duration_sec=0.9を維持した。変更したpauseは対象語句より後ろのため再配置は不要。単語時刻は推定であり厳密な同期ではない。"
+        },
+        {
+          "target_id": "turn_robot_004",
+          "change": "silence_hold_sec=0.4を維持し、additional_delay_secを0.0→0.05へ変更した。発話終了確認後にごく短い間を置いて穏やかに見送り、参加者を引き止めない。"
+        },
+        {
+          "target_id": "turn_robot_004_nod001",
+          "change": "対象sentenceはturn_robot_004_s001、対象語句は「お気をつけて」。推定区間1.45〜2.35秒、前倒し約0.05秒としてstart_sec=1.4を維持した。nodは機械設定の実行時間に従うため、余韻目的の延長は行っていない。"
+        },
+        {
+          "target_id": "plot",
+          "change": "ロボット発話末尾にはpauseを追加していない。request_history_refs、interaction_context、TTS実測duration_sec、audio、発話テキスト、声質、sentence構成は変更していない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "fixed_scene",
+          "scene_label": "対話場面",
+          "created_at": "2026-10-06T15:35:43"
+        },
+        "runtime_defaults": {
+          "default_face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.4
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          },
+          "gaze_mode": "auto"
+        },
+        "turns": [
+          {
+            "id": "turn_user_001",
+            "speaker": "user",
+            "text": "道を教えてください。"
+          },
+          {
+            "id": "turn_robot_002",
+            "speaker": "robot",
+            "intention": "依頼を気軽に受け止め、目的地を自然に尋ねる",
+            "response_timing": {
+              "trigger": "user_speech_end",
+              "require_user_speech": true,
+              "silence_hold_sec": 0.45,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の自発的な発話を検出し、話し終えたことを確認してから応答を開始する"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_002_s001",
+                "type": "sentence",
+                "text": "はい、もちろんです。どちらへ行かれますか？",
+                "duration_sec": 2.2,
+                "voice": {
+                  "volume": 1.0,
+                  "rate": 1.02,
+                  "pitch": 0.98,
+                  "emphasis": 1.04,
+                  "joy": 0.14,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_002_face001",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 2.2,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "案内を快く引き受けて目的地を尋ねる場面に、親しみと協力的な姿勢が伝わる明るい笑顔を合わせる"
+              },
+              {
+                "id": "turn_robot_002_nod001",
+                "type": "nod",
+                "start_sec": 0.1,
+                "duration_sec": 0.8,
+                "reason": "冒頭の「はい」に合わせ、動きが明確に伝わる大きさで丁寧にお辞儀する",
+                "strength": "large"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_002",
+            "speaker": "user",
+            "text": "トイレに行きたいです。"
+          },
+          {
+            "id": "turn_robot_003",
+            "speaker": "robot",
+            "intention": "会話用に設定した進行方向と目印を、急いでいる相手へ簡潔に伝える",
+            "response_timing": {
+              "trigger": "user_speech_end",
+              "require_user_speech": true,
+              "silence_hold_sec": 0.25,
+              "additional_delay_sec": 0.0,
+              "reason": "参加者の発話終了を短い無音で確認し、急いでいる状況に合わせて追加の待ち時間を設けず速やかに行き先の確認を伝える"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_003_s001",
+                "type": "sentence",
+                "text": "トイレですね。",
+                "duration_sec": 0.85,
+                "voice": {
+                  "volume": 1.0,
+                  "rate": 0.96,
+                  "pitch": 0.98,
+                  "emphasis": 1.0,
+                  "joy": 0.1,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              },
+              {
+                "id": "turn_robot_003_p001",
+                "type": "pause",
+                "duration_sec": 0.35,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002",
+                "type": "sentence",
+                "text": "まず、",
+                "duration_sec": 0.25,
+                "voice": {
+                  "volume": 0.98,
+                  "rate": 0.96,
+                  "pitch": 0.97,
+                  "emphasis": 0.96,
+                  "joy": 0.08,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              },
+              {
+                "id": "turn_robot_003_p001b",
+                "type": "pause",
+                "duration_sec": 0.14,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002b",
+                "type": "sentence",
+                "text": "右",
+                "duration_sec": 0.2,
+                "voice": {
+                  "volume": 1.04,
+                  "rate": 0.94,
+                  "pitch": 1.0,
+                  "emphasis": 1.14,
+                  "joy": 0.08,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              },
+              {
+                "id": "turn_robot_003_p001c",
+                "type": "pause",
+                "duration_sec": 0.12,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002c",
+                "type": "sentence",
+                "text": "に行ってください。",
+                "duration_sec": 0.6,
+                "voice": {
+                  "volume": 1.01,
+                  "rate": 0.96,
+                  "pitch": 0.98,
+                  "emphasis": 1.06,
+                  "joy": 0.08,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              },
+              {
+                "id": "turn_robot_003_p002",
+                "type": "pause",
+                "duration_sec": 0.3,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s003",
+                "type": "sentence",
+                "text": "青い案内板を過ぎたら、",
+                "duration_sec": 1.35,
+                "voice": {
+                  "volume": 1.0,
+                  "rate": 0.96,
+                  "pitch": 0.98,
+                  "emphasis": 1.02,
+                  "joy": 0.1,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              },
+              {
+                "id": "turn_robot_003_p003",
+                "type": "pause",
+                "duration_sec": 0.3,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s004",
+                "type": "sentence",
+                "text": "フードコートの右隣です。",
+                "duration_sec": 1.45,
+                "voice": {
+                  "volume": 1.0,
+                  "rate": 0.96,
+                  "pitch": 0.98,
+                  "emphasis": 1.02,
+                  "joy": 0.1,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_003_face001",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.91,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 1,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "道順の説明中は情報の分かりやすさを妨げない、落ち着いた控えめな笑顔にする"
+              },
+              {
+                "id": "turn_robot_003_face002",
+                "type": "face",
+                "start_sec": 4.91,
+                "duration_sec": 1.0,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "別れ際の「気をつけてね」に合わせ、相手を気遣う親しみのある笑顔へ少し強める"
+              },
+              {
+                "id": "turn_robot_003_head001",
+                "type": "head_motion",
+                "start_sec": 1.32,
+                "duration_sec": 1.19,
+                "axes": {
+                  "33": 128,
+                  "34": 128,
+                  "35": 160
+                },
+                "velocity": 35,
+                "priority": 2,
+                "purpose": "indicate_direction",
+                "coordination_id": "turn_robot_003_direction_right_001",
+                "reason": "視線と同時に、案内対象者にとっての右方向であるニコラから見た左へ首を滑らかに向け、「右に行ってください」の案内中は短く保持する"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_003",
+            "speaker": "user",
+            "text": "ありがとう。行ってみます。"
+          },
+          {
+            "id": "turn_robot_004",
+            "speaker": "robot",
+            "intention": "参加者のお礼に対して、丁寧かつ短く応答する",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.0,
+              "reason": "急いでいる参加者を引き止めないよう、発話終了を確認して速やかに応答する"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_004_s001",
+                "type": "sentence",
+                "text": "どういたしまして。お気をつけて。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.0,
+                  "rate": 1.02,
+                  "pitch": 0.98,
+                  "emphasis": 1.03,
+                  "joy": 0.14,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_004_nod001",
+                "type": "nod",
+                "start_sec": 1.4,
+                "duration_sec": 0.4,
+                "reason": "最後の「お気をつけて」の言い終わりに合わせ、小さく自然なうなずきを一回入れて見送る",
+                "strength": "small"
+              }
+            ]
+          }
+        ],
+        "updated_at": "2026-10-13T16:14:46",
+        "interaction_context": {
+          "person": "大学生",
+          "state": "急ぎ",
+          "situation": "大型ショッピングモール",
+          "task": "トイレへの道案内",
+          "relationship": "パートナー"
+        },
+        "request_history_refs": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "project": {
+          "participant_id": "user3",
+          "scene_id": "shop",
+          "scene_label": "対話場面",
+          "created_at": "2026-10-06T15:35:43"
+        },
+        "runtime_defaults": {
+          "default_face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.4
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          },
+          "gaze_mode": "auto",
+          "head_tracking": "auto"
+        },
+        "request_history_refs": [
+          0
+        ],
+        "turns": [
+          {
+            "id": "turn_user_001",
+            "speaker": "user",
+            "text": "すみません、スーパーの場所が分からなくて。"
+          },
+          {
+            "id": "turn_robot_002",
+            "speaker": "robot",
+            "intention": "参加者の困っている状況を短く受け止め、スーパーまで案内できることを優しく伝える",
+            "response_timing": {
+              "trigger": "user_speech_end",
+              "require_user_speech": true,
+              "silence_hold_sec": 0.45,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の発話終了を自然に確認し、困っている参加者を待たせない範囲の短い追加待ちを置いて穏やかに応答を開始する"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_002_s001",
+                "type": "sentence",
+                "text": "お困りでしたね、ここからスーパーまでご案内します。",
+                "duration_sec": 3.568125,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.98,
+                  "pitch": 1.03,
+                  "emphasis": 1.06,
+                  "joy": 0.32,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "empathic_acceptance",
+                "topic": "supermarket_directions",
+                "discourse_group": "turn_robot_002_g001",
+                "audio": {
+                  "key": "129d8b692b0b5934133ba6abe1d5f46348e623ac52d331eee238d4d3f38d492d",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d62f33c62904c5883928e6f2",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.568125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_002_face001",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 3.568125,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "sentence「turn_robot_002_s001」全体（実測3.568125秒）の気遣いと案内の申し出に合わせ、発話開始から親和的で威圧感のない笑顔を保つ。発話全体が対象のため前倒しは0秒、終了後の追加余韻は設けない"
+              },
+              {
+                "id": "turn_robot_002_nod001",
+                "type": "nod",
+                "start_sec": 0.0,
+                "duration_sec": 0.4,
+                "reason": "sentence「turn_robot_002_s001」の対象語句「お困りでしたね」は約0.0〜1.4秒と推定する。語句が発話冒頭から始まるため前倒しは0秒とし、開始に小さなうなずきを合わせる。nodの実行時間は機械設定に従うため余韻目的では延長しない。単語時刻は未計測であり、厳密な同期は保証しない",
+                "strength": "small"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_002",
+            "speaker": "user",
+            "text": "ありがとうございます。お願いします。"
+          },
+          {
+            "id": "turn_robot_003",
+            "speaker": "robot",
+            "intention": "把握しているスーパーまでの経路を、目印とともに簡潔に案内する",
+            "response_timing": {
+              "trigger": "user_speech_end",
+              "require_user_speech": true,
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の発話終了を自然な長さの無音で確認し、短い追加待ちの後に穏やかに案内を始める。複数文の文間判定は専用の仕組みに任せ、通常の終了判定を不必要に延ばさない"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_003_s001",
+                "type": "sentence",
+                "text": "はい、ではご案内します。",
+                "duration_sec": 1.8705,
+                "voice": {
+                  "volume": 1.27,
+                  "rate": 0.99,
+                  "pitch": 1.02,
+                  "emphasis": 1.05,
+                  "joy": 0.28,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "guidance_transition",
+                "topic": "supermarket_directions",
+                "discourse_group": "turn_robot_003_g001",
+                "audio": {
+                  "key": "dab0a35ba87b1bca95de564e20765d6656ff8fb3ede62200b41d62d12d52c658",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "f3fab88048ab96be30db8963",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.8705
+                }
+              },
+              {
+                "id": "turn_robot_003_p001",
+                "type": "pause",
+                "duration_sec": 0.35,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002",
+                "type": "sentence",
+                "text": "ここから",
+                "duration_sec": 0.6033125,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.01,
+                  "emphasis": 1.04,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "initial_direction",
+                "discourse_group": "turn_robot_003_g002",
+                "audio": {
+                  "key": "f0236cc0bb50b05d66b5fe675542d1fb157bc3870055d9294438260a9364858b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "10d9bef411747e69978159fa",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.6033125
+                }
+              },
+              {
+                "id": "turn_robot_003_p001b",
+                "type": "pause",
+                "duration_sec": 0.14,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002b",
+                "type": "sentence",
+                "text": "右",
+                "duration_sec": 0.35525,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 0.98,
+                  "pitch": 1.02,
+                  "emphasis": 1.14,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "initial_direction",
+                "discourse_group": "turn_robot_003_g002",
+                "audio": {
+                  "key": "07967e6f1e59a9fbb5332208c8461e87861b42fe8767c584992c065c683642ab",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4cd144aef4d693b4d5ca55f5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.35525
+                }
+              },
+              {
+                "id": "turn_robot_003_p001c",
+                "type": "pause",
+                "duration_sec": 0.14,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002c",
+                "type": "sentence",
+                "text": "へお進みください。",
+                "duration_sec": 1.1631875,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.01,
+                  "emphasis": 1.06,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "initial_direction",
+                "discourse_group": "turn_robot_003_g002",
+                "audio": {
+                  "key": "36908a799c37c930cada1cbb8e143f608165bc9345909716b0c163f7dbd2fbff",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "781373bc20f33b4dc7291485",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1631875
+                }
+              },
+              {
+                "id": "turn_robot_003_p002",
+                "type": "pause",
+                "duration_sec": 0.3,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s003",
+                "type": "sentence",
+                "text": "青い案内板を過ぎると、",
+                "duration_sec": 1.7110625,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.01,
+                  "emphasis": 1.06,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "route_landmark",
+                "discourse_group": "turn_robot_003_g003",
+                "audio": {
+                  "key": "0b941657cbcb194a10e3a957195377cb8d81aef5e20dec2535c771aa3bc7ce68",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "a12fe6c14d565621d5ea2196",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.7110625
+                }
+              },
+              {
+                "id": "turn_robot_003_p003",
+                "type": "pause",
+                "duration_sec": 0.3,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s004",
+                "type": "sentence",
+                "text": "フードコートの隣にスーパーがあります。",
+                "duration_sec": 2.5050625,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.02,
+                  "emphasis": 1.07,
+                  "joy": 0.26,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "destination_location",
+                "topic": "supermarket_location",
+                "discourse_group": "turn_robot_003_g004",
+                "audio": {
+                  "key": "652662b4cfe0539219a2aa5ee26aacfeb0d2f1bee2b0bb2d1ba2bf8d8936b0a2",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "391a18e5cdf101eea17ae56e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.5050625
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_003_face001",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 9.438375,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 1,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "turn_robot_003の案内開始から目的地説明の終了まで、更新後の実測音声と文間pauseを合計した約9.438375秒に合わせて温かい表情を保つ。発話全体が対象のため前倒しは0秒、末尾pauseによる余韻は追加しない"
+              },
+              {
+                "id": "turn_robot_003_head001",
+                "type": "head_motion",
+                "start_sec": 2.84,
+                "duration_sec": 0.9,
+                "axes": {
+                  "33": 128,
+                  "34": 128,
+                  "35": 160
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "purpose": "indicate_direction",
+                "reason": "sentence「turn_robot_003_s002b」の対象語句「右」は、先行する実測音声とpauseから約2.964〜3.319秒と見積もる。約0.124秒前から首を向け、言い終わり後約0.421秒の余韻を持たせる。単語時刻は未計測であり厳密な同期は保証しない。参加者から見た右を示すためニコラ自身から見て左へ向き、gazeは併送しない。ニコラ自身から見て右向きではないためAU35の実機補正は不要"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_003",
+            "speaker": "user",
+            "text": "分かりました。ありがとうございます。"
+          },
+          {
+            "id": "turn_robot_004",
+            "speaker": "robot",
+            "intention": "お礼を受け止め、参加者を引き止めず温かく見送る",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の発話終了を自然に確認し、短い追加待ちだけで穏やかに応答する。見送りで参加者を引き止めないよう、それ以上の待ちは設けない"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_004_s001",
+                "type": "sentence",
+                "text": "こちらこそ、どうぞお気をつけて。",
+                "duration_sec": 2.4625,
+                "voice": {
+                  "volume": 1.27,
+                  "rate": 0.98,
+                  "pitch": 1.03,
+                  "emphasis": 1.06,
+                  "joy": 0.32,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "warm_sendoff",
+                "topic": "conversation_closure",
+                "discourse_group": "turn_robot_004_g001",
+                "audio": {
+                  "key": "152e5f120ab9f3f424012b090ed1edd83c05a7d1c5c0a916d5f2472205ed4974",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "12a6503b2e63c499b7b98189",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.4625
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_004_nod001",
+                "type": "nod",
+                "start_sec": 1.4,
+                "duration_sec": 0.4,
+                "reason": "sentence「turn_robot_004_s001」の対象語句「お気をつけて」は約1.45〜2.35秒と推定する。語句の開始より約0.05秒前の1.4秒から小さなうなずきを始め、温かい見送りを添える。nodの実行時間は機械設定に従うため、余韻目的の延長や反復は行わない。単語時刻は未計測であり厳密な同期は保証しない",
+                "strength": "small"
+              }
+            ]
+          }
+        ],
+        "updated_at": "2026-10-13T16:14:46",
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-10-21T19:17:29"
+    },
+    {
+      "id": "revision_20261021_192247",
+      "user_request": "優しく",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "困り",
+        "situation": "スーパーの場所がわからない",
+        "task": "スーパーへの道案内",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "優しく",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "困っている参加者にスーパーへの道を案内する初期対話を、ロボット3発話と参加者3発話が交互になる基本3ラリー（合計6ターン）で作成する。ロボットは現在地・目的地・経路を把握しているものとして具体的な経路を仮定し、情報不足を埋めるだけの確認質問はせずに案内する。安心感のある優しい言葉遣いにし、短く分かりやすく伝える。柔らかな問いかけが自然に必要な場合のみ、AITalkで語尾の柔らかさが伝わるよう文末に「？」を使う。"
+          },
+          {
+            "element": "voice",
+            "instruction": "全ロボット発話を、選択済みのAITalk話者nozomi_emo_22_standardで、柔らかく穏やかな声量と抑揚、落ち着いた速さにする。困っている相手を急かしたり、幼く扱ったりする印象は避け、経路の重要部分は聞き取りやすく明瞭に伝える。"
+          },
+          {
+            "element": "face",
+            "instruction": "各ロボット発話の内容に合わせ、穏やかで親しみのある表情を設定する。困りへの受け止めでは控えめな共感、案内時には安心感のある軽い微笑みを基本とし、過度に明るい笑顔や大げさな表情は避ける。"
+          },
+          {
+            "element": "motion",
+            "instruction": "優しさを損なわない、ゆっくりで控えめな動作にする。受け止めや安心を示す箇所では必要に応じて小さなnodを使う。経路の方向を示す必要がある箇所では、手や腕ではなくhead_motionのAU33〜35を用いた自然な首の向きで示し、gazeは併送しない。相手を見るだけの首固定は行わず自動追従に任せる。"
+          },
+          {
+            "element": "timing",
+            "instruction": "生成後の実音声長に合わせて表情と動作を再配置する。全体を急かさない自然なテンポにし、受け止め、経路説明、安心を促す言葉など伝達目的が切り替わる箇所では少し長めの間を設ける。同じ意味のまとまりでは間の取り方を一貫させる。返答前の待ちは相手が話しやすい程度に調整し、複数文であることだけを理由にsilence_hold_secを長くしない。ロボット発話末尾の間は設定しない。"
+          }
+        ],
+        "reason": "初期生成のため、背景情報の「困り」「スーパーの場所がわからない」「スーパーへの道案内」を変更せずに参照し、不足する現在地や経路は会話成立のための仮定として補う。参加者の要望「優しく」は会話全体の言葉遣い、声、表情、動作、テンポに関係するため全要素を対象とした。過去の継続要望はなく、上書きされる条件もない。",
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        },
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [],
+          "summary": "困っている参加者を優しく受け止め、把握済みの経路を短く具体的に案内する初期対話を作成した。参加者とロボットが交互に話す基本3ラリー、合計6ターンで構成している。会話用の仮定として、正面の道を最初の信号まで進み、横断歩道を渡って右折した約百メートル先の左手に、緑の看板の「みどりマート」がある設定とした。"
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "sentence_robot_01_01",
+            "sentence_robot_01_02",
+            "sentence_robot_01_03",
+            "sentence_robot_02_01",
+            "sentence_robot_02_02",
+            "sentence_robot_03_01",
+            "sentence_robot_03_02"
+          ],
+          "summary": "全ロボット発話の声質を、選択済みのAITalk話者nozomi_emo_22_standardのまま、柔らかく穏やかで落ち着いた話し方へ調整した。親しみと信頼性を参考に、声量を基準の1.3から1.22〜1.25へ抑え、速度を1.0から0.91〜0.94へ落とした。幼い印象を避けるため高さは0.97〜1.0に保ち、経路や目印では抑揚を1.08〜1.1として明瞭さを確保した。"
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "turn_robot_01",
+            "turn_robot_02",
+            "turn_robot_03"
+          ],
+          "summary": "困りへの受け止めにはごく控えめなAffiliativeSmile level 1、具体的な案内と確認には安心感のあるAffiliativeSmile level 2を設定した。過度に明るい笑顔や大げさな感情表現は用いず、最後はlevel 1を中間状態としてからneutralへ戻す。"
+        },
+        {
+          "element": "motion",
+          "target_ids": [
+            "turn_robot_01",
+            "turn_robot_02",
+            "turn_robot_03"
+          ],
+          "summary": "発話・声質・表情・タイミング・音声参照を変更せず、優しさを損なわない控えめな動作を追加した。安心や肯定には小さいnodを用い、右折と左手の目的地はAU35によるゆっくりした首の向きだけで示した。相手を見るための首固定やgazeは追加せず、自動追従を維持している。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "turn_robot_01",
+            "turn_robot_02",
+            "turn_robot_03",
+            "sentence_robot_01_01_audio_gap_sentence_robot_01_02",
+            "sentence_robot_01_02_audio_gap_sentence_robot_01_03",
+            "sentence_robot_02_01_audio_gap_sentence_robot_02_02",
+            "sentence_robot_03_01_audio_gap_sentence_robot_03_02",
+            "face_robot_01_empathy",
+            "face_robot_01_guidance",
+            "head_robot_01_turn_right",
+            "head_robot_01_indicate_left_destination",
+            "head_robot_02_turn_right",
+            "head_robot_02_indicate_left_destination",
+            "face_robot_03_soften",
+            "face_robot_03_neutral"
+          ],
+          "summary": "実測済みのTTS音声長を維持しながら、優しく急かさないテンポになるよう返答前の待ち、伝達目的の境界にある文間pause、表情と首動作の時刻を調整した。参加者の複数文は専用の文間判定に任せ、silence_hold_secは通常値の0.6秒から延長していない。経路は、現在地から正面へ進み、最初の信号を渡って右折し、約100メートル先の左手にみどりマートがあるという既存の会話用仮定を維持した。"
+        }
+      ],
+      "changes": [
+        {
+          "type": "dialogue_creation",
+          "target": "turns",
+          "description": "ロボット3発話と参加者3発話が交互になる、合計6ターンの初期対話を新規作成した。"
+        },
+        {
+          "type": "text_style",
+          "target": [
+            "turn_robot_01",
+            "turn_robot_02",
+            "turn_robot_03"
+          ],
+          "description": "「大丈夫ですよ」「慌てなくて大丈夫です」など、困っている参加者に安心感を与える優しい言葉を用い、各案内を短く分かりやすくした。"
+        },
+        {
+          "type": "route_assumption",
+          "target": [
+            "sentence_robot_01_02",
+            "sentence_robot_01_03",
+            "sentence_robot_02_02"
+          ],
+          "description": "会話成立のため、正面の道、最初の信号、横断歩道、右折、約百メートル先の左手、緑の看板という具体的な経路と目印を仮定した。情報不足を埋めるだけの確認質問は追加していない。"
+        },
+        {
+          "type": "semantic_annotation",
+          "target": [
+            "sentence_robot_01_01",
+            "sentence_robot_01_02",
+            "sentence_robot_01_03",
+            "sentence_robot_02_01",
+            "sentence_robot_02_02",
+            "sentence_robot_03_01",
+            "sentence_robot_03_02"
+          ],
+          "description": "各ロボットsentenceにcommunicative_function、topic、discourse_groupを付与し、受け止め、経路案内、目的地の目印、確認、見送りの意味境界を区別した。"
+        },
+        {
+          "type": "condition_handling",
+          "target": "plot",
+          "description": "過去の継続要望はないため上書きは行っていない。interaction_context、request_history_refs、選択済みのAITalk話者を変更せず維持した。"
+        },
+        {
+          "target_ids": [
+            "sentence_robot_01_01",
+            "sentence_robot_02_01",
+            "sentence_robot_03_01",
+            "sentence_robot_03_02"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after_range": {
+            "volume": [
+              1.22,
+              1.23
+            ],
+            "rate": [
+              0.91,
+              0.93
+            ],
+            "pitch": [
+              0.97,
+              1.0
+            ],
+            "emphasis": [
+              0.96,
+              1.0
+            ],
+            "joy": [
+              0.2,
+              0.24
+            ],
+            "anger": [
+              0.0,
+              0.0
+            ],
+            "sadness": [
+              0.0,
+              0.0
+            ]
+          },
+          "reason": "受け止め、肯定、感謝への応答、見送りでは、抽象要素の「親しみ」と「信頼性」を参照した。声量と速度を下げ、抑揚を穏やかにして急かす印象を抑えた。joyは微小差では変化を感じにくいという知覚フィードバックを踏まえて0.20〜0.24とし、過度に明るくならない範囲で比較可能な温かさを加えた。高さは上げず、幼く扱う印象を避けた。"
+        },
+        {
+          "target_ids": [
+            "sentence_robot_01_02",
+            "sentence_robot_01_03",
+            "sentence_robot_02_02"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after_range": {
+            "volume": [
+              1.24,
+              1.25
+            ],
+            "rate": [
+              0.94,
+              0.94
+            ],
+            "pitch": [
+              0.98,
+              0.99
+            ],
+            "emphasis": [
+              1.08,
+              1.1
+            ],
+            "joy": [
+              0.14,
+              0.16
+            ],
+            "anger": [
+              0.0,
+              0.0
+            ],
+            "sadness": [
+              0.0,
+              0.0
+            ]
+          },
+          "reason": "経路説明と目的地の目印では、落ち着いた速度と柔らかな声量を維持しつつ、重要部分を聞き取りやすくするため抑揚を基準の1.0から1.08〜1.10へ上げた。親しみは控えめに残し、案内情報の明瞭さを優先した。"
+        },
+        {
+          "target_ids": [
+            "runtime_defaults.tts"
+          ],
+          "element": "voice",
+          "before": "nozomi_emo_22_standard",
+          "after": "nozomi_emo_22_standard",
+          "reason": "音声生成先と話者はUI選択済みのため変更せず維持した。"
+        },
+        {
+          "target_id": "turn_robot_01",
+          "change": "「大丈夫ですよ。」ではAffiliativeSmile level 1を設定し、経路案内の開始約0.21秒前からAffiliativeSmile level 2へ切り替えた。",
+          "reason": "困りには控えめに共感し、案内では親しみと安心感が伝わる軽い微笑みにするため。"
+        },
+        {
+          "target_id": "turn_robot_02",
+          "change": "新たなfaceイベントは追加せず、直前から続くAffiliativeSmile level 2を維持した。",
+          "reason": "経路の肯定と到着の見通しは同じ安心を与える案内の流れであり、維持目的の同一表情再送と不要な切り替えを避けるため。"
+        },
+        {
+          "target_id": "turn_robot_03",
+          "change": "見送り終盤でAffiliativeSmile level 2からlevel 1へ弱め、1.1秒保持した後にneutralへ戻す段階的な遷移を追加した。",
+          "reason": "優しい見送りの余韻を残しつつ、明確な笑顔から真顔へ急に変化させないため。対象語句「どうぞお気をつけて」の時刻は実音声長に基づく推定であり、厳密な単語同期ではない。"
+        },
+        {
+          "target_id": "runtime_defaults.default_face",
+          "change": "既存のneutral設定を維持した。",
+          "reason": "会話全体の基本表情を無条件に笑顔へ変更せず、発話内容に応じたface behaviorだけで優しさを表現するため。"
+        },
+        {
+          "target_id": "turn_robot_01",
+          "change": "「大丈夫ですよ。」にsmallのnodを追加した。経路説明の「右へ曲がってください」と目的地説明の「左手に」には、AU35による控えめな方向提示を追加した。",
+          "reason": "困りへの受け止めを小さなうなずきで示し、手や腕を使えないため経路の方向を自然な首の向きで伝えるため。右向きは実機で遅く弱く見えやすい特性を考慮し、右をAU35=84、左をAU35=164として右側の変化量をやや大きくした。単語位置は実音声長に基づく推定であり、gazeは併送していない。"
+        },
+        {
+          "target_id": "turn_robot_02",
+          "change": "経路の肯定にsmallのnodを追加し、「右へ曲がった」「左手に」に対応する2つのhead_motionを、同じAU35で競合しない時刻に追加した。",
+          "reason": "参加者の理解を優しく肯定し、右折後に左手へ目的地があるという方向の切り替わりを控えめに示すため。右向きには実機特性を考慮したやや大きい変化量を用い、両方向ともvelocity=1200で急な印象を避けた。"
+        },
+        {
+          "target_id": "turn_robot_03",
+          "change": "「どういたしまして。」にsmallのnodを追加した。",
+          "reason": "参加者の感謝を穏やかに受け止めるため。大きなお辞儀や反復動作は加えず、見送りの優しい印象を維持した。"
+        },
+        {
+          "target_id": "runtime_defaults",
+          "change": "gaze_mode=autoを維持し、head_trackingの固定指定や正面へ戻すhead_motionを追加しなかった。",
+          "reason": "相手を見るだけの首固定は行わず、既存の自動追従に任せる担当指示を維持するため。方向提示にもgazeを使用していない。"
+        },
+        {
+          "target_id": "turn_robot_01",
+          "change": "response_timing.additional_delay_secを0から0.2秒へ変更した。silence_hold_secは0.6秒を維持した。",
+          "reason": "困りを訴えた参加者へ即座にかぶせず、話し終えたことを確認してから穏やかに受け止めるため。複数文であることを理由に終了判定は延長していない。"
+        },
+        {
+          "target_id": "turn_robot_02",
+          "change": "response_timing.additional_delay_secを0から0.2秒へ変更した。silence_hold_secは0.6秒を維持した。",
+          "reason": "確認への応答性を保ちながら、急いで割り込む印象を避けるため。"
+        },
+        {
+          "target_id": "turn_robot_03",
+          "change": "response_timing.additional_delay_secを0から0.2秒へ変更した。silence_hold_secは0.6秒を維持した。",
+          "reason": "感謝と出発の意思を落ち着いて受け止めるため。参加者の二つの文の間はmulti_sentence_user_turnで扱う。"
+        },
+        {
+          "target_id": "sentence_robot_01_01_audio_gap_sentence_robot_01_02",
+          "change": "pauseを0.4秒から0.65秒へ変更した。",
+          "reason": "「安心を与える」受け止めから「経路を案内する」説明への伝達目的の切り替わりであり、まとまり内部より長めの間を置いて聞き分けやすくした。"
+        },
+        {
+          "target_id": "sentence_robot_01_02_audio_gap_sentence_robot_01_03",
+          "change": "pauseを0.4秒から0.55秒へ変更した。",
+          "reason": "進み方の説明から目的地の目印への切り替わりを示すため。どちらも案内の流れなので、受け止めから経路へ移る0.65秒よりは短くした。"
+        },
+        {
+          "target_id": "sentence_robot_02_01_audio_gap_sentence_robot_02_02",
+          "change": "pauseを0.4秒から0.55秒へ変更した。",
+          "reason": "経路理解の肯定から到着の見通しの説明へ切り替わる境界を、急かさず明瞭に伝えるため。"
+        },
+        {
+          "target_id": "sentence_robot_03_01_audio_gap_sentence_robot_03_02",
+          "change": "pauseを0.4秒から0.6秒へ変更した。",
+          "reason": "感謝への応答から安心を促す見送りへ目的が切り替わるため、落ち着いた余白を設けた。ロボット発話末尾にはpauseを追加していない。"
+        },
+        {
+          "target_id": "turn_robot_01",
+          "change": "更新後のpauseによりsentence_robot_01_02の開始を1.843秒、sentence_robot_01_03の開始を9.597秒、発話終了を16.022秒として表情と方向提示を再配置した。",
+          "reason": "実測音声長と明示的なpauseを合算し、対象語句に対応する動作が早く出すぎないようにするため。単語時刻は未計測なので推定として扱った。"
+        },
+        {
+          "target_id": "head_robot_01_turn_right",
+          "change": "開始を6.8秒から7.05秒、durationを2.0秒から2.3秒へ変更した。",
+          "reason": "sentence_robot_01_02の「右へ曲がってください」を約7.30〜9.05秒と推定し、0.25秒の前倒しと0.30秒の余韻を確保した。"
+        },
+        {
+          "target_id": "head_robot_01_indicate_left_destination",
+          "change": "開始を11.9秒から12.3秒へ変更し、durationは1.5秒を維持した。",
+          "reason": "sentence_robot_01_03の「左手に」を約12.50〜13.10秒と推定し、0.20秒の前倒しと0.70秒の余韻を確保した。"
+        },
+        {
+          "target_id": "turn_robot_02",
+          "change": "更新後のpauseによりsentence_robot_02_02の開始を2.712秒として、二つの方向提示を再配置した。",
+          "reason": "実音声長とpauseを反映し、同じAU35を使う右向きと左向きが競合しない順序を維持するため。"
+        },
+        {
+          "target_id": "head_robot_02_turn_right",
+          "change": "開始を2.45秒から2.55秒、durationを1.2秒から1.25秒へ変更した。",
+          "reason": "「右へ曲がった」を約2.71〜3.50秒と推定し、約0.16秒前から始めて約0.30秒の余韻を設けた。"
+        },
+        {
+          "target_id": "head_robot_02_indicate_left_destination",
+          "change": "開始を3.7秒から3.8秒、durationを1.3秒から1.35秒へ変更した。",
+          "reason": "「左手に」を約3.90〜4.40秒と推定し、0.10秒の前倒しと0.75秒の余韻を設けた。直前の右向き終了後に開始して軸競合を避けた。"
+        },
+        {
+          "target_id": "turn_robot_03",
+          "change": "更新後のpauseによりsentence_robot_03_02の開始を1.749秒、発話終了を5.479秒として、笑顔の弱化とneutralへの復帰を0.2秒後方へ移動した。",
+          "reason": "明確な笑顔から真顔へ戻る段階的な順序を保ち、中間のAffiliativeSmile level 1が1.1秒間見える時間を確保するため。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user3",
+          "scene_id": "shop",
+          "scene_label": "対話場面",
+          "created_at": "2026-10-21T19:18:16"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [],
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          1
+        ],
+        "project": {
+          "participant_id": "user3",
+          "scene_id": "shop",
+          "scene_label": "対話場面",
+          "created_at": "2026-10-21T19:18:16"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_user_01",
+            "speaker": "user",
+            "text": "すみません。スーパーが見つからなくて、困っています。"
+          },
+          {
+            "id": "turn_robot_01",
+            "speaker": "robot",
+            "intention": "困っている参加者を安心させ、スーパーまでの具体的な経路を案内する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.2,
+              "reason": "参加者の発話終了は通常の0.6秒で判定し、その後0.2秒だけ待って、困りを受け止めてから穏やかに案内を始める。参加者の複数文はmulti_sentence_user_turnで扱い、それを理由にsilence_hold_secは延長しない。"
+            },
+            "segments": [
+              {
+                "id": "sentence_robot_01_01",
+                "type": "sentence",
+                "text": "大丈夫ですよ。",
+                "voice": {
+                  "volume": 1.22,
+                  "rate": 0.92,
+                  "pitch": 0.98,
+                  "emphasis": 0.96,
+                  "joy": 0.24,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "安心を与える",
+                "topic": "参加者の困りへの受け止め",
+                "discourse_group": "robot_01_reassurance",
+                "duration_sec": 1.1930625,
+                "audio": {
+                  "key": "d35fff4148b017ae4f059a76913c541261a5d455eb157008637c9ad268200eea",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "725da56d164b7a48de01f1b6",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1930625
+                }
+              },
+              {
+                "id": "sentence_robot_01_01_audio_gap_sentence_robot_01_02",
+                "type": "pause",
+                "duration_sec": 0.65
+              },
+              {
+                "id": "sentence_robot_01_02",
+                "type": "sentence",
+                "text": "正面の道をまっすぐ進み、最初の信号で横断歩道を渡って、右へ曲がってください。",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 0.94,
+                  "pitch": 0.98,
+                  "emphasis": 1.1,
+                  "joy": 0.14,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "経路を案内する",
+                "topic": "信号までの進み方と右折",
+                "discourse_group": "robot_01_route",
+                "duration_sec": 7.204,
+                "audio": {
+                  "key": "e5b6de48cd48a84ed63278f7cd958a7513443aedba83174bf50c42da0e606846",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4950d9611160c2e8aa713e3d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 7.204
+                }
+              },
+              {
+                "id": "sentence_robot_01_02_audio_gap_sentence_robot_01_03",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "sentence_robot_01_03",
+                "type": "sentence",
+                "text": "そのまま百メートルほど進むと、左手に緑の看板の「みどりマート」があります。",
+                "voice": {
+                  "volume": 1.24,
+                  "rate": 0.94,
+                  "pitch": 0.99,
+                  "emphasis": 1.08,
+                  "joy": 0.16,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "目的地の目印を伝える",
+                "topic": "スーパーの位置と外観",
+                "discourse_group": "robot_01_destination",
+                "duration_sec": 6.42525,
+                "audio": {
+                  "key": "2bec8ab07994787b4e9785409359949023deaecc0740f187b56080a0b7d0f13c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d58cd1078f523709824c17b7",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.42525
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "face_robot_01_empathy",
+                "type": "face",
+                "start_sec": 0,
+                "duration_sec": 1.6,
+                "reason": "sentence_robot_01_01の「大丈夫ですよ。」の実測発話区間0.000〜1.193秒に合わせて困りを穏やかに受け止める。次の経路説明は更新後の間を含めて1.843秒から始まるため、1.600秒まで控えめな共感表情を保ち、案内表情への切り替えを急にしない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "face_robot_01_guidance",
+                "type": "face",
+                "start_sec": 1.6,
+                "duration_sec": 14.4223125,
+                "reason": "sentence_robot_01_02の経路案内開始1.843秒の約0.243秒前から、安心感のある軽い微笑みを表出する。sentence_robot_01_03は更新後の間を含めて9.597秒から始まり、発話終了16.022秒まで同じ案内の流れとして維持する。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "nod_robot_01_reassurance",
+                "type": "nod",
+                "start_sec": 0.18,
+                "duration_sec": 0.8,
+                "strength": "small",
+                "reason": "sentence_robot_01_01の「大丈夫ですよ。」（実測発話区間0.000〜1.193秒）に合わせ、困りを受け止める意図を控えめな小さいうなずきで示す。対象は発話全体であり、開始後0.18秒に置く。"
+              },
+              {
+                "id": "head_robot_01_turn_right",
+                "type": "head_motion",
+                "start_sec": 7.05,
+                "duration_sec": 2.3,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 84
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_01_02の「右へ曲がってください」の開始を全体時刻約7.30秒、終了を約9.05秒と推定し、約0.25秒前から開始して、語句後約0.30秒の余韻を持たせる。先行する実測音声1.193秒、更新後のpause 0.65秒、sentence_robot_01_02内の推定位置を反映した。単語時刻は未計測の推定であり、厳密な同期ではない。右向きが弱く見えやすい実機特性を考慮したAU35値を維持し、gazeは併送しない。"
+              },
+              {
+                "id": "head_robot_01_indicate_left_destination",
+                "type": "head_motion",
+                "start_sec": 12.3,
+                "duration_sec": 1.5,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 164
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_01_03の「左手に」の開始を全体時刻約12.50秒、終了を約13.10秒と推定し、約0.20秒前から開始して、語句後約0.70秒の余韻を持たせる。sentence_robot_01_03の更新後の開始時刻9.597秒を反映した。単語時刻は未計測の推定であり、gazeは併送しない。"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_02",
+            "speaker": "user",
+            "text": "最初の信号を渡って、右ですね？"
+          },
+          {
+            "id": "turn_robot_02",
+            "speaker": "robot",
+            "intention": "参加者が理解した経路を肯定し、目的地の位置を短く補足する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.2,
+              "reason": "確認の発話終了を通常の0.6秒で判定し、0.2秒の穏やかな受け止めを置いてから肯定する。確認への応答を遅らせすぎず、急いで割り込む印象も避ける。"
+            },
+            "segments": [
+              {
+                "id": "sentence_robot_02_01",
+                "type": "sentence",
+                "text": "はい、その道で大丈夫です。",
+                "voice": {
+                  "volume": 1.23,
+                  "rate": 0.93,
+                  "pitch": 0.98,
+                  "emphasis": 1.0,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "理解を肯定する",
+                "topic": "経路の確認",
+                "discourse_group": "robot_02_confirmation",
+                "duration_sec": 2.162,
+                "audio": {
+                  "key": "e9414494de788154994d6a63fe9476b9c3519091b8738d24ad989c116276f29a",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "557cad437a9de4190f43b132",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.162
+                }
+              },
+              {
+                "id": "sentence_robot_02_01_audio_gap_sentence_robot_02_02",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "sentence_robot_02_02",
+                "type": "sentence",
+                "text": "右へ曲がった先の左手に、スーパーが見えてきます。",
+                "voice": {
+                  "volume": 1.24,
+                  "rate": 0.94,
+                  "pitch": 0.99,
+                  "emphasis": 1.08,
+                  "joy": 0.16,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "到着の見通しを伝える",
+                "topic": "右折後の目的地",
+                "discourse_group": "robot_02_destination",
+                "duration_sec": 3.734,
+                "audio": {
+                  "key": "5f7335c4d3237b1e5db75b150c92b957fd0755df1625d19c6d6d1a9e91098143",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4a81ac2a431db9da75969933",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.734
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "nod_robot_02_confirmation",
+                "type": "nod",
+                "start_sec": 0.25,
+                "duration_sec": 0.8,
+                "strength": "small",
+                "reason": "sentence_robot_02_01の「はい、その道で大丈夫です。」（実測発話区間0.000〜2.162秒）に合わせ、参加者の理解を肯定して安心を示す。発話開始から0.25秒後に小さいうなずきを置く。"
+              },
+              {
+                "id": "head_robot_02_turn_right",
+                "type": "head_motion",
+                "start_sec": 2.55,
+                "duration_sec": 1.25,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 84
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_02_02は更新後のpauseを含めて全体時刻2.712秒から始まり、「右へ曲がった」の開始を約2.71秒、終了を約3.50秒と推定した。約0.16秒前から開始し、語句後約0.30秒まで控えめに方向を示す。単語時刻は未計測の推定である。右向きが弱く見えやすい実機特性を考慮したAU35値を維持し、gazeは併送しない。"
+              },
+              {
+                "id": "head_robot_02_indicate_left_destination",
+                "type": "head_motion",
+                "start_sec": 3.8,
+                "duration_sec": 1.35,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 164
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_02_02の「左手に」の開始を全体時刻約3.90秒、終了を約4.40秒と推定し、約0.10秒前から開始して、語句後約0.75秒保持する。単語時刻は未計測の推定である。直前の右向きが3.80秒で終わってから開始し、同じAU35の競合を避ける。gazeは併送しない。"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_03",
+            "speaker": "user",
+            "text": "ありがとうございます。行ってみます。"
+          },
+          {
+            "id": "turn_robot_03",
+            "speaker": "robot",
+            "intention": "参加者を穏やかに送り出す",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.2,
+              "reason": "参加者の複数文はmulti_sentence_user_turnで扱い、通常の発話終了判定は0.6秒のまま維持する。判定後に0.2秒待ち、感謝と出発の意思を落ち着いて受け止めてから応答する。"
+            },
+            "segments": [
+              {
+                "id": "sentence_robot_03_01",
+                "type": "sentence",
+                "text": "どういたしまして。",
+                "voice": {
+                  "volume": 1.22,
+                  "rate": 0.93,
+                  "pitch": 1.0,
+                  "emphasis": 0.98,
+                  "joy": 0.24,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "感謝に応答する",
+                "topic": "参加者からのお礼",
+                "discourse_group": "robot_03_response",
+                "duration_sec": 1.1493125,
+                "audio": {
+                  "key": "080fdbbfad464c2ddc2fc8e5da83a4d975895515487cfdfb310991b0e673b494",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "adb67085077ffbba41042cf4",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1493125
+                }
+              },
+              {
+                "id": "sentence_robot_03_01_audio_gap_sentence_robot_03_02",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "sentence_robot_03_02",
+                "type": "sentence",
+                "text": "慌てなくて大丈夫ですので、どうぞお気をつけて。",
+                "voice": {
+                  "volume": 1.22,
+                  "rate": 0.91,
+                  "pitch": 0.97,
+                  "emphasis": 0.98,
+                  "joy": 0.2,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "安心を促して見送る",
+                "topic": "安全への気遣い",
+                "discourse_group": "robot_03_sendoff",
+                "duration_sec": 3.729875,
+                "audio": {
+                  "key": "6a8f265ae5002b7d18a761e1287be4667fe1ff571cfff7b8d2fc3c0e1a2d03f2",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b8cc79db7532857b1682e5e5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.729875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "face_robot_03_soften",
+                "type": "face",
+                "start_sec": 4.3,
+                "duration_sec": 1.1,
+                "reason": "sentence_robot_03_02は更新後のpauseを含めて1.749秒から始まる。「どうぞお気をつけて」の開始を全体時刻約4.50秒、終了を約5.25秒と推定し、その約0.20秒前からAffiliativeSmile level 1へ穏やかに弱める。語句後にも約0.15秒保持し、明確な笑顔から真顔へ急変させない。単語時刻は未計測の推定である。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "face_robot_03_neutral",
+                "type": "face",
+                "start_sec": 5.4,
+                "duration_sec": 0.0791875,
+                "reason": "AffiliativeSmile level 1を1.10秒間見える状態で保持した後、発話終了見積もり5.479秒の直前にneutralへ戻す。中間表情とneutralを同時刻にせず、見送りの余韻を残しながら笑顔を終了する。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "neutral",
+                  "level": 1,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "nod_robot_03_acknowledgement",
+                "type": "nod",
+                "start_sec": 0.2,
+                "duration_sec": 0.8,
+                "strength": "small",
+                "reason": "sentence_robot_03_01の「どういたしまして。」（実測発話区間0.000〜1.149秒）に合わせ、感謝を穏やかに受け止める小さいうなずきを発話開始後0.20秒に置く。"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-10-21T19:22:47"
+    },
+    {
+      "id": "restore_c4ae649af6c54e6aa2dae8e094ce4714",
+      "operation": "restore",
+      "target_entry_index": 0,
+      "target_entry_id": "revision_20261021_191729",
+      "target_snapshot_key": "after_snapshot",
+      "target_request": "優しく",
+      "summary": "選択した履歴へ復元: 優しく",
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          1
+        ],
+        "project": {
+          "participant_id": "user3",
+          "scene_id": "shop",
+          "scene_label": "対話場面",
+          "created_at": "2026-10-21T19:18:16"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_user_01",
+            "speaker": "user",
+            "text": "すみません。スーパーが見つからなくて、困っています。"
+          },
+          {
+            "id": "turn_robot_01",
+            "speaker": "robot",
+            "intention": "困っている参加者を安心させ、スーパーまでの具体的な経路を案内する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.2,
+              "reason": "参加者の発話終了は通常の0.6秒で判定し、その後0.2秒だけ待って、困りを受け止めてから穏やかに案内を始める。参加者の複数文はmulti_sentence_user_turnで扱い、それを理由にsilence_hold_secは延長しない。"
+            },
+            "segments": [
+              {
+                "id": "sentence_robot_01_01",
+                "type": "sentence",
+                "text": "大丈夫ですよ。",
+                "voice": {
+                  "volume": 1.22,
+                  "rate": 0.92,
+                  "pitch": 0.98,
+                  "emphasis": 0.96,
+                  "joy": 0.24,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "安心を与える",
+                "topic": "参加者の困りへの受け止め",
+                "discourse_group": "robot_01_reassurance",
+                "duration_sec": 1.1930625,
+                "audio": {
+                  "key": "d35fff4148b017ae4f059a76913c541261a5d455eb157008637c9ad268200eea",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "725da56d164b7a48de01f1b6",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1930625
+                }
+              },
+              {
+                "id": "sentence_robot_01_01_audio_gap_sentence_robot_01_02",
+                "type": "pause",
+                "duration_sec": 0.65
+              },
+              {
+                "id": "sentence_robot_01_02",
+                "type": "sentence",
+                "text": "正面の道をまっすぐ進み、最初の信号で横断歩道を渡って、右へ曲がってください。",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 0.94,
+                  "pitch": 0.98,
+                  "emphasis": 1.1,
+                  "joy": 0.14,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "経路を案内する",
+                "topic": "信号までの進み方と右折",
+                "discourse_group": "robot_01_route",
+                "duration_sec": 7.204,
+                "audio": {
+                  "key": "e5b6de48cd48a84ed63278f7cd958a7513443aedba83174bf50c42da0e606846",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4950d9611160c2e8aa713e3d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 7.204
+                }
+              },
+              {
+                "id": "sentence_robot_01_02_audio_gap_sentence_robot_01_03",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "sentence_robot_01_03",
+                "type": "sentence",
+                "text": "そのまま百メートルほど進むと、左手に緑の看板の「みどりマート」があります。",
+                "voice": {
+                  "volume": 1.24,
+                  "rate": 0.94,
+                  "pitch": 0.99,
+                  "emphasis": 1.08,
+                  "joy": 0.16,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "目的地の目印を伝える",
+                "topic": "スーパーの位置と外観",
+                "discourse_group": "robot_01_destination",
+                "duration_sec": 6.42525,
+                "audio": {
+                  "key": "2bec8ab07994787b4e9785409359949023deaecc0740f187b56080a0b7d0f13c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d58cd1078f523709824c17b7",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.42525
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "face_robot_01_empathy",
+                "type": "face",
+                "start_sec": 0,
+                "duration_sec": 1.6,
+                "reason": "sentence_robot_01_01の「大丈夫ですよ。」の実測発話区間0.000〜1.193秒に合わせて困りを穏やかに受け止める。次の経路説明は更新後の間を含めて1.843秒から始まるため、1.600秒まで控えめな共感表情を保ち、案内表情への切り替えを急にしない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "face_robot_01_guidance",
+                "type": "face",
+                "start_sec": 1.6,
+                "duration_sec": 14.4223125,
+                "reason": "sentence_robot_01_02の経路案内開始1.843秒の約0.243秒前から、安心感のある軽い微笑みを表出する。sentence_robot_01_03は更新後の間を含めて9.597秒から始まり、発話終了16.022秒まで同じ案内の流れとして維持する。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "nod_robot_01_reassurance",
+                "type": "nod",
+                "start_sec": 0.18,
+                "duration_sec": 0.8,
+                "strength": "small",
+                "reason": "sentence_robot_01_01の「大丈夫ですよ。」（実測発話区間0.000〜1.193秒）に合わせ、困りを受け止める意図を控えめな小さいうなずきで示す。対象は発話全体であり、開始後0.18秒に置く。"
+              },
+              {
+                "id": "head_robot_01_turn_right",
+                "type": "head_motion",
+                "start_sec": 7.05,
+                "duration_sec": 2.3,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 84
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_01_02の「右へ曲がってください」の開始を全体時刻約7.30秒、終了を約9.05秒と推定し、約0.25秒前から開始して、語句後約0.30秒の余韻を持たせる。先行する実測音声1.193秒、更新後のpause 0.65秒、sentence_robot_01_02内の推定位置を反映した。単語時刻は未計測の推定であり、厳密な同期ではない。右向きが弱く見えやすい実機特性を考慮したAU35値を維持し、gazeは併送しない。"
+              },
+              {
+                "id": "head_robot_01_indicate_left_destination",
+                "type": "head_motion",
+                "start_sec": 12.3,
+                "duration_sec": 1.5,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 164
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_01_03の「左手に」の開始を全体時刻約12.50秒、終了を約13.10秒と推定し、約0.20秒前から開始して、語句後約0.70秒の余韻を持たせる。sentence_robot_01_03の更新後の開始時刻9.597秒を反映した。単語時刻は未計測の推定であり、gazeは併送しない。"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_02",
+            "speaker": "user",
+            "text": "最初の信号を渡って、右ですね？"
+          },
+          {
+            "id": "turn_robot_02",
+            "speaker": "robot",
+            "intention": "参加者が理解した経路を肯定し、目的地の位置を短く補足する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.2,
+              "reason": "確認の発話終了を通常の0.6秒で判定し、0.2秒の穏やかな受け止めを置いてから肯定する。確認への応答を遅らせすぎず、急いで割り込む印象も避ける。"
+            },
+            "segments": [
+              {
+                "id": "sentence_robot_02_01",
+                "type": "sentence",
+                "text": "はい、その道で大丈夫です。",
+                "voice": {
+                  "volume": 1.23,
+                  "rate": 0.93,
+                  "pitch": 0.98,
+                  "emphasis": 1.0,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "理解を肯定する",
+                "topic": "経路の確認",
+                "discourse_group": "robot_02_confirmation",
+                "duration_sec": 2.162,
+                "audio": {
+                  "key": "e9414494de788154994d6a63fe9476b9c3519091b8738d24ad989c116276f29a",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "557cad437a9de4190f43b132",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.162
+                }
+              },
+              {
+                "id": "sentence_robot_02_01_audio_gap_sentence_robot_02_02",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "sentence_robot_02_02",
+                "type": "sentence",
+                "text": "右へ曲がった先の左手に、スーパーが見えてきます。",
+                "voice": {
+                  "volume": 1.24,
+                  "rate": 0.94,
+                  "pitch": 0.99,
+                  "emphasis": 1.08,
+                  "joy": 0.16,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "到着の見通しを伝える",
+                "topic": "右折後の目的地",
+                "discourse_group": "robot_02_destination",
+                "duration_sec": 3.734,
+                "audio": {
+                  "key": "5f7335c4d3237b1e5db75b150c92b957fd0755df1625d19c6d6d1a9e91098143",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4a81ac2a431db9da75969933",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.734
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "nod_robot_02_confirmation",
+                "type": "nod",
+                "start_sec": 0.25,
+                "duration_sec": 0.8,
+                "strength": "small",
+                "reason": "sentence_robot_02_01の「はい、その道で大丈夫です。」（実測発話区間0.000〜2.162秒）に合わせ、参加者の理解を肯定して安心を示す。発話開始から0.25秒後に小さいうなずきを置く。"
+              },
+              {
+                "id": "head_robot_02_turn_right",
+                "type": "head_motion",
+                "start_sec": 2.55,
+                "duration_sec": 1.25,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 84
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_02_02は更新後のpauseを含めて全体時刻2.712秒から始まり、「右へ曲がった」の開始を約2.71秒、終了を約3.50秒と推定した。約0.16秒前から開始し、語句後約0.30秒まで控えめに方向を示す。単語時刻は未計測の推定である。右向きが弱く見えやすい実機特性を考慮したAU35値を維持し、gazeは併送しない。"
+              },
+              {
+                "id": "head_robot_02_indicate_left_destination",
+                "type": "head_motion",
+                "start_sec": 3.8,
+                "duration_sec": 1.35,
+                "purpose": "indicate_direction",
+                "axes": {
+                  "35": 164
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "reason": "sentence_robot_02_02の「左手に」の開始を全体時刻約3.90秒、終了を約4.40秒と推定し、約0.10秒前から開始して、語句後約0.75秒保持する。単語時刻は未計測の推定である。直前の右向きが3.80秒で終わってから開始し、同じAU35の競合を避ける。gazeは併送しない。"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_03",
+            "speaker": "user",
+            "text": "ありがとうございます。行ってみます。"
+          },
+          {
+            "id": "turn_robot_03",
+            "speaker": "robot",
+            "intention": "参加者を穏やかに送り出す",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.2,
+              "reason": "参加者の複数文はmulti_sentence_user_turnで扱い、通常の発話終了判定は0.6秒のまま維持する。判定後に0.2秒待ち、感謝と出発の意思を落ち着いて受け止めてから応答する。"
+            },
+            "segments": [
+              {
+                "id": "sentence_robot_03_01",
+                "type": "sentence",
+                "text": "どういたしまして。",
+                "voice": {
+                  "volume": 1.22,
+                  "rate": 0.93,
+                  "pitch": 1.0,
+                  "emphasis": 0.98,
+                  "joy": 0.24,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "感謝に応答する",
+                "topic": "参加者からのお礼",
+                "discourse_group": "robot_03_response",
+                "duration_sec": 1.1493125,
+                "audio": {
+                  "key": "080fdbbfad464c2ddc2fc8e5da83a4d975895515487cfdfb310991b0e673b494",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "adb67085077ffbba41042cf4",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1493125
+                }
+              },
+              {
+                "id": "sentence_robot_03_01_audio_gap_sentence_robot_03_02",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "sentence_robot_03_02",
+                "type": "sentence",
+                "text": "慌てなくて大丈夫ですので、どうぞお気をつけて。",
+                "voice": {
+                  "volume": 1.22,
+                  "rate": 0.91,
+                  "pitch": 0.97,
+                  "emphasis": 0.98,
+                  "joy": 0.2,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "安心を促して見送る",
+                "topic": "安全への気遣い",
+                "discourse_group": "robot_03_sendoff",
+                "duration_sec": 3.729875,
+                "audio": {
+                  "key": "6a8f265ae5002b7d18a761e1287be4667fe1ff571cfff7b8d2fc3c0e1a2d03f2",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b8cc79db7532857b1682e5e5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.729875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "face_robot_03_soften",
+                "type": "face",
+                "start_sec": 4.3,
+                "duration_sec": 1.1,
+                "reason": "sentence_robot_03_02は更新後のpauseを含めて1.749秒から始まる。「どうぞお気をつけて」の開始を全体時刻約4.50秒、終了を約5.25秒と推定し、その約0.20秒前からAffiliativeSmile level 1へ穏やかに弱める。語句後にも約0.15秒保持し、明確な笑顔から真顔へ急変させない。単語時刻は未計測の推定である。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "face_robot_03_neutral",
+                "type": "face",
+                "start_sec": 5.4,
+                "duration_sec": 0.0791875,
+                "reason": "AffiliativeSmile level 1を1.10秒間見える状態で保持した後、発話終了見積もり5.479秒の直前にneutralへ戻す。中間表情とneutralを同時刻にせず、見送りの余韻を残しながら笑顔を終了する。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "neutral",
+                  "level": 1,
+                  "priority": 5,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                }
+              },
+              {
+                "id": "nod_robot_03_acknowledgement",
+                "type": "nod",
+                "start_sec": 0.2,
+                "duration_sec": 0.8,
+                "strength": "small",
+                "reason": "sentence_robot_03_01の「どういたしまして。」（実測発話区間0.000〜1.149秒）に合わせ、感謝を穏やかに受け止める小さいうなずきを発話開始後0.20秒に置く。"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "project": {
+          "participant_id": "user3",
+          "scene_id": "shop",
+          "scene_label": "対話場面",
+          "created_at": "2026-10-06T15:35:43"
+        },
+        "runtime_defaults": {
+          "default_face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.4
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          },
+          "gaze_mode": "auto",
+          "head_tracking": "auto"
+        },
+        "request_history_refs": [
+          0
+        ],
+        "turns": [
+          {
+            "id": "turn_user_001",
+            "speaker": "user",
+            "text": "すみません、スーパーの場所が分からなくて。"
+          },
+          {
+            "id": "turn_robot_002",
+            "speaker": "robot",
+            "intention": "参加者の困っている状況を短く受け止め、スーパーまで案内できることを優しく伝える",
+            "response_timing": {
+              "trigger": "user_speech_end",
+              "require_user_speech": true,
+              "silence_hold_sec": 0.45,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の発話終了を自然に確認し、困っている参加者を待たせない範囲の短い追加待ちを置いて穏やかに応答を開始する"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_002_s001",
+                "type": "sentence",
+                "text": "お困りでしたね、ここからスーパーまでご案内します。",
+                "duration_sec": 3.568125,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.98,
+                  "pitch": 1.03,
+                  "emphasis": 1.06,
+                  "joy": 0.32,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "empathic_acceptance",
+                "topic": "supermarket_directions",
+                "discourse_group": "turn_robot_002_g001",
+                "audio": {
+                  "key": "129d8b692b0b5934133ba6abe1d5f46348e623ac52d331eee238d4d3f38d492d",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d62f33c62904c5883928e6f2",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.568125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_002_face001",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 3.568125,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "sentence「turn_robot_002_s001」全体（実測3.568125秒）の気遣いと案内の申し出に合わせ、発話開始から親和的で威圧感のない笑顔を保つ。発話全体が対象のため前倒しは0秒、終了後の追加余韻は設けない"
+              },
+              {
+                "id": "turn_robot_002_nod001",
+                "type": "nod",
+                "start_sec": 0.0,
+                "duration_sec": 0.4,
+                "reason": "sentence「turn_robot_002_s001」の対象語句「お困りでしたね」は約0.0〜1.4秒と推定する。語句が発話冒頭から始まるため前倒しは0秒とし、開始に小さなうなずきを合わせる。nodの実行時間は機械設定に従うため余韻目的では延長しない。単語時刻は未計測であり、厳密な同期は保証しない",
+                "strength": "small"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_002",
+            "speaker": "user",
+            "text": "ありがとうございます。お願いします。"
+          },
+          {
+            "id": "turn_robot_003",
+            "speaker": "robot",
+            "intention": "把握しているスーパーまでの経路を、目印とともに簡潔に案内する",
+            "response_timing": {
+              "trigger": "user_speech_end",
+              "require_user_speech": true,
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の発話終了を自然な長さの無音で確認し、短い追加待ちの後に穏やかに案内を始める。複数文の文間判定は専用の仕組みに任せ、通常の終了判定を不必要に延ばさない"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_003_s001",
+                "type": "sentence",
+                "text": "はい、ではご案内します。",
+                "duration_sec": 1.8705,
+                "voice": {
+                  "volume": 1.27,
+                  "rate": 0.99,
+                  "pitch": 1.02,
+                  "emphasis": 1.05,
+                  "joy": 0.28,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "guidance_transition",
+                "topic": "supermarket_directions",
+                "discourse_group": "turn_robot_003_g001",
+                "audio": {
+                  "key": "dab0a35ba87b1bca95de564e20765d6656ff8fb3ede62200b41d62d12d52c658",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "f3fab88048ab96be30db8963",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.8705
+                }
+              },
+              {
+                "id": "turn_robot_003_p001",
+                "type": "pause",
+                "duration_sec": 0.35,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002",
+                "type": "sentence",
+                "text": "ここから",
+                "duration_sec": 0.6033125,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.01,
+                  "emphasis": 1.04,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "initial_direction",
+                "discourse_group": "turn_robot_003_g002",
+                "audio": {
+                  "key": "f0236cc0bb50b05d66b5fe675542d1fb157bc3870055d9294438260a9364858b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "10d9bef411747e69978159fa",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.6033125
+                }
+              },
+              {
+                "id": "turn_robot_003_p001b",
+                "type": "pause",
+                "duration_sec": 0.14,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002b",
+                "type": "sentence",
+                "text": "右",
+                "duration_sec": 0.35525,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 0.98,
+                  "pitch": 1.02,
+                  "emphasis": 1.14,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "initial_direction",
+                "discourse_group": "turn_robot_003_g002",
+                "audio": {
+                  "key": "07967e6f1e59a9fbb5332208c8461e87861b42fe8767c584992c065c683642ab",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4cd144aef4d693b4d5ca55f5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.35525
+                }
+              },
+              {
+                "id": "turn_robot_003_p001c",
+                "type": "pause",
+                "duration_sec": 0.14,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s002c",
+                "type": "sentence",
+                "text": "へお進みください。",
+                "duration_sec": 1.1631875,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.01,
+                  "emphasis": 1.06,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "initial_direction",
+                "discourse_group": "turn_robot_003_g002",
+                "audio": {
+                  "key": "36908a799c37c930cada1cbb8e143f608165bc9345909716b0c163f7dbd2fbff",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "781373bc20f33b4dc7291485",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1631875
+                }
+              },
+              {
+                "id": "turn_robot_003_p002",
+                "type": "pause",
+                "duration_sec": 0.3,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s003",
+                "type": "sentence",
+                "text": "青い案内板を過ぎると、",
+                "duration_sec": 1.7110625,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.01,
+                  "emphasis": 1.06,
+                  "joy": 0.22,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "route_instruction",
+                "topic": "route_landmark",
+                "discourse_group": "turn_robot_003_g003",
+                "audio": {
+                  "key": "0b941657cbcb194a10e3a957195377cb8d81aef5e20dec2535c771aa3bc7ce68",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "a12fe6c14d565621d5ea2196",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.7110625
+                }
+              },
+              {
+                "id": "turn_robot_003_p003",
+                "type": "pause",
+                "duration_sec": 0.3,
+                "voice": {}
+              },
+              {
+                "id": "turn_robot_003_s004",
+                "type": "sentence",
+                "text": "フードコートの隣にスーパーがあります。",
+                "duration_sec": 2.5050625,
+                "voice": {
+                  "volume": 1.28,
+                  "rate": 0.99,
+                  "pitch": 1.02,
+                  "emphasis": 1.07,
+                  "joy": 0.26,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "destination_location",
+                "topic": "supermarket_location",
+                "discourse_group": "turn_robot_003_g004",
+                "audio": {
+                  "key": "652662b4cfe0539219a2aa5ee26aacfeb0d2f1bee2b0bb2d1ba2bf8d8936b0a2",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "391a18e5cdf101eea17ae56e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.5050625
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_003_face001",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 9.438375,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 1,
+                  "priority": 3,
+                  "smile_overlay": {
+                    "enabled": false,
+                    "level": 3
+                  }
+                },
+                "reason": "turn_robot_003の案内開始から目的地説明の終了まで、更新後の実測音声と文間pauseを合計した約9.438375秒に合わせて温かい表情を保つ。発話全体が対象のため前倒しは0秒、末尾pauseによる余韻は追加しない"
+              },
+              {
+                "id": "turn_robot_003_head001",
+                "type": "head_motion",
+                "start_sec": 2.84,
+                "duration_sec": 0.9,
+                "axes": {
+                  "33": 128,
+                  "34": 128,
+                  "35": 160
+                },
+                "velocity": 1200,
+                "priority": 3,
+                "purpose": "indicate_direction",
+                "reason": "sentence「turn_robot_003_s002b」の対象語句「右」は、先行する実測音声とpauseから約2.964〜3.319秒と見積もる。約0.124秒前から首を向け、言い終わり後約0.421秒の余韻を持たせる。単語時刻は未計測であり厳密な同期は保証しない。参加者から見た右を示すためニコラ自身から見て左へ向き、gazeは併送しない。ニコラ自身から見て右向きではないためAU35の実機補正は不要"
+              }
+            ]
+          },
+          {
+            "id": "turn_user_003",
+            "speaker": "user",
+            "text": "分かりました。ありがとうございます。"
+          },
+          {
+            "id": "turn_robot_004",
+            "speaker": "robot",
+            "intention": "お礼を受け止め、参加者を引き止めず温かく見送る",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.05,
+              "reason": "参加者の発話終了を自然に確認し、短い追加待ちだけで穏やかに応答する。見送りで参加者を引き止めないよう、それ以上の待ちは設けない"
+            },
+            "segments": [
+              {
+                "id": "turn_robot_004_s001",
+                "type": "sentence",
+                "text": "こちらこそ、どうぞお気をつけて。",
+                "duration_sec": 2.4625,
+                "voice": {
+                  "volume": 1.27,
+                  "rate": 0.98,
+                  "pitch": 1.03,
+                  "emphasis": 1.06,
+                  "joy": 0.32,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "warm_sendoff",
+                "topic": "conversation_closure",
+                "discourse_group": "turn_robot_004_g001",
+                "audio": {
+                  "key": "152e5f120ab9f3f424012b090ed1edd83c05a7d1c5c0a916d5f2472205ed4974",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "12a6503b2e63c499b7b98189",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.4625
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "turn_robot_004_nod001",
+                "type": "nod",
+                "start_sec": 1.4,
+                "duration_sec": 0.4,
+                "reason": "sentence「turn_robot_004_s001」の対象語句「お気をつけて」は約1.45〜2.35秒と推定する。語句の開始より約0.05秒前の1.4秒から小さなうなずきを始め、温かい見送りを添える。nodの実行時間は機械設定に従うため、余韻目的の延長や反復は行わない。単語時刻は未計測であり厳密な同期は保証しない",
+                "strength": "small"
+              }
+            ]
+          }
+        ],
+        "updated_at": "2026-10-13T16:14:46",
+        "interaction_context": {
+          "person": "",
+          "state": "困り",
+          "situation": "スーパーの場所がわからない",
+          "task": "スーパーへの道案内",
+          "relationship": ""
+        }
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "困り",
+        "situation": "スーパーの場所がわからない",
+        "task": "スーパーへの道案内",
+        "relationship": ""
+      },
+      "created_at": "2026-10-21T19:23:44",
+      "repair_changes": []
+    }
+  ]
+}

@@ -1,0 +1,2740 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user_yn",
+  "scene_id": "return_tired",
+  "entries": [
+    {
+      "id": "revision_20261126_151914",
+      "user_request": "優しく労ってほしい。少しゆっくりしたら、という言葉をかけてほしいが、その時に私が休憩することに罪悪感を持たないような気の利いた言葉を投げかけてほしい。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "優しく労ってほしい。少しゆっくりしたら、という言葉をかけてほしいが、その時に私が休憩することに罪悪感を持たないような気の利いた言葉を投げかけてほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "夕方、外出先から帰宅した参加者を迎え、帰宅の挨拶と疲れについて少し話す初期対話を、ロボットと参加者が交互に話す3ラリー・計6ターンで作成する。ロボットは帰宅と身体的な疲れを既に把握している。優しく労い、『少しゆっくりしたら』という休憩の提案と、休むことへの罪悪感を和らげる気の利いた一言を自然に含める。休息を成果や頑張りへの報酬として条件づけず、休むことを責められたり許可を得たりする必要があるような表現は避ける。罪悪感を実際に抱いていると決めつけず、説教や長い励ましにしない。悲しい出来事や家族関係など未指定の事情は加えない。必要な会話上の補足は仮定として行い、情報不足を埋めるだけの確認ラリーは作らない。同一発話内で労いから休憩の提案などへ伝達目的が切り替わり、間が必要な場合は、意味のまとまり単位でsentenceを分ける。問いかけの柔らかさに必要な箇所では文末の『？』を使用する。"
+          },
+          {
+            "element": "voice",
+            "instruction": "選択済みのAITalk話者を維持し、参加者が明示した『優しく労ってほしい』に沿う柔らかな声の表現にする。労いと休憩の提案を、それぞれの言葉の意図に合わせて表現し、押しつけるような調子を避ける。『少しゆっくりしたら』は休息の提案であり、話速を遅くする指定とは扱わない。疲労という場面情報だけを理由に話速や声の高さを変更しない。"
+          },
+          {
+            "element": "face",
+            "instruction": "生成された各ロボット発話に合わせ、優しく労う意図に沿った表情の種類・レベルを提供された表情対応表から選ぶ。労いと休憩の提案の意味のまとまりに合わせ、悲しみや過度な笑顔を場面情報から付加しない。顔の部位別の軸調整は行わない。",
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・声質の確定とTTS生成後、計測した実音声長に合わせて表情を配置する。同じ意味のまとまり内では間に一貫性を持たせ、労いから休憩の提案などへの切り替わりでは必要に応じて少し長い間を置く。間が必要な箇所は言葉担当が分割したsentence間で扱い、単一TTS音声の途中へのpause挿入は行わない。ロボット発話末尾の間は設定せず、返答前の待ち時間は明示的な変更要望がないため標準設定を維持する。"
+          }
+        ],
+        "reason": "既存対話も過去の継続要望もないため、指定された帰宅場面で初期対話を作成する。今回の中心は、優しい労いと、罪悪感を生じさせにくい休憩の提案であり、言葉・声・表情に反映し、生成音声に合わせたタイミング調整を依頼する。『ゆっくり』は休憩についての表現であり、話速変更とは解釈しない。動作の追加を必要とする要望はないため動作担当は選ばず、相手への視線は自動追従に任せる。背景情報は変更せず、要望分析による追加解釈は行わない。",
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "return_tired",
+          "label": "疲れて帰宅",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "robot_known": "ユーザーが今帰宅し、疲れている。",
+          "example_user_lines": [
+            "ただいま。今日は疲れたわ。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r1",
+            "u1",
+            "r2",
+            "u2",
+            "r3",
+            "u3"
+          ],
+          "summary": "夕方の帰宅場面で、挨拶と労いから休憩の提案へ進む3ラリー・計6ターンを作成しました。休息を頑張りへの報酬にせず、「何もしない時間も、暮らしのうちですよ」と自然に肯定しています。会話用の仮定として、参加者は足の疲れを口にし、座ってひと息つくことを選びます。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r1_s2",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1"
+          ],
+          "summary": "選択済みのAITalk話者を維持し、sentence.voiceのみ変更した。「親しみ」の参考値を起点に、joyを0.0から0.3～0.4、volumeを1.3から1.25、emphasisを1.0から0.9～0.95へ調整し、優しい労いと押しつけない休憩の提案を表現する。感情値は微小差だけにせず、労いではjoy=0.4を採用した。rateとpitchは全て1.0を維持し、疲労や「ゆっくり」を根拠とする変更は行っていない。悲しみや怒りは加えず、台詞・構成・間・表情・背景情報を維持した。新たな会話上の仮定は追加していない。"
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "各ロボット発話に、優しい労いを控えめに表すAffiliativeSmile level 1を配置しました。明確な笑顔ではなく微かな柔らかさを意図し、悲しみや過度な笑顔は追加していません。基本表情・台詞・声質・音声・間・会話構成は維持しています。新たな会話上の仮定はありません。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1_s1_audio_gap_r1_s2",
+            "r2_s1_audio_gap_r2_s2",
+            "r1_face1",
+            "r2_face1",
+            "r3_face1"
+          ],
+          "summary": "計測済み音声に合わせ、挨拶から労いへの間を0.45秒、休憩の提案から休息の肯定への間を0.55秒に調整しました。増えた間に合わせて表情の保持終了を後ろへ移し、既存の自動復帰の余地を維持しました。返答タイミング、台詞、声質、表情の種類、6ターン構成は維持し、末尾の間や新しい動作は追加していません。会話上の仮定の追加はありません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_ids": [
+            "r1",
+            "u1",
+            "r2",
+            "u2",
+            "r3",
+            "u3"
+          ],
+          "description": "空のturnsに、ロボットと参加者が交互に話す6ターンの初期対話を作成。",
+          "reason": "指定された帰宅場面と3ラリー構成を反映。帰宅と疲労は把握済みとして、情報確認だけの質問は追加していない。足の疲れと座って休む展開は会話用の仮定であり、interaction_contextには書き込んでいない。"
+        },
+        {
+          "target_ids": [
+            "r2_s1",
+            "r2_s2"
+          ],
+          "description": "「少しゆっくりしたら？」と、何もしない時間を暮らしの一部として肯定する一言を配置。",
+          "reason": "今回の直接要望を反映。罪悪感があると決めつけず、休息に成果・努力の条件や許可を付けない。提案の柔らかさを伝えるため疑問符を使用した。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r1_s2",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1"
+          ],
+          "description": "各sentenceにcommunicative_function、topic、discourse_groupを付与し、伝達目的の切り替わりでsentenceを分割。",
+          "reason": "挨拶、労い、休憩の提案、休息の肯定を区別し、後続担当が意味の境界に合わせて間や表情を調整できる構成にした。音声未生成のためduration_secは捏造せず省略した。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "description": "発話終了判定は既存の0.6秒、追加待ちは0秒とし、表情・動作・声質の個別指定は追加していない。",
+          "reason": "言葉担当の範囲に限定。既存の音声生成先・話者、基本表情、履歴参照、背景情報は維持した。継続要望はなく、過去の相対変更の再適用も行っていない。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r3_s1"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "volume": 1.25,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 0.9,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "抽象要素「親しみ」のjoy参考値0.4を起点に、挨拶・休憩の提案・相手に委ねる言葉ではjoyを0.3増加させる。微小な感情差だけで済ませず、明るさを押し出しすぎない値とした。音量は0.05、抑揚は0.1下げ、挨拶の柔らかさ、提案の非強制性、会話を求めない余地を表す。高さ・速度は変更せず、「親しみ」参考表のsadnessも機械的には付加しない。"
+        },
+        {
+          "target_ids": [
+            "r1_s2"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "volume": 1.25,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 0.95,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "直接求められた優しい労いを中心に表現するため、抽象要素「親しみ」のjoy参考値0.4を採用し、0.0から0.4へ変更した。音量は0.05下げ、抑揚は0.05だけ抑え、温かさと労いの言葉の明瞭さを両立させる。先行する挨拶から大きくトーンを飛躍させず、疲労を悲しみと解釈した感情追加や話速・高さの変更はしない。"
+        },
+        {
+          "target_ids": [
+            "r2_s2"
+          ],
+          "element": "voice",
+          "before": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "volume": 1.25,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 0.95,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "抽象要素「親しみ」のjoy参考値0.4を踏まえ、先行する提案と同じjoy=0.3、volume=1.25を用いて休息の話題としての連続性を保つ。emphasisは1.0から0.95とし、提案よりわずかに言葉を立てながら、説教や休息への許可を与えるような強い調子を避ける。差を出すためだけの感情の切り替えは行わない。"
+        },
+        {
+          "target_id": "r1",
+          "added_behavior_id": "r1_face1",
+          "before": "表情動作なし",
+          "after": "AffiliativeSmile level 1、開始0.0秒、保持2.1秒",
+          "reason": "帰宅の挨拶から労いまで微かな柔らかさをつなぐ。実測音声と既存の0.4秒の間を参照し、復帰の余地を発話内に残した。"
+        },
+        {
+          "target_id": "r2",
+          "added_behavior_id": "r2_face1",
+          "before": "表情動作なし",
+          "after": "AffiliativeSmile level 1、開始0.0秒、保持4.15秒",
+          "reason": "休憩の提案と休息の自然な肯定を、表情の不要な切り替えなしにつなぐ。休息への評価や報酬を示す演出は加えず、既存の間と音声長を維持した。"
+        },
+        {
+          "target_id": "r3",
+          "added_behavior_id": "r3_face1",
+          "before": "表情動作なし",
+          "after": "AffiliativeSmile level 1、開始0.0秒、保持1.85秒",
+          "reason": "会話するかどうかを相手に委ねる意図に合わせ、控えめな柔らかさを添えた。発話末尾に自動復帰の余地を残した。"
+        },
+        {
+          "target_id": "runtime_defaults.default_face",
+          "operation": "維持",
+          "reason": "発話に対応する表情のみを追加し、基本表情はneutral level 1のまま維持した。軸調整、追加笑顔、復帰専用イベントは追加していない。過去の継続条件はなく、担当外の設定と履歴参照は変更していない。"
+        },
+        {
+          "target_id": "r1_s1_audio_gap_r1_s2",
+          "before": 0.4,
+          "after": 0.45,
+          "reason": "r1_s1の帰宅の挨拶からr1_s2の労いへの話題・伝達目的の切り替え。短い挨拶の連続性を保ちつつ、既定の音声間pauseを含む従来の0.4秒より0.05秒長くした。r1_s2の開始は1.3216875秒から1.3716875秒へ移動する。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "before": 0.4,
+          "after": 0.55,
+          "reason": "話題は帰宅後の休息で共通だが、休憩の提案から休息を自然なものとして肯定する言葉への伝達目的の切り替え。後半の一言を提案から聞き分けられるよう0.15秒延長した。r2_s2の開始は1.7525秒から1.9025秒へ移動する。同一グループ内に複数sentenceの境界はないため、グループ内部の間は新設していない。"
+        },
+        {
+          "target_id": "r1_face1",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 2.1
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 2.15
+          },
+          "reason": "対象r1_s1「おかえりなさい」の語句区間を0.000〜0.850秒と推定。前倒し0秒、語句後の保持1.300秒で後続r1_s2「お疲れさまでした」へつなぐ。pause増加分だけ保持終了を延ばし、発話末尾まで0.3865秒の復帰余地を維持した。表情の種類・レベルは変更せず、語句時刻は推定としてreasonへ記録した。"
+        },
+        {
+          "target_id": "r2_face1",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 4.15
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 4.3
+          },
+          "reason": "対象r2_s1「少しゆっくりしたら」の語句区間を0.000〜1.250秒と推定。前倒し0秒、語句後の保持3.050秒でr2_s2の休息肯定まで表情をつなぐ。pause増加分だけ保持終了を延ばし、発話末尾まで0.5481875秒の復帰余地を維持した。表情の種類・レベルは変更していない。"
+        },
+        {
+          "target_id": "r3_face1",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 1.85
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 1.85
+          },
+          "reason": "実測音声長に照らして既存配置を維持し、対象語句の推定をreasonへ明記した。r3_s1「気が向いたときに」は0.650〜1.650秒の推定で、前倒し0.650秒、余韻0.200秒。冒頭からの表情の連続性と末尾約0.533秒の復帰余地を確保できるため、時刻の変更は不要と判断した。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "reason": "返答前の待ちを変更する明示的要望がないため、現在の発話終了判定0.6秒・追加待ち0秒を維持した。複数文のユーザー発話への対応を理由とする終了判定の延長は行わない。単一TTS音声の分割、音声途中へのpause挿入、発話末尾pause、復帰専用faceの追加は行っていない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "return_tired",
+        "label": "疲れて帰宅",
+        "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+        "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+        "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+        "robot_known": "ユーザーが今帰宅し、疲れている。",
+        "example_user_lines": [
+          "ただいま。今日は疲れたわ。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T14:57:23"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-11-26T14:57:23"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T14:57:23"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "帰宅を迎え、優しく労う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "g1_greeting",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.9,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 0.9216875,
+                "audio": {
+                  "key": "a1ac7de9ef0213039c1d364e6491e2d538febde64bc9c0882ec6190314415050",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "922af7099767e9c6d77c6078",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9216875
+                }
+              },
+              {
+                "id": "r1_s1_audio_gap_r1_s2",
+                "type": "pause",
+                "duration_sec": 0.45
+              },
+              {
+                "id": "r1_s2",
+                "type": "sentence",
+                "text": "お疲れさまでした。",
+                "communicative_function": "労い",
+                "topic": "外出後の疲れ",
+                "discourse_group": "g2_care",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.95,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 1.1648125,
+                "audio": {
+                  "key": "79f51f0df2574152e6245a466e46a66abbf5b162b0aff9f68e6e02b18c871716",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "748b8abc3fba16696040af30",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1648125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r1_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 2.15,
+                "reason": "既存の控えめなAffiliativeSmile level 1を維持する。対象はr1_s1「おかえりなさい」と、それに続くr1_s2「お疲れさまでした」。実測音声区間はそれぞれ0.000〜0.922秒、更新後の間を含め1.372〜2.537秒。開始の基準となる「おかえりなさい」の推定語句区間は0.000〜0.850秒で、前倒し0秒、語句後の保持1.300秒として2.150秒まで同じ表情をつなぐ。保持には後続の労いへの連続性を含む。間の増加0.050秒に合わせて保持終了も0.050秒後ろへ移し、発話末尾まで約0.387秒の自動復帰余地を維持する。語句時刻は未計測の推定であり、厳密な同期を保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "ただいま。今日は足がくたくた。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "休憩を柔らかく提案し、何もしない時間を自然に肯定する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "少しゆっくりしたら？",
+                "communicative_function": "休憩の提案",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g3_rest_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.9,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 1.3525,
+                "audio": {
+                  "key": "e396bd2f95c49b06e74b950201be4e981b5c54abd9469248c4f4d321ad2d5903",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "27cb5d2465413d53a01847c0",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.3525
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "何もしない時間も、暮らしのうちですよ。",
+                "communicative_function": "休息を自然なものとして肯定する",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g4_rest_acceptance",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.95,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 2.9456875,
+                "audio": {
+                  "key": "b54eb4adc577b2c64ae741cc83bce937b737e16612960837d1d3de9242e81e45",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b8ca35a5af4b7491816181b5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.9456875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.3,
+                "reason": "既存のAffiliativeSmile level 1を維持し、r2_s1「少しゆっくりしたら？」からr2_s2「何もしない時間も、暮らしのうちですよ。」へつなぐ。実測音声区間は0.000〜1.353秒と、更新後の間を含め1.903〜4.848秒。開始の基準となる「少しゆっくりしたら」の推定語句区間は0.000〜1.250秒。前倒し0秒、語句後の保持3.050秒として4.300秒まで保持し、後続の休息肯定にも同じ柔らかさをつなぐ。間の増加0.150秒に合わせて保持終了も0.150秒後ろへ移し、末尾まで約0.548秒の自動復帰余地を維持する。承諾表現ではないためWarmSmileへの変更は行わない。語句時刻は未計測の推定であり、厳密な同期を保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "そうだね。まずは座ってひと息つこうかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "会話を続ける負担をかけず、参加者のペースに委ねる",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "お話は、気が向いたときにでも。",
+                "communicative_function": "会話するかどうかを相手に委ねる",
+                "topic": "休息中の過ごし方",
+                "discourse_group": "g5_optional_conversation",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.9,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 2.383375,
+                "audio": {
+                  "key": "2cfdd2c32f7a202631b74d6bfd2c86aed87566bbad97b6ba681644dfc3646e86",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "32a843f4ed60aaa07bfa2c08",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.383375
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r3_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 1.85,
+                "reason": "既存のAffiliativeSmile level 1と開始・保持時間を維持する。対象sentenceはr3_s1、対象語句は「気が向いたときに」。実測音声全体は0.000〜2.383秒で、対象語句は0.650〜1.650秒と推定する。前倒し0.650秒で発話冒頭の「お話は」から柔らかさをつなぎ、対象語句後の余韻0.200秒を含め1.850秒まで保持する。末尾まで約0.533秒を残して基本表情への復帰はシステムに任せ、復帰用イベントや末尾pauseは追加しない。語句時刻は未計測の推定であり、厳密な同期を保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "ありがとう。今はちょっとぼんやりしてるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-11-26T14:57:23"
+      },
+      "created_at": "2026-11-26T15:19:14"
+    },
+    {
+      "id": "revision_20261126_154038",
+      "user_request": "飲み物でも入れましょうか？的な発話があってもいいかと思う。少し物足りない。\nもう少し抑揚あれば、こちらのしんどさを労ってくれている感じが出るかも？\n悪くはないが、もう少し温かみが欲しい。声にも表情にも。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "飲み物でも入れましょうか？的な発話があってもいいかと思う。少し物足りない。\nもう少し抑揚あれば、こちらのしんどさを労ってくれている感じが出るかも？\n悪くはないが、もう少し温かみが欲しい。声にも表情にも。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "既存の帰宅時の対話を基に、飲み物を勧める、または飲み物の希望を尋ねる短い気遣いの発話を、r2またはr3の自然な位置に加えてください。ニコラ自身が手で飲み物を用意できるとの約束にはせず、参加者が求めた飲み物への気遣いを表してください。柔らかな問いかけとして必要な文末にはAITalk用の「？」を使用してください。継続要望である優しい労い、「少しゆっくりしたら」という勧め、休憩への罪悪感を和らげる言葉は維持し、飲み物の提案で置き換えないでください。必要な範囲で相手の返答も整合させ、基本の交互6ターンを維持してください。挨拶・労い、休息の勧め、飲み物の提案など異なる伝達目的が同一sentenceに詰まる場合は、意味のまとまりで分割してください。内容設定は、夕方に帰宅した身体的に疲れている参加者を迎え、疲れやこの後の過ごし方について話す既存場面を維持します。悲しい出来事や新たな関係性などは追加せず、今回と無関係な台詞はできるだけ保ってください。"
+          },
+          {
+            "element": "voice",
+            "instruction": "全ロボット発話について、現在の声を基準に抑揚と声の温かみをもう少し加え、優しく労っている意図が伝わるよう調整してください。単に全体の音高や音量を上げるのではなく、各発話の言葉に沿って自然な抑揚を付けてください。同じ発話内でも、挨拶・労い、休息の勧め、飲み物の提案など意味のまとまりに応じて声の運びを調整し、一様な調子にしないでください。継続する優しい労いと休憩を肯定する姿勢を保ち、過度に明るく大げさな演技にはしないでください。選択済みのAITalk話者と、今回変更が求められていない話速などの設定は維持してください。"
+          },
+          {
+            "element": "face",
+            "instruction": "全ロボット発話について、現在のAffiliativeSmile level 1を出発点に、声と併せてもう少し温かみが伝わる表情を、提供された表情対応表の種類・レベルから選んでください。継続する優しい労いを保ち、修正後の言葉と各意味のまとまりに合わせて表情を設定してください。一律に強い笑顔へ変更せず、労いや休息の勧め、飲み物への気遣いに自然に合う範囲で調整してください。顔の個別部位や絶対軸値の変更は不要です。変更を要しない既存設定は維持してください。",
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・声質の調整後、TTS生成で計測した実音声長に合わせて表情の切り替えと既存の表出タイミングを整えてください。現在のr1の0.45秒、r2の0.55秒の間は、該当する意味の区切りが残る限り基準として維持し、追加・再構成した部分のみ必要に応じて調整してください。同じ意味のまとまり内では間に一貫性を持たせ、伝達目的が切り替わる箇所にはそれより少し長い間を設けてください。必要な間はsentence間に設定し、単一TTS音声の途中への後挿入は前提にしないでください。返答前のresponse_timingは既存のsilence_hold_sec=0.6、additional_delay_sec=0.0を維持し、ロボット発話末尾の待ち時間は追加しないでください。新たな首動作や視線操作は追加せず、gaze_modeとhead_trackingはautoを維持してください。"
+          }
+        ],
+        "reason": "今回は飲み物への気遣いを含む内容の補充、声の抑揚と温かみ、表情の温かみが明示されているため、言葉・声・表情を調整し、音声長の変更に対応するタイミング担当も選びます。過去の優しい労い、休息の勧め、休憩への罪悪感を和らげる条件は今回と矛盾しないため維持し、取り消す条件はありません。飲み物の提案はロボットの手作業を約束しない形で意図を反映します。話速の変更や新しい動作は求められていないため追加せず、既存の場面・会話構成と変更対象外の設定を保ちます。要望分析は無効のため、分析由来の補足は行いません。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "return_tired",
+          "label": "疲れて帰宅",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "robot_known": "ユーザーが今帰宅し、疲れている。",
+          "example_user_lines": [
+            "ただいま。今日は疲れたわ。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "優しく労ってほしい。少しゆっくりしたら、という言葉をかけてほしいが、その時に私が休憩することに罪悪感を持たないような気の利いた言葉を投げかけてほしい。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r3",
+            "r3_s2",
+            "u3"
+          ],
+          "summary": "既存の帰宅場面と交互6ターンを維持し、r3に温かいお茶を勧める短い問いかけを追加しました。優しい労い、休息の勧め、休憩への罪悪感を和らげる言葉はそのまま維持しています。飲み物を用意する約束や新たな場面設定は追加していません。声質・表情・タイミングは担当外のため変更していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r1_s2",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "r3_s2"
+          ],
+          "summary": "全ロボットsentenceの声質のみを調整しました。「親しみ」のjoy・sadnessと「信頼性」のemphasisの参考値を参照し、現在値からemphasisを0.15〜0.23、joyを0.10〜0.20、sadnessを0.15〜0.25加えています。挨拶より労いをやや深く、休息の提案より肯定をやや確かに、会話を委ねる部分より飲み物の提案をやや明るくし、一様な調子を避けました。継続要望の優しい労いと休憩の肯定を維持し、話者・話速・基本音高・音量および担当外の設定は変更していません。音声参照と既存の計測値は保持しており、更新声質によるTTS再生成・再計測は後続処理で必要です。"
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "r1_face1",
+            "r2_face1",
+            "r3_face1"
+          ],
+          "summary": "各発話のAffiliativeSmile level 1を基に、挨拶・労いと飲み物への気遣いはAffiliativeSmile level 2、休息の勧めと肯定はWarmSmile level 1へ調整しました。一律に強い笑顔にはせず、継続する優しい労いを維持しています。飲み物の提案まで表情がつながるようr3の保持時間のみ延長し、基本表情、言葉、声質、音声、間、返答タイミング、会話構成は変更していません。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1_face1",
+            "r2_face1",
+            "r3_s1_audio_gap_r3_s2",
+            "r3_face1"
+          ],
+          "summary": "実測音声長に基づき既存の表情配置を確認し、追加された飲み物の提案前の間のみ0.40秒から0.50秒へ調整しました。これに合わせてr3の表情保持を0.10秒延長しました。r1の0.45秒、r2の0.55秒、全返答の終了判定0.6秒・追加待ち0秒を維持しています。言葉・声質・音声参照・表情の種類と強度は変更せず、継続する労いと休息の肯定を保持しました。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "r3_s2",
+          "change": "「温かいお茶などはいかがですか？」を独立したsentenceとして追加。",
+          "reason": "今回求められた飲み物への気遣いを、ニコラが手で用意する約束をせずに表すため。柔らかな問いかけとしてAITalk用の「？」を付けた。既存の会話を相手に委ねる発話とは伝達目的・話題が異なるため、別のdiscourse_groupを付与した。"
+        },
+        {
+          "target_id": "r3",
+          "change": "intentionに飲み物の提案による気遣いを反映。",
+          "reason": "追加した発話内容と意図を整合させるため。既存のr3_s1は変更せず、会話を続ける負担をかけない姿勢も維持した。"
+        },
+        {
+          "target_id": "u3",
+          "change": "「ありがとう。お茶を飲みながら、ちょっとぼんやりしてるね。」に変更。",
+          "reason": "飲み物の提案への返答を自然につなげ、既存の感謝とぼんやり休みたい意向を保つため。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "u1",
+            "u2"
+          ],
+          "change": "既存の発話内容と構成を維持。",
+          "reason": "継続要望の優しい労い、「少しゆっくりしたら？」という勧め、「何もしない時間も、暮らしのうちですよ。」という休息の肯定は今回と矛盾しないため、飲み物の提案で置き換えず維持した。全体はロボット3発話と参加者3発話の交互6ターンを保った。"
+        },
+        {
+          "target_id": "r3_s2",
+          "change": "声質は既存のr3_s1の値を引き継ぎ、duration_secは未計測のためnullとした。",
+          "reason": "言葉担当として声質の調整や音声長の捏造を行わないため。既存の音声参照・計測値・表情・間・返答タイミングは保持し、新規sentenceの音声生成と意味境界の間、表情の再配置は後続担当に委ねる。"
+        },
+        {
+          "target_id": "r1_s1",
+          "element": "voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 0.9,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 1.08,
+            "joy": 0.45,
+            "anger": 0.0,
+            "sadness": 0.15
+          },
+          "reason": "帰宅の挨拶には「親しみ」を参照し、emphasisを+0.18、joyを+0.15、sadnessを+0.15。歓迎の温かみを加えつつ、後続の労いより控えめにする。単なる高音化・大音量化は行わず、継続する優しい迎え方を維持する。"
+        },
+        {
+          "target_id": "r1_s2",
+          "element": "voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 0.95,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 1.18,
+            "joy": 0.5,
+            "anger": 0.0,
+            "sadness": 0.25
+          },
+          "reason": "直接の労いでは「親しみ」と「信頼性」の参考値を用い、emphasisを+0.23、joyを+0.10、sadnessを+0.25。すでにある明るさを大きく増すより、抑揚と柔らかな情感を加えて労いを伝える。sadnessは悲しい出来事の追加ではなく、温かい声の質感を調整する基礎パラメータとして使用する。"
+        },
+        {
+          "target_id": "r2_s1",
+          "element": "voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 0.9,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 1.1,
+            "joy": 0.45,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "reason": "休息を勧める問いかけとして「親しみ」を中心に参照し、emphasisを+0.20、joyを+0.15、sadnessを+0.20。既存の「？」による疑問表現を活かし、強く促す演技ではなく柔らかく勧める声にする。継続要望の「少しゆっくりしたら」という働きかけを維持する。"
+        },
+        {
+          "target_id": "r2_s2",
+          "element": "voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 0.95,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 1.15,
+            "joy": 0.45,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "reason": "休息を自然なものとして肯定する意味に合わせ、「親しみ」と「信頼性」の抑揚を参照。emphasisを+0.20、joyを+0.15、sadnessを+0.20とし、直前の提案と感情の連続性を保ちながら、肯定には少し確かさを持たせる。休憩への罪悪感を和らげる継続条件を維持する。"
+        },
+        {
+          "target_id": "r3_s1",
+          "element": "voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 0.9,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 1.05,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "reason": "会話するかを相手に委ねるまとまりでは「親しみ」の柔らかさを参照し、emphasisを+0.15、joyを+0.10、sadnessを+0.20。温かみは加えるが、呼びかけを強く感じさせないよう今回の調整内では抑揚を控えめにする。休むことを肯定する従来の姿勢は変えない。"
+        },
+        {
+          "target_id": "r3_s2",
+          "element": "voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 0.9,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.25,
+            "emphasis": 1.13,
+            "joy": 0.5,
+            "anger": 0.0,
+            "sadness": 0.15
+          },
+          "reason": "飲み物への気遣いには「親しみ」を中心に参照し、emphasisを+0.23、joyを+0.20、sadnessを+0.15。直前の会話を委ねる部分から、少し開いた柔らかな提案へ移る。感情値は微小差だけにせず参考表のjoy=0.4、sadness=0.4の規模を踏まえて選び、過度な明るさを避けている。話速・基本音高・音量は維持する。"
+        },
+        {
+          "target_id": "r1_face1",
+          "before": {
+            "emotion": "AffiliativeSmile",
+            "level": 1
+          },
+          "after": {
+            "emotion": "AffiliativeSmile",
+            "level": 2
+          },
+          "reason": "今回の温かみの要望を反映し、微かな柔らかさから、控えめでも明確に伝わる笑顔へ変更。過去の優しい労いは維持し、強度を過去要望から累積加算していない。開始0秒・保持2.15秒は維持。r1_s1の対象語句は推定0.000〜0.880秒、前倒し0秒、語句後の保持1.270秒としてr1_s2の労いへつなぐ。"
+        },
+        {
+          "target_id": "r2_face1",
+          "before": {
+            "emotion": "AffiliativeSmile",
+            "level": 1
+          },
+          "after": {
+            "emotion": "WarmSmile",
+            "level": 1
+          },
+          "reason": "休息の提案と、休むことへの罪悪感を和らげる言葉には、笑顔を一律に強めず穏やかな温かさを選択。過去の継続条件を上書きせず支える変更。開始0秒・保持4.3秒は維持。r2_s1の対象語句は推定0.000〜1.300秒、前倒し0秒、語句後の保持3.000秒としてr2_s2へつなぐ。"
+        },
+        {
+          "target_id": "r3_face1",
+          "before": {
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "start_sec": 0.0,
+            "duration_sec": 1.85
+          },
+          "after": {
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "start_sec": 0.0,
+            "duration_sec": 4.35
+          },
+          "reason": "会話を相手に委ねる姿勢を維持し、追加済みの飲み物への気遣いにも温かさをつなぐため保持を2.50秒延長。r3_s1「気が向いたときに」は推定0.650〜1.650秒、前倒し0.650秒、語句後の保持2.700秒。r3_s2「温かいお茶などはいかがですか？」は推定2.816〜4.750秒で、その終盤から自動復帰に任せる。実測の音声長と既存pauseを基に配置しており、語句との厳密な同期を保証するものではない。"
+        },
+        {
+          "target_id": "r1_s1_audio_gap_r1_s2",
+          "operation": "maintain",
+          "before_sec": 0.45,
+          "after_sec": 0.45,
+          "reason": "g1_greetingからg2_careへの挨拶・労いの伝達目的の切り替えが残るため、指定された既存の間を維持。r1_s2は1.387875秒開始、発話全体は2.5780625秒。同一まとまり内部に別sentenceの境界はなく、音声内には間を追加しない。"
+        },
+        {
+          "target_id": "r1_face1",
+          "operation": "verify_and_maintain_timing",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 2.15
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 2.15
+          },
+          "reason": "r1_s1「おかえりなさい」の推定区間0.000〜0.880秒へ前倒し0秒で開始し、同語句後1.270秒保持。r1_s2「お疲れさまでした」の推定区間1.388〜2.480秒にも表情をつなぐ。後半語句後の保持は追加せず、末尾まで約0.428秒の自動復帰余地を維持。語句時刻は推定であり、実測された音声全体の長さとは区別する。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "operation": "maintain",
+          "before_sec": 0.55,
+          "after_sec": 0.55,
+          "reason": "話題は帰宅後の休息で共通だが、g3_rest_suggestionの休憩提案からg4_rest_acceptanceの休息肯定へ目的が切り替わるため、指定された既存の間を維持。r2_s2は1.9475秒開始、発話全体は4.95525秒。継続要望の休憩への罪悪感を和らげる言葉を急がせない。"
+        },
+        {
+          "target_id": "r2_face1",
+          "operation": "verify_and_maintain_timing",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 4.3
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 4.3
+          },
+          "reason": "r2_s1「少しゆっくりしたら？」の推定区間0.000〜1.300秒へ前倒し0秒で開始し、同語句後3.000秒保持。r2_s2「何もしない時間も、暮らしのうちですよ。」の推定区間1.948〜4.800秒へ連続させる。後半語句後の保持は追加せず、末尾まで約0.655秒を段階的復帰に残す。語句時刻は未計測の推定。"
+        },
+        {
+          "target_id": "r3_s1_audio_gap_r3_s2",
+          "operation": "update",
+          "before_sec": 0.4,
+          "after_sec": 0.5,
+          "reason": "追加・再構成された境界で、g5_optional_conversationの会話を相手に委ねる配慮からg6_drink_suggestionの飲み物提案へ話題と伝達目的が切り替わる。通常の音声間の参考値0.4秒より0.1秒長くし、他の切り替えの0.45〜0.55秒とも整合させる。r3_s2の開始は2.81575秒から2.91575秒、発話終了は4.855875秒から4.955875秒へ移る。同一まとまり内の別sentence境界はないため、新たな内部pauseは設けない。"
+        },
+        {
+          "target_id": "r3_face1",
+          "operation": "update",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 4.35
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 4.45
+          },
+          "reason": "r3_s1「気が向いたときに」の推定区間0.650〜1.650秒に対する前倒し0.650秒を維持し、同語句後の保持を2.700秒から2.800秒へ変更。r3_s2「温かいお茶などはいかがですか？」の推定区間はpause増分により2.816〜4.750秒から2.916〜4.850秒へ移る。表情終了も0.100秒後ろへ動かし、後半語句終了後の保持は追加せず、発話末尾まで約0.506秒の自動復帰余地を維持する。語句時刻は推定であり、厳密な同期は保証しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "runtime_defaults"
+          ],
+          "operation": "maintain",
+          "reason": "全response_timingのsilence_hold_sec=0.6、additional_delay_sec=0.0を維持。複数文のユーザー発話のために終了判定を延長しない。gaze_modeはauto、head_trackingは未指定による既定のautoを維持し、新規の首動作・視線操作・復帰用表情・末尾pauseは追加しない。過去の条件を累積再適用せず、履歴参照、背景情報、6ターン構成、確定済みテキスト・声質・TTS計測値とaudioは保持。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "return_tired",
+        "label": "疲れて帰宅",
+        "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+        "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+        "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+        "robot_known": "ユーザーが今帰宅し、疲れている。",
+        "example_user_lines": [
+          "ただいま。今日は疲れたわ。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T14:57:23"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "帰宅を迎え、優しく労う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "g1_greeting",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.9,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 0.9216875,
+                "audio": {
+                  "key": "a1ac7de9ef0213039c1d364e6491e2d538febde64bc9c0882ec6190314415050",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "922af7099767e9c6d77c6078",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9216875
+                }
+              },
+              {
+                "id": "r1_s1_audio_gap_r1_s2",
+                "type": "pause",
+                "duration_sec": 0.45
+              },
+              {
+                "id": "r1_s2",
+                "type": "sentence",
+                "text": "お疲れさまでした。",
+                "communicative_function": "労い",
+                "topic": "外出後の疲れ",
+                "discourse_group": "g2_care",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.95,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 1.1648125,
+                "audio": {
+                  "key": "79f51f0df2574152e6245a466e46a66abbf5b162b0aff9f68e6e02b18c871716",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "748b8abc3fba16696040af30",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1648125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r1_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 2.15,
+                "reason": "既存の控えめなAffiliativeSmile level 1を維持する。対象はr1_s1「おかえりなさい」と、それに続くr1_s2「お疲れさまでした」。実測音声区間はそれぞれ0.000〜0.922秒、更新後の間を含め1.372〜2.537秒。開始の基準となる「おかえりなさい」の推定語句区間は0.000〜0.850秒で、前倒し0秒、語句後の保持1.300秒として2.150秒まで同じ表情をつなぐ。保持には後続の労いへの連続性を含む。間の増加0.050秒に合わせて保持終了も0.050秒後ろへ移し、発話末尾まで約0.387秒の自動復帰余地を維持する。語句時刻は未計測の推定であり、厳密な同期を保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "ただいま。今日は足がくたくた。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "休憩を柔らかく提案し、何もしない時間を自然に肯定する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "少しゆっくりしたら？",
+                "communicative_function": "休憩の提案",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g3_rest_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.9,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 1.3525,
+                "audio": {
+                  "key": "e396bd2f95c49b06e74b950201be4e981b5c54abd9469248c4f4d321ad2d5903",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "27cb5d2465413d53a01847c0",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.3525
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "何もしない時間も、暮らしのうちですよ。",
+                "communicative_function": "休息を自然なものとして肯定する",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g4_rest_acceptance",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.95,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 2.9456875,
+                "audio": {
+                  "key": "b54eb4adc577b2c64ae741cc83bce937b737e16612960837d1d3de9242e81e45",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b8ca35a5af4b7491816181b5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.9456875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.3,
+                "reason": "既存のAffiliativeSmile level 1を維持し、r2_s1「少しゆっくりしたら？」からr2_s2「何もしない時間も、暮らしのうちですよ。」へつなぐ。実測音声区間は0.000〜1.353秒と、更新後の間を含め1.903〜4.848秒。開始の基準となる「少しゆっくりしたら」の推定語句区間は0.000〜1.250秒。前倒し0秒、語句後の保持3.050秒として4.300秒まで保持し、後続の休息肯定にも同じ柔らかさをつなぐ。間の増加0.150秒に合わせて保持終了も0.150秒後ろへ移し、末尾まで約0.548秒の自動復帰余地を維持する。承諾表現ではないためWarmSmileへの変更は行わない。語句時刻は未計測の推定であり、厳密な同期を保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "そうだね。まずは座ってひと息つこうかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "会話を続ける負担をかけず、参加者のペースに委ねる",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "お話は、気が向いたときにでも。",
+                "communicative_function": "会話するかどうかを相手に委ねる",
+                "topic": "休息中の過ごし方",
+                "discourse_group": "g5_optional_conversation",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 0.9,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 2.383375,
+                "audio": {
+                  "key": "2cfdd2c32f7a202631b74d6bfd2c86aed87566bbad97b6ba681644dfc3646e86",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "32a843f4ed60aaa07bfa2c08",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.383375
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r3_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 1.85,
+                "reason": "既存のAffiliativeSmile level 1と開始・保持時間を維持する。対象sentenceはr3_s1、対象語句は「気が向いたときに」。実測音声全体は0.000〜2.383秒で、対象語句は0.650〜1.650秒と推定する。前倒し0.650秒で発話冒頭の「お話は」から柔らかさをつなぎ、対象語句後の余韻0.200秒を含め1.850秒まで保持する。末尾まで約0.533秒を残して基本表情への復帰はシステムに任せ、復帰用イベントや末尾pauseは追加しない。語句時刻は未計測の推定であり、厳密な同期を保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "ありがとう。今はちょっとぼんやりしてるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-11-26T14:57:23"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T14:57:23"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "帰宅を迎え、優しく労う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "g1_greeting",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.15
+                },
+                "duration_sec": 0.937875,
+                "audio": {
+                  "key": "3e149d033089aa5b817f3bffa9ba0a4d6351862d9b1dbdac2ecc48659f307a95",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5480d848d06b6b2eadb510dc",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.937875
+                }
+              },
+              {
+                "id": "r1_s1_audio_gap_r1_s2",
+                "type": "pause",
+                "duration_sec": 0.45
+              },
+              {
+                "id": "r1_s2",
+                "type": "sentence",
+                "text": "お疲れさまでした。",
+                "communicative_function": "労い",
+                "topic": "外出後の疲れ",
+                "discourse_group": "g2_care",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.18,
+                  "joy": 0.5,
+                  "anger": 0.0,
+                  "sadness": 0.25
+                },
+                "duration_sec": 1.1901875,
+                "audio": {
+                  "key": "ca0f769c360ca7396518dee52e27c96e0bb38d8b94477f81b0055291f57a3ef4",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "66f4c3f36996e3e6eaffa94b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1901875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r1_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 2.15,
+                "reason": "温かく迎えて優しく労う既存の表情とタイミングを維持する。対象はr1_s1「おかえりなさい」とr1_s2「お疲れさまでした」。実測音声区間は0.000〜0.938秒、既存の0.45秒のpauseを含む1.388〜2.578秒。語句区間はそれぞれ0.000〜0.880秒、1.388〜2.480秒と推定する。最初の語句への前倒しは0秒、同語句終了後の保持は1.270秒で、2.150秒まで労いへ表情をつなぐ。労い終盤は自動の段階的復帰に委ね、発話末尾まで約0.428秒を残す。後半語句終了後の保持は設けず、復帰用イベントや末尾pauseも追加しない。単語時刻は未計測の推定であり、厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "ただいま。今日は足がくたくた。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "休憩を柔らかく提案し、何もしない時間を自然に肯定する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "少しゆっくりしたら？",
+                "communicative_function": "休憩の提案",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g3_rest_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.1,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 1.3975,
+                "audio": {
+                  "key": "db6feac1dffc4712cddcdba957a0b449874aa4698359dbcc7287c413fbd043f9",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "1edfb8f6955b21928e0c7b0b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.3975
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "何もしない時間も、暮らしのうちですよ。",
+                "communicative_function": "休息を自然なものとして肯定する",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g4_rest_acceptance",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.15,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 3.00775,
+                "audio": {
+                  "key": "5a7ad07ff53be69be30477ccd6d21b93b924e3e93cd837772af7bc97da693b4c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "80283e5cf7661d46e1e0eac8",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.00775
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.3,
+                "reason": "休息の提案から休息の肯定へつながる既存の穏やかな表情とタイミングを維持する。対象はr2_s1「少しゆっくりしたら？」とr2_s2「何もしない時間も、暮らしのうちですよ。」。実測音声区間は0.000〜1.398秒、既存の0.55秒のpauseを含む1.948〜4.955秒。語句区間はそれぞれ0.000〜1.300秒、1.948〜4.800秒と推定する。最初の語句への前倒しは0秒、同語句終了後の保持は3.000秒で、4.300秒まで同じ表情を継続する。目的の境界はpauseで示し、休むことを支える表情は不要に切り替えない。肯定の終盤は自動の段階的復帰に委ね、発話末尾まで約0.655秒を残す。後半語句終了後の保持は設けず、復帰用イベントや末尾pauseも追加しない。単語時刻は未計測の推定であり、厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "そうだね。まずは座ってひと息つこうかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "会話を続ける負担をかけず、飲み物を柔らかく勧めて休息を気遣う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "お話は、気が向いたときにでも。",
+                "communicative_function": "会話するかどうかを相手に委ねる",
+                "topic": "休息中の過ごし方",
+                "discourse_group": "g5_optional_conversation",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 2.41575,
+                "audio": {
+                  "key": "4636225dffffcb4e6f14b1992ca5399141dddfec274051405391efc193380791",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "2b1695ce38403ed65b8d1cc9",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.41575
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.5
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "温かいお茶などはいかがですか？",
+                "communicative_function": "飲み物を柔らかく勧める",
+                "topic": "休息時の飲み物",
+                "discourse_group": "g6_drink_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.13,
+                  "joy": 0.5,
+                  "anger": 0.0,
+                  "sadness": 0.15
+                },
+                "duration_sec": 2.040125,
+                "audio": {
+                  "key": "626ce2f43921347dc3127f67da696fca800bbb7b52e7b775b74cd020c4f5a60e",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "6064ff7537631a04a1933333",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.040125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r3_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.45,
+                "reason": "対象はr3_s1「気が向いたときに」とr3_s2「温かいお茶などはいかがですか？」。実測音声区間は0.000〜2.416秒、更新した0.50秒のpauseを含む2.916〜4.956秒。語句区間は0.650〜1.650秒、2.916〜4.850秒と推定する。最初の語句への前倒し0.650秒で発話冒頭から開始し、同語句終了後の保持を2.700秒から2.800秒へ更新する。pauseの増分0.100秒だけ保持終了を4.350秒から4.450秒へ移し、飲み物を勧める際の温かい表情と末尾まで約0.506秒の自動復帰余地を保つ。飲み物の語句開始に対しては継続中の表情が2.916秒先行する。後半語句終了後の保持は設けず、提案終盤は既存方針どおり段階的復帰に委ねる。新しい表情イベントや首・視線動作は追加しない。単語時刻は未計測の推定であり、厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "ありがとう。お茶を飲みながら、ちょっとぼんやりしてるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-11-26T14:57:23"
+      },
+      "created_at": "2026-11-26T15:40:38"
+    },
+    {
+      "id": "revision_20261126_160938",
+      "user_request": "会話は良くなったが、表情がいまいち、ほっとする感じでもない。視線合わない。 温かいお茶を勧めてくれてよかった。もう少し言えば、〇〇を入れましょうか？と自ら用意してくれるような発話だとより良い。あと、頑張ったね、とか労いの言葉ほしい。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0,
+        1
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "会話は良くなったが、表情がいまいち、ほっとする感じでもない。視線合わない。温かいお茶を勧めてくれてよかった。もう少し言えば、〇〇を入れましょうか？と自ら用意してくれるような発話だとより良い。あと、頑張ったね、とか労いの言葉ほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "既存の3ラリー・6ターンと帰宅場面を維持して必要箇所だけ修正する。r1を中心に「頑張ったね」に相当する直接的な労いを自然に加える。r3のお茶の提案は、温かいお茶という内容を保ち、「温かいお茶をいれましょうか？」のようにロボット自身が用意する申し出へ変更する。柔らかい問いかけを伝えるため、この申し出には文末の「？」を使用する。r2の休憩を勧める言葉と休むことに罪悪感を持たせない言葉、および話すことを急かさない内容は維持する。既存の丁寧さを基調にし、要望にない関係性や設定を追加しない。背景は夕方の帰宅直後で身体的に疲れているが悲しい出来事があったわけではなく、ロボットは帰宅と疲労を既知としている。対話内容の追加指定はない。意味のまとまりを保ってsentenceを構成し、異なる伝達目的の間を調整できるようにする。ユーザー発話は変更に伴い整合が必要な場合のみ最小限修正する。"
+          },
+          {
+            "element": "face",
+            "instruction": "各ロボット発話について、今回求められた温かさとほっとする感じが伝わるよう、修正後の言葉に合う表情の種類・レベルを提供された対応表から選び直す。労い、休憩の提案、お茶を用意する申し出を一様な表情にまとめず、それぞれの意味に沿って設定する。用意を引き受ける承諾を表す箇所ではRewardSmile系ではなくWarmSmile level 2を用いる。顔の特定部位の調整は求められていないため、絶対軸値や新たなaxis_deltasを生成せず、種類・レベルと切り替えで対応する。疲労という場面だけを理由に悲しい表情などを追加しない。",
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "motion",
+            "instruction": "「視線が合わない」という指摘は、音声方向への自動追従を利用する方針で扱う。全体および各発話のgaze_mode=auto、head_tracking=autoを維持し、相手を見るためのgaze、首の正面戻し、正面固定、fixed設定は追加しない。既存の首動作・うなづきなしの構成を維持し、視線の訴えを理由に無関係なジェスチャーを足さない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉の修正後、現在の声質・話速・抑揚を維持して生成されたTTSの実音声長に合わせ、表情の開始・切り替えを再配置する。既存の発話内の間を基準に、同じ意味のまとまり内は一貫させ、労いから別の提案など伝達目的の切り替わりには少し長い間を置く。既存の間を一律に延長しない。ロボット発話末尾には間を設定しない。response_timingは既存のsilence_hold_sec=0.6、additional_delay_sec=0.0を維持する。"
+          }
+        ],
+        "reason": "今回の変更は、安心感のある表情、視線への対応、直接的な労い、お茶を自ら用意する申し出である。過去の優しい労い、休憩への罪悪感を和らげる言葉、声と表情の温かさ、調整済みの抑揚は継続する。お茶を勧める内容は維持し、単なる勧め方だけを今回のより具体的な申し出で上書きする。声への新たな変更要望はないため、過去の「もう少し抑揚」「温かみ」を再適用せず現状を保つ。視線は現在も自動追従設定であり、視線固定や正面固定での解決は依頼しない。言葉を変更するため、実音声長に合わせるタイミング担当も選定する。要望分析は無効のため追加解釈は行わない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "return_tired",
+          "label": "疲れて帰宅",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "robot_known": "ユーザーが今帰宅し、疲れている。",
+          "example_user_lines": [
+            "ただいま。今日は疲れたわ。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+          "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+          "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "優しく労ってほしい。少しゆっくりしたら、という言葉をかけてほしいが、その時に私が休憩することに罪悪感を持たないような気の利いた言葉を投げかけてほしい。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          },
+          {
+            "history_index": 1,
+            "request": "飲み物でも入れましょうか？的な発話があってもいいかと思う。少し物足りない。\nもう少し抑揚あれば、こちらのしんどさを労ってくれている感じが出るかも？\n悪くはないが、もう少し温かみが欲しい。声にも表情にも。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r1_s2",
+            "r3",
+            "r3_s2"
+          ],
+          "summary": "帰宅場面と3ラリー・6ターンを維持し、r1に直接的な労いを加え、r3を温かいお茶を自ら用意する申し出に変更しました。休息を肯定する言葉と話すことを急かさない言葉、ユーザー発話は維持しています。担当外の声質・表情・動作・間は変更していません。変更文のaudioとduration_secは旧音声の参照・計測値を保持しており、修正文でのTTS再生成と後続担当による表情・時刻の再調整が必要です。新しい場面設定や会話用の仮定は追加していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "表情だけを更新。労いはAffiliativeSmile level 3、休息の提案と肯定はReleaf level 1、お茶を自ら用意する申し出はWarmSmile level 2とし、温かさとほっとする感じを意味に沿って表現した。基本表情、台詞、声質、実測音声、間、返答タイミング、視線設定、6ターン構成は維持した。"
+        },
+        {
+          "element": "motion",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "視線への指摘には音声方向への自動追従を利用する方針を維持し、既定で有効なhead_tracking=autoを全体設定に明記しました。各発話は全体設定を継承します。gaze・首動作・うなづきは追加せず、言葉・声質・表情・タイミングと3ラリー6ターンの構成を保持しました。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "実測TTS長と既存の文間pauseを照合し、整合している表情の開始・保持は維持しました。お茶を用意する申し出のWarmSmileのみ、語尾より早く保持が終わらないよう0.24秒延長し、推定語句終了後に0.10秒の余韻を確保しました。文間の間は0.45／0.55／0.50秒、返答タイミングは終了判定0.6秒・追加待ち0秒を維持しています。言葉、声質、表情の種類、自動追従、3ラリー構成は変更していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "r1_s2",
+          "before": "お疲れさまでした。",
+          "after": "お疲れさまでした。今日は頑張りましたね。",
+          "reason": "今回の「頑張ったね」に相当する直接的な労いを、既存の丁寧さに合わせて追加しました。過去の優しく労う条件を維持し、仕事や悲しい出来事など未指定の事情は加えていません。二文は同じ労いの目的なので一つのsentenceと既存のdiscourse_groupにまとめ、挨拶とは分けています。communicative_functionも内容に合わせて更新しました。"
+        },
+        {
+          "target_id": "r3_s2",
+          "before": "温かいお茶などはいかがですか？",
+          "after": "温かいお茶をいれましょうか？",
+          "reason": "好評だった温かいお茶という内容を維持し、単に勧める表現をロボット自身が用意する申し出へ変更しました。今回の具体的な指定を優先し、柔らかい問いかけとして文末に「？」を付けています。communicative_functionとr3のintentionも申し出に合わせて更新しました。会話を急かさないr3_s1とは別sentence・別discourse_groupの構成を維持しています。"
+        },
+        {
+          "target_ids": [
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "reason": "継続条件である休憩の勧め、休むことに罪悪感を持たせない肯定、話すことを急かさない内容をそのまま維持しました。ユーザー発話は修正後も整合するため変更せず、ラリーも追加していません。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "reason": "声質、response_timing、pause、表情と動作は担当外のため保持しました。過去の抑揚や温かみの相対要望は再適用していません。audio・duration_secとbehavior内の既存理由もこの担当では変更しておらず、変更前の台詞に基づく情報が残っています。修正文のTTS再生成後、表情担当・タイミング担当で更新する必要があります。request_history_refs、interaction_context、場面設定は変更していません。"
+        },
+        {
+          "target_id": "r1",
+          "before": "AffiliativeSmile level 2を発話冒頭から2.15秒保持。",
+          "after": "迎える表情はAffiliativeSmile level 2を0.00〜1.20秒、直接的な労いはAffiliativeSmile level 3を1.24〜4.55秒に設定。",
+          "reason": "継続条件の優しい労いと温かさを維持しつつ、今回追加された頑張りを認める言葉に、より明確な笑顔を合わせた。r1_s2全体の対象語句区間は1.388〜4.350秒と推定し、前倒し約0.148秒、余韻0.200秒を設定。旧reasonの変更前音声に基づく説明も修正した。"
+        },
+        {
+          "target_id": "r2_face1",
+          "before": "WarmSmile level 1、0.00〜4.30秒。",
+          "after": "Releaf level 1、0.00〜4.55秒。",
+          "reason": "今回の『ほっとする感じ』を反映し、休憩の提案と休むことの肯定を、労いの明確な笑顔とは異なる穏やかな表情でつないだ。r2_s1は0.000秒から、r2_s2の中心語句は1.948〜4.300秒と推定し、その終了後0.250秒まで保持。休憩への罪悪感を和らげる継続条件を維持し、疲労を理由に悲しい表情は追加していない。"
+        },
+        {
+          "target_id": "r3",
+          "before": "AffiliativeSmile level 2を発話全体にわたり0.00〜4.45秒保持。",
+          "after": "相手のペースを尊重する箇所はAffiliativeSmile level 2を0.00〜2.55秒、お茶を用意する申し出はWarmSmile level 2を2.76〜4.51秒に設定。",
+          "reason": "単なる飲み物の勧めから自ら用意する申し出へ変わった最新の言葉に合わせ、表情も切り替えた。r3_s2「温かいお茶をいれましょうか？」の語句区間は2.916〜4.650秒と推定し、申し出開始より約0.156秒前から開始。語尾終盤に復帰余地を残すため語句終了後の保持は設けず、末尾まで約0.286秒を残した。用意を担う箇所には指定のWarmSmile level 2を使用し、RewardSmile系は使用していない。"
+        },
+        {
+          "target_id": "plot",
+          "reason": "全ての語句時刻は実測sentence長と既存pauseに基づく推定であり、厳密な同期は保証しない。表情プリセット選択のみで対応し、絶対軸値、新たなaxis_deltas、復帰専用表情は生成していない。担当外の声質・視線・首動作・返答タイミング・pause・音声参照・履歴参照・背景情報は変更せず、過去の相対要望も再適用していない。"
+        },
+        {
+          "path": "runtime_defaults.head_tracking",
+          "before": null,
+          "after": "auto",
+          "reason": "未指定時もautoである既存の実効設定を明記しただけで、自動追従の動作方針は変更していない。各ロボット発話にもfixedの上書きがないため、全発話でautoを継承する。視線が合うことを保証する設定ではなく、音声方向への自動追従を利用する今回の担当指示に従う。"
+        },
+        {
+          "path": "runtime_defaults.gaze_mode",
+          "before": "auto",
+          "after": "auto",
+          "reason": "既存のautoを維持する。相手を見るためのgaze、首の正面戻し、正面固定は追加しない。"
+        },
+        {
+          "path": "turns[r1,r2,r3].behaviors",
+          "operation": "preserve",
+          "reason": "既存の動作担当要素はなく、首動作・うなづきなしの構成を維持する。視線への指摘を理由に無関係な動作を足さず、既存のface behaviorも担当外のため変更しない。過去の労い、休憩への罪悪感を和らげる内容、温かさ、調整済みの抑揚と今回反映済みのお茶を用意する申し出を保持し、過去の相対的な調整要望は再適用しない。"
+        },
+        {
+          "target_id": "r1_s1_audio_gap_r1_s2",
+          "operation": "維持",
+          "before_sec": 0.45,
+          "after_sec": 0.45,
+          "reason": "r1_s1の帰宅の挨拶からr1_s2の直接的な労いへの伝達目的・discourse_groupの切り替え。既存の0.45秒で境界を示せるため延長しない。r1_s2内の二文は同じ労いのまとまりであり、TTS内への間の追加やsentence分割は行わない。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "operation": "維持",
+          "before_sec": 0.55,
+          "after_sec": 0.55,
+          "reason": "話題は帰宅後の休息で共通だが、休憩の提案から休息の肯定へ伝達目的・discourse_groupが切り替わる境界。罪悪感を和らげる言葉を受け取りやすい既存の0.55秒を維持する。"
+        },
+        {
+          "target_id": "r3_s1_audio_gap_r3_s2",
+          "operation": "維持",
+          "before_sec": 0.5,
+          "after_sec": 0.5,
+          "reason": "会話を相手に委ねる内容からお茶を自ら用意する申し出へ、話題と伝達目的が切り替わる境界。既存の0.50秒を維持する。全境界の一律延長は行わず、明示pauseに既定の音声間pause0.4秒を重ねて加算しない。"
+        },
+        {
+          "target_id": "r1_face1",
+          "operation": "配置維持・根拠更新",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 1.2
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 1.2
+          },
+          "alignment": {
+            "sentence_id": "r1_s1",
+            "target_phrase": "おかえりなさい",
+            "estimated_phrase_start_sec": 0.0,
+            "estimated_phrase_end_sec": 0.88,
+            "anticipation_sec": 0.0,
+            "hold_after_phrase_sec": 0.32
+          },
+          "reason": "実測音声長0.937875秒と照合し、迎える表情の余韻を含む既存配置を維持。語句時刻は推定。"
+        },
+        {
+          "target_id": "r1_face2",
+          "operation": "配置維持・根拠更新",
+          "before": {
+            "start_sec": 1.24,
+            "duration_sec": 3.31
+          },
+          "after": {
+            "start_sec": 1.24,
+            "duration_sec": 3.31
+          },
+          "alignment": {
+            "sentence_id": "r1_s2",
+            "target_phrase": "お疲れさまでした。今日は頑張りましたね。",
+            "estimated_phrase_start_sec": 1.388,
+            "estimated_phrase_end_sec": 4.35,
+            "anticipation_sec": 0.148,
+            "hold_after_phrase_sec": 0.2
+          },
+          "reason": "先行音声とpauseを含む開始1.387875秒に整合しており、労いのまとまりを保つ配置を維持。保持終了から音声末尾まで約0.319秒を残す。語句時刻は推定。"
+        },
+        {
+          "target_id": "r2_face1",
+          "operation": "配置維持・根拠更新",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 4.55
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 4.55
+          },
+          "alignment": {
+            "sentence_ids": [
+              "r2_s1",
+              "r2_s2"
+            ],
+            "target_phrases": [
+              {
+                "text": "少しゆっくりしたら？",
+                "estimated_start_sec": 0.0,
+                "estimated_end_sec": 1.3
+              },
+              {
+                "text": "何もしない時間も、暮らしのうち",
+                "estimated_start_sec": 1.948,
+                "estimated_end_sec": 4.3
+              }
+            ],
+            "anticipation_sec": 0.0,
+            "hold_after_last_phrase_sec": 0.25
+          },
+          "reason": "休憩の提案と肯定はpauseで区別し、表情は連続させる。実測発話終了4.955250秒まで約0.405秒の復帰余地を維持。語句時刻は推定。"
+        },
+        {
+          "target_id": "r3_face1",
+          "operation": "配置維持・根拠更新",
+          "before": {
+            "start_sec": 0.0,
+            "duration_sec": 2.55
+          },
+          "after": {
+            "start_sec": 0.0,
+            "duration_sec": 2.55
+          },
+          "alignment": {
+            "sentence_id": "r3_s1",
+            "target_phrase": "お話は、気が向いたときにでも。",
+            "estimated_phrase_start_sec": 0.0,
+            "estimated_phrase_end_sec": 2.3,
+            "anticipation_sec": 0.0,
+            "hold_after_phrase_sec": 0.25
+          },
+          "reason": "話すことを急かさない継続条件を支える配置を維持。次の表情開始2.760秒とは競合しない。語句時刻は推定。"
+        },
+        {
+          "target_id": "r3_face2",
+          "operation": "保持時間更新",
+          "before": {
+            "start_sec": 2.76,
+            "duration_sec": 1.75,
+            "end_sec": 4.51
+          },
+          "after": {
+            "start_sec": 2.76,
+            "duration_sec": 1.99,
+            "end_sec": 4.75
+          },
+          "alignment": {
+            "sentence_id": "r3_s2",
+            "target_phrase": "温かいお茶をいれましょうか？",
+            "estimated_phrase_start_sec": 2.916,
+            "estimated_phrase_end_sec": 4.65,
+            "core_phrase": "いれましょうか",
+            "estimated_core_start_sec": 3.7,
+            "estimated_core_end_sec": 4.65,
+            "anticipation_sec": 0.156,
+            "hold_after_phrase_sec": 0.1
+          },
+          "reason": "実測sentence区間2.915750〜4.7960625秒に基づき、推定語句終了前に保持が終わる従来配置を修正。開始とWarmSmile level 2は維持し、保持を0.24秒延長して語尾後の余韻を確保する。発話や次の表情は遅らせず、段階的復帰はシステムに委ねる。単語時刻は未計測であり厳密な同期ではない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "継続条件・担当外の値を維持",
+          "reason": "全ロボ発話のsilence_hold_sec=0.6、additional_delay_sec=0.0を維持。複数文のユーザー発話を理由に終了判定を延長しない。過去の温かさ・抑揚の要望は現在の声質に反映済みとして再適用しない。休息の肯定と会話を急かさない内容、今回の直接的な労いとお茶の申し出を保持する。音声参照、実測duration_sec、テキスト、声質、表情種類・レベル、視線・首の自動追従、履歴参照、背景情報を変更せず、新規動作・復帰用表情・末尾pauseは追加しない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "return_tired",
+        "label": "疲れて帰宅",
+        "situation": "夕方、外出先から自宅に帰ったユーザーをロボットが迎える。",
+        "task": "帰宅時の挨拶を交わし、外出や疲れについて少し話す。必要ならこの後の過ごし方にも触れる。",
+        "state": "身体的に疲れており、普段よりテンションが低い。悲しい出来事があったわけではない。",
+        "robot_known": "ユーザーが今帰宅し、疲れている。",
+        "example_user_lines": [
+          "ただいま。今日は疲れたわ。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T14:57:23"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "帰宅を迎え、優しく労う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "g1_greeting",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.15
+                },
+                "duration_sec": 0.937875,
+                "audio": {
+                  "key": "3e149d033089aa5b817f3bffa9ba0a4d6351862d9b1dbdac2ecc48659f307a95",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5480d848d06b6b2eadb510dc",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.937875
+                }
+              },
+              {
+                "id": "r1_s1_audio_gap_r1_s2",
+                "type": "pause",
+                "duration_sec": 0.45
+              },
+              {
+                "id": "r1_s2",
+                "type": "sentence",
+                "text": "お疲れさまでした。",
+                "communicative_function": "労い",
+                "topic": "外出後の疲れ",
+                "discourse_group": "g2_care",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.18,
+                  "joy": 0.5,
+                  "anger": 0.0,
+                  "sadness": 0.25
+                },
+                "duration_sec": 1.1901875,
+                "audio": {
+                  "key": "ca0f769c360ca7396518dee52e27c96e0bb38d8b94477f81b0055291f57a3ef4",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "66f4c3f36996e3e6eaffa94b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.1901875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r1_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 2.15,
+                "reason": "温かく迎えて優しく労う既存の表情とタイミングを維持する。対象はr1_s1「おかえりなさい」とr1_s2「お疲れさまでした」。実測音声区間は0.000〜0.938秒、既存の0.45秒のpauseを含む1.388〜2.578秒。語句区間はそれぞれ0.000〜0.880秒、1.388〜2.480秒と推定する。最初の語句への前倒しは0秒、同語句終了後の保持は1.270秒で、2.150秒まで労いへ表情をつなぐ。労い終盤は自動の段階的復帰に委ね、発話末尾まで約0.428秒を残す。後半語句終了後の保持は設けず、復帰用イベントや末尾pauseも追加しない。単語時刻は未計測の推定であり、厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "ただいま。今日は足がくたくた。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "休憩を柔らかく提案し、何もしない時間を自然に肯定する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "少しゆっくりしたら？",
+                "communicative_function": "休憩の提案",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g3_rest_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.1,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 1.3975,
+                "audio": {
+                  "key": "db6feac1dffc4712cddcdba957a0b449874aa4698359dbcc7287c413fbd043f9",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "1edfb8f6955b21928e0c7b0b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.3975
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "何もしない時間も、暮らしのうちですよ。",
+                "communicative_function": "休息を自然なものとして肯定する",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g4_rest_acceptance",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.15,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 3.00775,
+                "audio": {
+                  "key": "5a7ad07ff53be69be30477ccd6d21b93b924e3e93cd837772af7bc97da693b4c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "80283e5cf7661d46e1e0eac8",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.00775
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.3,
+                "reason": "休息の提案から休息の肯定へつながる既存の穏やかな表情とタイミングを維持する。対象はr2_s1「少しゆっくりしたら？」とr2_s2「何もしない時間も、暮らしのうちですよ。」。実測音声区間は0.000〜1.398秒、既存の0.55秒のpauseを含む1.948〜4.955秒。語句区間はそれぞれ0.000〜1.300秒、1.948〜4.800秒と推定する。最初の語句への前倒しは0秒、同語句終了後の保持は3.000秒で、4.300秒まで同じ表情を継続する。目的の境界はpauseで示し、休むことを支える表情は不要に切り替えない。肯定の終盤は自動の段階的復帰に委ね、発話末尾まで約0.655秒を残す。後半語句終了後の保持は設けず、復帰用イベントや末尾pauseも追加しない。単語時刻は未計測の推定であり、厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "そうだね。まずは座ってひと息つこうかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "会話を続ける負担をかけず、飲み物を柔らかく勧めて休息を気遣う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "お話は、気が向いたときにでも。",
+                "communicative_function": "会話するかどうかを相手に委ねる",
+                "topic": "休息中の過ごし方",
+                "discourse_group": "g5_optional_conversation",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 2.41575,
+                "audio": {
+                  "key": "4636225dffffcb4e6f14b1992ca5399141dddfec274051405391efc193380791",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "2b1695ce38403ed65b8d1cc9",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.41575
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.5
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "温かいお茶などはいかがですか？",
+                "communicative_function": "飲み物を柔らかく勧める",
+                "topic": "休息時の飲み物",
+                "discourse_group": "g6_drink_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.13,
+                  "joy": 0.5,
+                  "anger": 0.0,
+                  "sadness": 0.15
+                },
+                "duration_sec": 2.040125,
+                "audio": {
+                  "key": "626ce2f43921347dc3127f67da696fca800bbb7b52e7b775b74cd020c4f5a60e",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "6064ff7537631a04a1933333",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.040125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r3_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.45,
+                "reason": "対象はr3_s1「気が向いたときに」とr3_s2「温かいお茶などはいかがですか？」。実測音声区間は0.000〜2.416秒、更新した0.50秒のpauseを含む2.916〜4.956秒。語句区間は0.650〜1.650秒、2.916〜4.850秒と推定する。最初の語句への前倒し0.650秒で発話冒頭から開始し、同語句終了後の保持を2.700秒から2.800秒へ更新する。pauseの増分0.100秒だけ保持終了を4.350秒から4.450秒へ移し、飲み物を勧める際の温かい表情と末尾まで約0.506秒の自動復帰余地を保つ。飲み物の語句開始に対しては継続中の表情が2.916秒先行する。後半語句終了後の保持は設けず、提案終盤は既存方針どおり段階的復帰に委ねる。新しい表情イベントや首・視線動作は追加しない。単語時刻は未計測の推定であり、厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "ありがとう。お茶を飲みながら、ちょっとぼんやりしてるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-11-26T15:40:38"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1,
+          2
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-11-26T14:57:23"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "head_tracking": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "帰宅を迎え、優しく労う",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "g1_greeting",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.15
+                },
+                "duration_sec": 0.937875,
+                "audio": {
+                  "key": "3e149d033089aa5b817f3bffa9ba0a4d6351862d9b1dbdac2ecc48659f307a95",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5480d848d06b6b2eadb510dc",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.937875
+                }
+              },
+              {
+                "id": "r1_s1_audio_gap_r1_s2",
+                "type": "pause",
+                "duration_sec": 0.45
+              },
+              {
+                "id": "r1_s2",
+                "type": "sentence",
+                "text": "お疲れさまでした。今日は頑張りましたね。",
+                "communicative_function": "頑張りを直接認めて労う",
+                "topic": "外出後の疲れ",
+                "discourse_group": "g2_care",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.18,
+                  "joy": 0.5,
+                  "anger": 0.0,
+                  "sadness": 0.25
+                },
+                "duration_sec": 3.480875,
+                "audio": {
+                  "key": "52f162a3778dd18f8b447542ddda6be712cb0c4735cd1cb57382795be7e9d87b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "10390cb379b2f1153a051db1",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.480875
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r1_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 1.2,
+                "reason": "r1_s1「おかえりなさい」に対応。sentence実測区間は0.000〜0.937875秒、対象語句は0.000〜0.880秒と推定。前倒し0秒、余韻0.320秒で1.200秒まで保持する既存配置を維持する。次の労い表情の開始1.240秒を妨げず、復帰用イベントは追加しない。語句時刻は未計測の推定であり厳密な同期ではない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              },
+              {
+                "id": "r1_face2",
+                "type": "face",
+                "start_sec": 1.24,
+                "duration_sec": 3.31,
+                "reason": "r1_s2「お疲れさまでした。今日は頑張りましたね。」に対応。先行音声0.937875秒とpause0.450秒を含むsentence実測区間は1.387875〜4.868750秒。対象語句区間は1.388〜4.350秒と推定し、前倒し約0.148秒、余韻0.200秒として1.240〜4.550秒の既存配置を維持する。直接の労いを一つのまとまりとしてつなぎ、sentence内の句点に間や表情切り替えを追加しない。末尾まで約0.319秒を自動復帰に残す。語句時刻は未計測の推定。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "ただいま。今日は足がくたくた。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "休憩を柔らかく提案し、何もしない時間を自然に肯定する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "少しゆっくりしたら？",
+                "communicative_function": "休憩の提案",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g3_rest_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.1,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 1.3975,
+                "audio": {
+                  "key": "db6feac1dffc4712cddcdba957a0b449874aa4698359dbcc7287c413fbd043f9",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "1edfb8f6955b21928e0c7b0b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.3975
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "何もしない時間も、暮らしのうちですよ。",
+                "communicative_function": "休息を自然なものとして肯定する",
+                "topic": "帰宅後の休息",
+                "discourse_group": "g4_rest_acceptance",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.15,
+                  "joy": 0.45,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 3.00775,
+                "audio": {
+                  "key": "5a7ad07ff53be69be30477ccd6d21b93b924e3e93cd837772af7bc97da693b4c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "80283e5cf7661d46e1e0eac8",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.00775
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 4.55,
+                "reason": "r2_s1「少しゆっくりしたら？」とr2_s2「何もしない時間も、暮らしのうちですよ。」に対応。実測sentence区間は0.000〜1.397500秒と、pause0.550秒を含む1.947500〜4.955250秒。最初の語句は0.000〜1.300秒、後半の中心語句「何もしない時間も、暮らしのうち」は1.948〜4.300秒と推定。前倒し0秒で開始し、後半中心語句への余韻0.250秒を含め4.550秒まで保持する既存配置を維持する。休憩の提案から休息の肯定への切り替えは文間の間で伝え、表情は連続させる。末尾まで約0.405秒を自動復帰に残す。今回の安心感と継続条件の罪悪感を和らげる内容に対応した既存表情を保持し、語句時刻は未計測の推定。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "Releaf",
+                  "level": 1,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "そうだね。まずは座ってひと息つこうかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "会話を続ける負担をかけず、温かいお茶を自ら用意することを柔らかく申し出る",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の基準値を使用し、追加の待ち時間は設けない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "お話は、気が向いたときにでも。",
+                "communicative_function": "会話するかどうかを相手に委ねる",
+                "topic": "休息中の過ごし方",
+                "discourse_group": "g5_optional_conversation",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.2
+                },
+                "duration_sec": 2.41575,
+                "audio": {
+                  "key": "4636225dffffcb4e6f14b1992ca5399141dddfec274051405391efc193380791",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "2b1695ce38403ed65b8d1cc9",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.41575
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.5
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "温かいお茶をいれましょうか？",
+                "communicative_function": "温かいお茶を自ら用意することを申し出る",
+                "topic": "休息時の飲み物",
+                "discourse_group": "g6_drink_suggestion",
+                "voice": {
+                  "volume": 1.25,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.13,
+                  "joy": 0.5,
+                  "anger": 0.0,
+                  "sadness": 0.15
+                },
+                "duration_sec": 1.8803125,
+                "audio": {
+                  "key": "8c0bda19310d98382f86bd1decd7fb9391d6eac42543668e1ca577aa9327f53a",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "7e1a54bb02316143abe4eda5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.8803125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r3_face1",
+                "type": "face",
+                "start_sec": 0.0,
+                "duration_sec": 2.55,
+                "reason": "r3_s1「お話は、気が向いたときにでも。」に対応。sentence実測区間は0.000〜2.415750秒、対象語句は0.000〜2.300秒と推定。前倒し0秒、余韻0.250秒で2.550秒まで保持する既存配置を維持する。話すことを急かさないまとまりを保ち、pause0.500秒の中で保持を終え、2.760秒からのお茶の申し出の表情へつなぐ。語句時刻は未計測の推定。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              },
+              {
+                "id": "r3_face2",
+                "type": "face",
+                "start_sec": 2.76,
+                "duration_sec": 1.99,
+                "reason": "r3_s2「温かいお茶をいれましょうか？」の、自ら用意を担う申し出に対応する既存のWarmSmile level 2を保持。先行音声2.415750秒とpause0.500秒を含むsentence実測区間は2.915750〜4.7960625秒。申し出全体は2.916〜4.650秒、中心語句「いれましょうか」は3.700〜4.650秒と推定。申し出全体への前倒し約0.156秒として開始2.760秒を維持する。従来の保持終了4.510秒では推定語句終了より早く復帰が始まるため、保持終了を4.750秒へ変更し、語句終了後0.100秒の余韻を確保する。末尾まで約0.046秒は残るが、復帰完了を発話内に収めるために語尾の表情を早く解除したり、末尾pauseを加えたりしない。段階的復帰はシステムに委ねる。語句時刻は未計測の推定であり厳密な同期は保証しない。",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 2,
+                  "priority": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "ありがとう。お茶を飲みながら、ちょっとぼんやりしてるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-11-26T15:40:38"
+      },
+      "created_at": "2026-11-26T16:09:38"
+    }
+  ]
+}

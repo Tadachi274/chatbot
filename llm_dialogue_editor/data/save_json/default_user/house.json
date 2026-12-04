@@ -1,0 +1,672 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    2,
+    3,
+    23
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "house",
+    "scene_label": "対話場面",
+    "created_at": "2026-10-21T16:36:35"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_r1",
+      "speaker": "robot",
+      "intention": "暑い中帰宅したお母さんを温かく出迎える",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0,
+        "reason": "初回の出迎えとして、既定の発話終了判定で自然に応答する。"
+      },
+      "segments": [
+        {
+          "id": "sent_r1_1",
+          "type": "sentence",
+          "text": "おかえり、お母さん。",
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.98,
+            "pitch": 1.05,
+            "emphasis": 1.1,
+            "joy": 0.35,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "greeting",
+          "topic": "帰宅の出迎え",
+          "discourse_group": "dg_welcome",
+          "duration_sec": 1.59225,
+          "audio": {
+            "key": "70d44df2f7eb65ceca73f982fe76665bf8d7e18e27a93891ee54021c941d988f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "79dd922d64e82975d7e9b7e8",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.59225
+          }
+        },
+        {
+          "id": "sent_r1_1_audio_gap_sent_r1_2",
+          "type": "pause",
+          "duration_sec": 0.48
+        },
+        {
+          "id": "sent_r1_2",
+          "type": "sentence",
+          "text": "暑かったでしょう。",
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 1.08,
+            "joy": 0.18,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "communicative_function": "empathy",
+          "topic": "暑さへの気遣い",
+          "discourse_group": "dg_care",
+          "duration_sec": 1.146,
+          "audio": {
+            "key": "6acfe2c1082e63bc772336722f8cf1a22844a5087558dd7e6c7a1c9cb4b36b37",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "546c77a86264dba8550f1d1e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.146
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r1_welcome",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 1.82,
+          "reason": "sent_r1_1の「おかえり、お母さん。」に温かな笑顔を合わせる。対象語句は実測音声全体に相当する0.00〜1.59秒付近で、開始と同時に表出し、約0.23秒の余韻を持たせる。単語単位の時刻は未計測のため区間は推定である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_r1_empathy",
+          "type": "face",
+          "start_sec": 1.82,
+          "duration_sec": 1.39825,
+          "reason": "sent_r1_2の「暑かったでしょう。」に向け、明確な笑顔からAffiliativeSmile level 1へ自然に弱めて気遣いを表す。更新後の間を含む対象語句の推定区間は2.07〜3.22秒で、約0.25秒前から切り替え、発話終了まで保持する。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u1",
+      "speaker": "user",
+      "text": "ただいま。今日は本当に暑かったよ。"
+    },
+    {
+      "id": "turn_r2",
+      "speaker": "robot",
+      "intention": "帰宅をねぎらい、済ませた家事を簡潔に報告して休息を促す",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0,
+        "reason": "お母さんの発話後、既定の発話終了判定で速やかに家事状況を伝える。"
+      },
+      "segments": [
+        {
+          "id": "sent_r2_1",
+          "type": "sentence",
+          "text": "お疲れさま。",
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.95,
+            "pitch": 1.0,
+            "emphasis": 1.08,
+            "joy": 0.25,
+            "anger": 0.0,
+            "sadness": 0.12
+          },
+          "communicative_function": "appreciation",
+          "topic": "帰宅へのねぎらい",
+          "discourse_group": "dg_appreciation",
+          "duration_sec": 0.8943125,
+          "audio": {
+            "key": "c29595ac590b9e577f6ec00d07c87c598c4c41aeb8aa5efdb62e2eecde7f0b43",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "b185bfc3d52365879de5c70c",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.8943125
+          }
+        },
+        {
+          "id": "sent_r2_1_audio_gap_sent_r2_2",
+          "type": "pause",
+          "duration_sec": 0.55
+        },
+        {
+          "id": "sent_r2_2",
+          "type": "sentence",
+          "text": "洗濯物は取り込んで、食器も片づけてあるよ。",
+          "voice": {
+            "volume": 1.29,
+            "rate": 0.98,
+            "pitch": 0.98,
+            "emphasis": 1.08,
+            "joy": 0.18,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "housework_status_report",
+          "topic": "洗濯物と食器の片づけ",
+          "discourse_group": "dg_housework_report",
+          "duration_sec": 3.6141875,
+          "audio": {
+            "key": "406194e36b17c8a01e2b63842649c7566b0489113c83ea21b979c105c9c2804a",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "03434218039dd6e6c49583e2",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.6141875
+          }
+        },
+        {
+          "id": "sent_r2_2_audio_gap_sent_r2_3",
+          "type": "pause",
+          "duration_sec": 0.32
+        },
+        {
+          "id": "sent_r2_3",
+          "type": "sentence",
+          "text": "夕飯の下ごしらえも済んでいるよ。",
+          "voice": {
+            "volume": 1.29,
+            "rate": 0.98,
+            "pitch": 0.98,
+            "emphasis": 1.08,
+            "joy": 0.18,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "housework_status_report",
+          "topic": "夕飯の準備",
+          "discourse_group": "dg_housework_report",
+          "duration_sec": 2.193875,
+          "audio": {
+            "key": "5d95cb65af58f9df22720582c41ad3655d020b5b5eaeacfb6706c87a048e6602",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "e9aa8d4872b19527e3eff169",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.193875
+          }
+        },
+        {
+          "id": "sent_r2_3_audio_gap_sent_r2_4",
+          "type": "pause",
+          "duration_sec": 0.5
+        },
+        {
+          "id": "sent_r2_4",
+          "type": "sentence",
+          "text": "家のことは大丈夫だから、まずは涼んでね。",
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.94,
+            "pitch": 0.99,
+            "emphasis": 1.1,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.08
+          },
+          "communicative_function": "reassurance_and_care",
+          "topic": "休息の促し",
+          "discourse_group": "dg_reassurance",
+          "duration_sec": 3.4023125,
+          "audio": {
+            "key": "75aaafeaf3e63a43290fdfebfb1147f8ae14ad4524524d3815145a4d81fcbf24",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "3223bcbf2cd25f4bc6fdabac",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.4023125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r2_appreciation",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 1.18,
+          "reason": "sent_r2_1の「お疲れさま。」に、AffiliativeSmile level 1の穏やかな微笑みを合わせる。対象語句は実測音声全体に相当する0.00〜0.89秒付近で、開始と同時に表出し、家事報告へ移る前に約0.29秒の余韻を持たせる。単語単位の時刻は未計測のため区間は推定である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_r2_housework_report",
+          "type": "face",
+          "start_sec": 1.18,
+          "duration_sec": 6.64,
+          "reason": "sent_r2_2とsent_r2_3の家事状況報告に、済ませてあることを親しみやすく伝えるAffiliativeSmile level 2を合わせる。間を含む報告区間は1.44〜7.57秒付近で、最初の報告より約0.26秒前から切り替え、最後の報告後も約0.25秒保持する。同じdiscourse_group内では表情を連続させる。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_r2_reassurance",
+          "type": "face",
+          "start_sec": 7.82,
+          "duration_sec": 3.6546875,
+          "reason": "sent_r2_4の「家のことは大丈夫だから、まずは涼んでね。」では、報告時の明確な笑顔をAffiliativeSmile level 1へ弱め、押しつけにならない穏やかな気遣いを表す。対象語句の推定区間は8.07〜11.47秒で、約0.25秒前から切り替え、発話終了まで保持する。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u2",
+      "speaker": "user",
+      "text": "ありがとう。助かるよ。"
+    },
+    {
+      "id": "turn_r3",
+      "speaker": "robot",
+      "intention": "家事を先に済ませた理由を伝え、無理のない涼み方を一緒に選ぶ",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0,
+        "reason": "感謝への返答として、通常の発話終了判定を維持し、複数文であることを理由に待ち時間を延長せずに理由と選択肢を伝える。"
+      },
+      "segments": [
+        {
+          "id": "sent_r3_1",
+          "type": "sentence",
+          "text": "外が暑かったから、帰ってすぐ休めるように、先に家事を済ませておいたんだ。",
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.97,
+            "pitch": 0.98,
+            "emphasis": 1.1,
+            "joy": 0.28,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "explanation_of_support",
+          "topic": "家事を済ませた理由",
+          "discourse_group": "dg_housework_reason",
+          "duration_sec": 5.719,
+          "audio": {
+            "key": "c4cac3404efe4d852f348ec000648cc0e942dd81774d3a4859db6dfbddace82a",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "4694c33db878a74fa109e8fa",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.719
+          }
+        },
+        {
+          "id": "sent_r3_1_audio_gap_sent_r3_2",
+          "type": "pause",
+          "duration_sec": 0.52
+        },
+        {
+          "id": "sent_r3_2",
+          "type": "sentence",
+          "text": "冷たいお水を飲んで涼しい部屋でひと息つくのと、先に着替えてさっぱりするの、どちらからにする？",
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.96,
+            "pitch": 1.04,
+            "emphasis": 1.14,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "offer_choice",
+          "topic": "涼み方の選択",
+          "discourse_group": "dg_cooling_choice",
+          "duration_sec": 7.536625,
+          "audio": {
+            "key": "ca32b37f30f5f08d6219154ed63d2d429739cdd88b378781dc4eb3544748c244",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "35b519bc82780acab0adcddf",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 7.536625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r3_reason",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 5.97,
+          "reason": "sent_r3_1の「外が暑かったから、帰ってすぐ休めるように、先に家事を済ませておいたんだ。」に、AffiliativeSmile level 1の穏やかな微笑みを合わせる。対象語句の推定区間は0.00〜5.72秒で、開始と同時に表出し、選択肢へ切り替えるまで約0.25秒の余韻を確保する。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_r3_choice",
+          "type": "face",
+          "start_sec": 5.97,
+          "duration_sec": 7.805625,
+          "reason": "sent_r3_2の「冷たいお水を飲んで」から「どちらからにする？」までの選択肢提示を、AffiliativeSmile level 2の親しみやすい笑顔で表す。更新後の間を含む対象sentenceの推定区間は6.24〜13.78秒で、約0.27秒前から強め、問いかけの終了まで保持する。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u3",
+      "speaker": "user",
+      "text": "じゃあ、先に冷たいお水を飲んで、涼しい部屋で休もうかな。"
+    },
+    {
+      "id": "turn_r4",
+      "speaker": "robot",
+      "intention": "冷たい水を用意したことを可愛らしく伝え、何も気にせず涼んで休めるよう気遣う",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0,
+        "reason": "お母さんの発話終了は通常の0.6秒で判定し、追加待ちは設けない。返答開始を不必要に遅らせず、発話内の意味境界に置く間で、報告から気遣いへ落ち着いて切り替える。"
+      },
+      "segments": [
+        {
+          "id": "sent_r4_1",
+          "type": "sentence",
+          "text": "うん、冷たいお水、もう用意してあるよ。ちゃんと冷やしておいたんだ。",
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.94,
+            "pitch": 1.04,
+            "emphasis": 1.06,
+            "joy": 0.34,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "accomplishment_report_and_support",
+          "topic": "冷たい水の準備",
+          "discourse_group": "dg_cooling_support",
+          "duration_sec": 5.8556875,
+          "audio": {
+            "key": "a21a8e7c304b63e8569439e3a424da9e6bdde7c9fd628d91b7560ce90b3a03da",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "19929f0c02d86a3602d06613",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.8556875
+          }
+        },
+        {
+          "id": "sent_r4_1_audio_gap_sent_r4_2",
+          "type": "pause",
+          "duration_sec": 0.65
+        },
+        {
+          "id": "sent_r4_2",
+          "type": "sentence",
+          "text": "今は何も気にしなくていいから、涼しい部屋でゆっくり休んでね。",
+          "voice": {
+            "volume": 1.25,
+            "rate": 0.9,
+            "pitch": 0.98,
+            "emphasis": 1.06,
+            "joy": 0.18,
+            "anger": 0.0,
+            "sadness": 0.18
+          },
+          "communicative_function": "reassurance_and_care",
+          "topic": "休息への気遣い",
+          "discourse_group": "dg_rest_care",
+          "duration_sec": 5.79175,
+          "audio": {
+            "key": "493005a336552c96d30befd4112929d7b2b949403a4d441e9f3c93498650995b",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "c9533d2ba3f18257ca642d52",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.79175
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r4_accomplishment",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 6.18,
+          "reason": "sent_r4_1の「冷たいお水、もう用意してあるよ。ちゃんと冷やしておいたんだ。」に、可愛らしい『やったよ』感を表すAffiliativeSmile level 2を合わせる。対象sentenceの実測区間は0.00〜5.86秒で、開始と同時に表出し、報告後も約0.32秒保持する。単語単位の時刻は未計測のため対象語句の区間は推定であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_r4_rest_care",
+          "type": "face",
+          "start_sec": 6.18,
+          "duration_sec": 6.1174375,
+          "reason": "sent_r4_2の「今は何も気にしなくていいから、涼しい部屋でゆっくり休んでね。」に向け、AffiliativeSmile level 2からlevel 1へ穏やかに弱める。更新後のpauseを含む対象sentenceの実測開始は6.51秒、終了は12.30秒で、約0.33秒前から切り替え、発話終了まで保持する。報告後の余韻と気遣いへの前倒しをpause内で両立させ、せわしない切り替えを避ける。単語単位の時刻は未計測のため対象語句の区間は推定であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u4",
+      "speaker": "user",
+      "text": "少し休んでから、早めに食べたいな。"
+    },
+    {
+      "id": "turn_r5",
+      "speaker": "robot",
+      "intention": "希望を受け止め、休息を気遣いながら夕飯の仕上げを引き受ける",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0,
+        "reason": "希望を聞いた後、通常の発話終了判定を維持し、複数文であることを理由に待ち時間を延長せずに予定の確認と気遣いを返す。"
+      },
+      "segments": [
+        {
+          "id": "sent_r5_1",
+          "type": "sentence",
+          "text": "わかった。休んでいる間に、すぐ仕上げられるようにしておくね。",
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.97,
+            "pitch": 1.0,
+            "emphasis": 1.09,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "confirm_plan_and_offer_support",
+          "topic": "夕飯の仕上げ",
+          "discourse_group": "dg_dinner_support",
+          "duration_sec": 5.148875,
+          "audio": {
+            "key": "a0fc9598bb5a22946447c9682800f500fd53622291fbffd5b456e683349f7c9d",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "1de0d862594287224f4c937e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.148875
+          }
+        },
+        {
+          "id": "sent_r5_1_audio_gap_sent_r5_2",
+          "type": "pause",
+          "duration_sec": 0.5
+        },
+        {
+          "id": "sent_r5_2",
+          "type": "sentence",
+          "text": "無理せず、ゆっくり涼んでいてね。",
+          "voice": {
+            "volume": 1.26,
+            "rate": 0.92,
+            "pitch": 0.98,
+            "emphasis": 1.08,
+            "joy": 0.24,
+            "anger": 0.0,
+            "sadness": 0.2
+          },
+          "communicative_function": "gentle_care",
+          "topic": "休息への気遣い",
+          "discourse_group": "dg_final_care",
+          "duration_sec": 2.6468125,
+          "audio": {
+            "key": "a428106e74d741ccf030c0557c2cf4c4ca3fd30714435ef50d1ebd0209089a87",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "880256d7a9d6733b97d61b93",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.6468125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r5_plan",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 5.4,
+          "reason": "sent_r5_1の「わかった。休んでいる間に、すぐ仕上げられるようにしておくね。」に、AffiliativeSmile level 2の親しみやすい笑顔を合わせる。対象語句の推定区間は0.00〜5.15秒で、開始と同時に表出し、最終的な気遣いへ切り替えるまで約0.25秒の余韻を確保する。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_r5_care",
+          "type": "face",
+          "start_sec": 5.4,
+          "duration_sec": 2.8956875,
+          "reason": "sent_r5_2の「無理せず、ゆっくり涼んでいてね。」に向け、明確な笑顔をAffiliativeSmile level 1へ弱め、静かで穏やかな気遣いを表す。更新後の間を含む対象sentenceの推定区間は5.65〜8.30秒で、約0.25秒前から切り替え、発話終了まで保持する。単語単位の時刻は未計測であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "お母さん",
+    "state": "暑い",
+    "situation": "家",
+    "task": "出迎えと家事状況の伝達",
+    "relationship": ""
+  },
+  "updated_at": "2026-11-27T14:03:26"
+}

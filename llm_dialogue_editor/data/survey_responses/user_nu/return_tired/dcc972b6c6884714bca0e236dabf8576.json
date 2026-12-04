@@ -1,0 +1,380 @@
+{
+  "schema_version": "dialogue_experience_survey.v1",
+  "id": "dcc972b6c6884714bca0e236dabf8576",
+  "answered_at": "2026-11-26T13:32:10",
+  "experience": {
+    "id": "1876add1b2494ebbbe338378c2a1fd8d",
+    "started_at": "2026-11-26T13:29:52",
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_nu",
+      "scene_id": "return_tired",
+      "scene_label": "疲れて帰宅",
+      "created_at": "2026-11-26T13:08:40"
+    },
+    "request_refs": [
+      0,
+      1,
+      2
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "落ち着いたトーンで優しく\n寄り添ったことばで",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 1,
+        "request": "落ち着いたトーンで優しく\n寄り添ったことばで\nもう少しゆっくり\nもう少し寄り添いがあるといい",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 2,
+        "request": "落ち着いたトーンで優しく\n寄り添ったことばで\nもう少しゆっくり\nもう少し寄り添いがあるといい\nもっと寄り添った言葉で話して\n会話はニコラの言葉で終わって欲しい",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0,
+        1,
+        2
+      ],
+      "project": {
+        "participant_id": "user_nu",
+        "scene_id": "return_tired",
+        "scene_label": "疲れて帰宅",
+        "created_at": "2026-11-26T13:08:40"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "r1",
+          "speaker": "robot",
+          "intention": "帰宅を迎え、穏やかに労う",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "終了判定は既存の基準値とし、追加の待ち時間は設けない。"
+          },
+          "segments": [
+            {
+              "id": "r1_s1",
+              "type": "sentence",
+              "text": "おかえりなさい。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.84,
+                "pitch": 1.02,
+                "emphasis": 0.85,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "帰宅の挨拶",
+              "topic": "帰宅",
+              "discourse_group": "dg1",
+              "duration_sec": 1.0863125,
+              "audio": {
+                "key": "bebe05488db14bf8b0d470910e274e56fbae42ae6d6a8b425b0e33b49211a441",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "5025800fd74a8d7cad329313",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.0863125
+              }
+            },
+            {
+              "id": "r1_s1_audio_gap_r1_s2",
+              "type": "pause",
+              "duration_sec": 0.5
+            },
+            {
+              "id": "r1_s2",
+              "type": "sentence",
+              "text": "今日もお疲れさまでした。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.83,
+                "pitch": 1.0,
+                "emphasis": 0.84,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "労い",
+              "topic": "外出の疲れ",
+              "discourse_group": "dg2",
+              "duration_sec": 1.836,
+              "audio": {
+                "key": "1286b5a80c1558429756ae9d4eeb03166de1adc6d3fef3f9b755828563c6b93d",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "3fd99ff9106e73bdbe6e0d8a",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.836
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u1",
+          "speaker": "user",
+          "text": "ただいま。今日は歩くことが多くて、足が重い。"
+        },
+        {
+          "id": "r2",
+          "speaker": "robot",
+          "intention": "足に出ている疲れを受け止め、足を休めることを柔らかく提案する",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "終了判定は既存の基準値とし、疲労を理由とした追加待ちは設けない。"
+          },
+          "segments": [
+            {
+              "id": "r2_s1",
+              "type": "sentence",
+              "text": "たくさん歩いて、足に疲れが出ているんですね。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.84,
+                "pitch": 1.0,
+                "emphasis": 0.85,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "疲れの受け止め",
+              "topic": "足の疲れ",
+              "discourse_group": "dg3",
+              "duration_sec": 3.823,
+              "audio": {
+                "key": "48a5de98fee59f4919fa09137239722dd943b1d2586c10b13b5585c2703904f2",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "4428447d179e35556529465c",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.823
+              }
+            },
+            {
+              "id": "r2_s1_audio_gap_r2_s2",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "r2_s2",
+              "type": "sentence",
+              "text": "よければ、少し座って、足を休めませんか？",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.85,
+                "pitch": 1.02,
+                "emphasis": 0.9,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "任意の休憩の提案",
+              "topic": "帰宅後の休息",
+              "discourse_group": "dg4",
+              "duration_sec": 4.349625,
+              "audio": {
+                "key": "e372c3b9b588d15feae39867f30c29defe6070a0bb5d593cf15932d9ae5c77a6",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c5cdd94b912ad82b7263c065",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.349625
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u2",
+          "speaker": "user",
+          "text": "うん、少し座る。今日は買い物で、いい靴が見つかったよ。"
+        },
+        {
+          "id": "r3",
+          "speaker": "robot",
+          "intention": "気に入った靴が見つかった喜びを、相手を中心に穏やかに受け止める",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "終了判定は既存の基準値とし、追加の待ち時間は設けない。"
+          },
+          "segments": [
+            {
+              "id": "r3_s1",
+              "type": "sentence",
+              "text": "気に入った靴が見つかって、よかったですね。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.86,
+                "pitch": 1.03,
+                "emphasis": 0.92,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "買い物の喜びの受け止め",
+              "topic": "購入した靴",
+              "discourse_group": "dg5",
+              "duration_sec": 3.3855,
+              "audio": {
+                "key": "8c09a8d5b22bbf5864627567514a2366d07f67940a697bbb44e5491633a13514",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "23b4ac3dd40a5fd70830681c",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.3855
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u3",
+          "speaker": "user",
+          "text": "うん。少し休んだら、箱を開けてみる。"
+        },
+        {
+          "id": "r4",
+          "speaker": "robot",
+          "intention": "休んでから箱を開けるという相手の意向を受け止め、休息を気遣う短い言葉で会話を結ぶ",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0,
+            "reason": "既存発話と同じ終了判定とし、追加の待ち時間は設けない。"
+          },
+          "segments": [
+            {
+              "id": "r4_s1",
+              "type": "sentence",
+              "text": "ええ、今はゆっくり足を休めてくださいね。",
+              "voice": {
+                "volume": 1.3,
+                "rate": 0.83,
+                "pitch": 1.0,
+                "emphasis": 0.84,
+                "joy": 0.2,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "communicative_function": "相手の休息の意向を尊重する気遣い",
+              "topic": "帰宅後の休息",
+              "discourse_group": "dg6",
+              "duration_sec": 4.14575,
+              "audio": {
+                "key": "9a863200be0750a7b9bd6243e38c7769762cbd0d825bcffe32ebc3e5703a6a59",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c9d87f25f86297dff42cb216",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.14575
+              }
+            }
+          ],
+          "behaviors": []
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "questions": [
+    {
+      "id": "request_match",
+      "text": "1. 要望通りに修正されていましたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く要望通りではない",
+      "high_label": "非常に要望通りだった"
+    },
+    {
+      "id": "liking",
+      "text": "2. 今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好みではない",
+      "high_label": "非常に好み"
+    },
+    {
+      "id": "impression",
+      "text": "3. ロボットの総合的な印象はいかがでしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に悪い",
+      "high_label": "非常に良い"
+    },
+    {
+      "id": "naturalness",
+      "text": "4. 会話はどのくらい自然でしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に不自然",
+      "high_label": "非常に自然"
+    }
+  ],
+  "answers": {
+    "request_match": {
+      "score": 7,
+      "reason": ""
+    },
+    "liking": {
+      "score": 5,
+      "reason": ""
+    },
+    "impression": {
+      "score": 5,
+      "reason": ""
+    },
+    "naturalness": {
+      "score": 5,
+      "reason": "2回目の変更で十分満足だった\n疲れている時はすごく細かく要望はそこまで要らないかも"
+    }
+  }
+}

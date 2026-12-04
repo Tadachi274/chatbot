@@ -44,6 +44,7 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         blocksize: int = 1024,
         on_start=None,
         on_end=None,
+        end_policy=None,
     ):
         self.start_threshold = start_threshold
         self.end_threshold = end_threshold
@@ -53,6 +54,8 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         self.blocksize = blocksize
         self.on_start = on_start
         self.on_end = on_end
+        self.end_policy = end_policy
+        self.on_waveform = None
 
         self._state = VoiceActivityState()
         self._lock = threading.Lock()
@@ -70,6 +73,8 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         self._above_start_since = None
         self._last_above_end_t = time.monotonic()
 
+        if self.end_policy is not None:
+            self.end_policy.reset()
         self._stream = sd.InputStream(
             channels=1,
             samplerate=self.samplerate,
@@ -127,6 +132,8 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                         self._state.ended_at = None
                         self._last_above_end_t = now
                         self._above_start_since = None
+                        if self.end_policy is not None:
+                            self.end_policy.reset()
 
                         callback = self.on_start
                         callback_t = now
@@ -137,14 +144,26 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                 # -------------------------
                 # 発話中の場合
                 # -------------------------
-                if volume >= self.end_threshold:
+                active = volume >= self.end_threshold
+                should_end = (
+                    self.end_policy.observe(active, now, self._last_above_end_t)
+                    if self.end_policy is not None
+                    else not active and now - self._last_above_end_t >= self.silence_hold_sec
+                )
+                if active:
                     self._last_above_end_t = now
-                elif now - self._last_above_end_t >= self.silence_hold_sec:
+                if should_end:
                     self._state.speaking = False
                     self._state.ended_at = now
 
                     callback = self.on_end
                     callback_t = now
+
+        if self.on_waveform is not None:
+            try:
+                self.on_waveform(indata, now, self._state.speaking)
+            except Exception as e:
+                print(f"[MIC_SOURCE] waveform callback error: {e}", flush=True)
 
         if callback is not None:
             try:
@@ -168,6 +187,7 @@ class RobotActActivitySource(BaseVoiceActivitySource):
         poll_interval: float = 0.03,
         on_start: Optional[Callable[[float], None]] = None,
         on_end: Optional[Callable[[float], None]] = None,
+        end_policy=None,
     ):
         self.xyz_client = xyz_client
         self.act_threshold = act_threshold
@@ -175,6 +195,7 @@ class RobotActActivitySource(BaseVoiceActivitySource):
         self.poll_interval = poll_interval
         self.on_start = on_start
         self.on_end = on_end
+        self.end_policy = end_policy
 
         self._state = VoiceActivityState()
         self._lock = threading.Lock()
@@ -190,6 +211,8 @@ class RobotActActivitySource(BaseVoiceActivitySource):
         self._running = True
         self._last_active_t = time.monotonic()
         self._last_logged_active = None
+        if self.end_policy is not None:
+            self.end_policy.reset()
         self._thread = threading.Thread(target=self._poll_loop, daemon=True)
         self._thread.start()
 
@@ -236,19 +259,15 @@ class RobotActActivitySource(BaseVoiceActivitySource):
                 was_speaking = self._state.speaking
                 self._state.volume = float(act)
 
-                if active:
-                    self._last_active_t = now
-
-                    if not was_speaking:
-                        self._state.speaking = True
-                        self._state.started_at = now
-                        self._state.ended_at = None
-
-                        callback = self.on_start
-                        callback_t = now
-
-                else:
-                    if was_speaking and (now - self._last_active_t) >= self.silence_hold_sec:
+                if was_speaking:
+                    should_end = (
+                        self.end_policy.observe(active, now, self._last_active_t)
+                        if self.end_policy is not None
+                        else not active and now - self._last_active_t >= self.silence_hold_sec
+                    )
+                    if active:
+                        self._last_active_t = now
+                    if should_end:
                         print(
                             f"[ACT] speech end detected silence={now - self._last_active_t:.3f}s",
                             flush=True,
@@ -258,6 +277,15 @@ class RobotActActivitySource(BaseVoiceActivitySource):
 
                         callback = self.on_end
                         callback_t = now
+                elif active:
+                    self._last_active_t = now
+                    self._state.speaking = True
+                    self._state.started_at = now
+                    self._state.ended_at = None
+                    if self.end_policy is not None:
+                        self.end_policy.reset()
+                    callback = self.on_start
+                    callback_t = now
 
             if callback is not None:
                 try:

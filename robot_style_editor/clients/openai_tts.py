@@ -7,6 +7,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from ..config import TTS_GENERATED_WAV_DIR
+from ..audio.wav_format import normalize_pcm_wav_bytes
 
 
 OPENAI_SPEECH_URL = "https://api.openai.com/v1/audio/speech"
@@ -33,7 +34,7 @@ def synthesize_to_wav(
 
     payload = {
         "model": os.environ.get("OPENAI_TTS_MODEL", DEFAULT_OPENAI_TTS_MODEL),
-        "voice": os.environ.get("OPENAI_TTS_VOICE", DEFAULT_OPENAI_TTS_VOICE),
+        "voice": (instructions or {}).get("openai_voice") or os.environ.get("OPENAI_TTS_VOICE", DEFAULT_OPENAI_TTS_VOICE),
         "input": text,
         "response_format": "wav",
     }
@@ -52,7 +53,7 @@ def synthesize_to_wav(
     )
     try:
         with urllib.request.urlopen(req, timeout=60) as res:
-            wav_path.write_bytes(res.read())
+            wav_path.write_bytes(normalize_pcm_wav_bytes(res.read()))
     except Exception as exc:
         raise RuntimeError(f"OpenAI TTS生成に失敗しました: {exc}") from exc
 
@@ -60,6 +61,8 @@ def synthesize_to_wav(
 
 
 def openai_voice_prompt(instructions: dict):
+    if "openai_instructions" in instructions:
+        return instructions["openai_instructions"]
     parts = ["Speak naturally in English."]
 
     rate = safe_float(instructions.get("tts_rate"), 1.0)

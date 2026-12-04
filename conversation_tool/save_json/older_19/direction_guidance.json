@@ -1,0 +1,345 @@
+{
+  "scenario_title": "道案内",
+  "utterances": [
+    {
+      "speaker": "customer",
+      "text": "こんにちは、今日は服を探しに来たんです",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "どんな服ですか？",
+          "duration": 1.1,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            },
+            "tts_instructions": {
+              "tts_volume": 1.3,
+              "tts_rate": 1.0,
+              "tts_pitch": 1.0,
+              "tts_emphasis": 1.0,
+              "tts_emo_joy": 0.0,
+              "tts_emo_angry": 0.0,
+              "tts_emo_sad": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 1.9,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "婦人服を、普段の洋服を",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "じゃあ、いきましょう。右に曲がりますよ",
+          "duration": 3.4000000000000004,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 4.2,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "よろしくお願いします",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "ここは いかがでしょうか？",
+          "duration": 1.6,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 2.4,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "ありがとう",
+      "segments": [],
+      "duration": 0.0
+    }
+  ],
+  "user_name": "older_19",
+  "scenario_id": "direction_guidance",
+  "scenario_label": "道案内",
+  "conversation_type_id": "direction_guidance_main",
+  "conversation_intent": "explanation",
+  "active_scene_id": "direction_guidance_main",
+  "updated_at": "2026-07-22T10:43:32",
+  "scenes": {
+    "direction_guidance_main": {
+      "scenario_title": "道案内",
+      "conversation_type_id": "direction_guidance_main",
+      "conversation_intent": "explanation",
+      "default_face_label": "ニュートラル",
+      "default_face": {
+        "id": "emotion_neutral",
+        "label": "ニュートラル",
+        "groups": [],
+        "axes": {},
+        "command": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime": 3000,
+          "text": "/emotion neutral 1 5 3000"
+        },
+        "smile_overlay": {
+          "enabled": false,
+          "level": 3,
+          "priority": 3,
+          "keeptime": 3000
+        }
+      },
+      "utterances": [
+        {
+          "speaker": "customer",
+          "text": "こんにちは、今日は服を探しに来たんです",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "どんな服ですか？",
+              "duration": 1.1,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "tts_instructions": {
+                  "tts_volume": 1.3,
+                  "tts_rate": 1.0,
+                  "tts_pitch": 1.0,
+                  "tts_emphasis": 1.0,
+                  "tts_emo_joy": 0.0,
+                  "tts_emo_angry": 0.0,
+                  "tts_emo_sad": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 1.9,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "婦人服を、普段の洋服を",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "じゃあ、いきましょう。右に曲がりますよ",
+              "duration": 3.4000000000000004,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 4.2,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "よろしくお願いします",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "ここは いかがでしょうか？",
+              "duration": 1.6,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 2.4,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "ありがとう",
+          "segments": [],
+          "duration": 0.0
+        }
+      ]
+    }
+  },
+  "default_face_label": "ニュートラル",
+  "default_face": {
+    "id": "emotion_neutral",
+    "label": "ニュートラル",
+    "groups": [],
+    "axes": {},
+    "command": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime": 3000,
+      "text": "/emotion neutral 1 5 3000"
+    },
+    "smile_overlay": {
+      "enabled": false,
+      "level": 3,
+      "priority": 3,
+      "keeptime": 3000
+    }
+  }
+}

@@ -1,0 +1,1833 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user_nu",
+  "scene_id": "busy_housework",
+  "entries": [
+    {
+      "id": "revision_20261126_133534",
+      "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "夕方に夕食の準備、洗濯、片付けなどを並行している場面で、今している家事やこの後の家事について話す初期対話を作成する。ロボットと参加者が交互に話す3ラリー、合計6ターンを基本とする。ロボットの言葉は端的にしつつ、参加者の発言を受け止める短い言葉や状況に即した応答で寄り添いを表す。共感表現の反復や長い励まし、説明の詰め込みは避ける。必要な具体的用件や家事の状況は、入力に矛盾しない会話用の仮定として補い、参加者について確認された事実とは扱わない。情報不足を埋めるためだけの確認ラリーは作らない。背景情報から方言、敬語、関係性、疲労などを推測して付加しない。同じロボット発話内に異なる伝達目的や話題がある場合は、意味のまとまりを保ってTTS用のsentenceを分ける。問いかけが自然に必要で、疑問の伝わりやすさや柔らかい語尾が必要な箇所には文末の「？」を使用する。"
+          },
+          {
+            "element": "voice",
+            "instruction": "選択済みのAITalk話者nozomi_emo_22_standardを維持する。『ゆっくりは話してほしくない』という明示要望に合わせ、間延びや語尾の引き伸ばしを避け、明瞭さを保った軽快な話速にする。極端な早口にはしない。寄り添いを示す言葉は、速度を落とすのではなく、突き放したり急かしたりしない声の調子で伝える。同一発話内でも受け止めと具体的な提案などの機能の違いに応じて自然に抑揚を調整し、一律のトーンにしない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・声質の確定後、TTS生成と実音声長の計測結果に合わせて発話内の間と、表情・動作が設定される場合の配置を調整する。ゆっくりした印象になる長い間や不要な追加待ちは避ける。同じ意味のまとまり内の間は一貫させ、伝達目的や話題が切り替わるsentence間だけ相対的に少し長い、ただし冗長でない間を置く。単一TTS音声の途中へのpause挿入は行わない。ロボット発話末尾の間は設定しない。忙しさだけを根拠に発話終了判定を早めたり、参加者の発話を遮ったりしない。"
+          }
+        ],
+        "reason": "初期対話が未作成のため、全体を対象に言葉を作成する。端的さと寄り添いは言葉と声の調子で反映し、ゆっくり話さない要望は話速と間の調整で反映する。言葉・声質を生成するため、実音声長に合わせるタイミング担当も選ぶ。笑顔や首動作などの追加演出は明示されていないため依頼しない。継続要望はなく、上書きする条件もない。背景情報は変更せず会話内容の前提として参照し、忙しさから追加の話し方の好みは推測しない。要望分析は無効のため補足しない。",
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r1",
+            "u1",
+            "r2",
+            "u2",
+            "r3",
+            "u3"
+          ],
+          "summary": "家事で忙しい夕方の初期対話を3ラリー・6ターンで作成。短い受け止めと、今取り組む家事を絞る提案で寄り添いを表現した。会話用の仮定として、乾いた洗濯物が未整理で、参加者は炒め物用の野菜を切っており、テーブルの片付けも残っている設定を補った。声質・動作の演出は追加せず、話速と間の要望への調整は後続担当に委ねる。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1"
+          ],
+          "summary": "選択済みのAITalk話者を維持し、全sentenceのrateを1.0から1.12へ変更。明示された「ゆっくりは話してほしくない」に合わせ、極端な早口を避けた軽快な速度とした。「親しみ」「信頼性」の参考値を参照し、寄り添いは減速ではなくjoyと穏やかな抑揚で表現。受け止めと具体的提案では声の調子を変えた。声質以外と既存の会話用設定は維持し、新しい仮定は追加していない。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "受け止めから提案へ移る文間を0.4秒から0.28秒に短縮し、切り替わりを残しながら間延びを抑えました。発話終了判定0.6秒・追加待ち0秒は維持しました。台詞、声質、実測音声長、音声参照、6ターン構成は変更していません。表情・動作は追加していません。既存の家事状況は会話用の仮定として維持し、新たな仮定は追加していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "plot.turns",
+          "description": "空の対話に、ロボットと参加者が交互に話す6ターンを追加。",
+          "reason": "初期生成の担当指示に従い、情報不足を埋めるための確認を挟まず、具体的な家事の相談から開始した。継続要望はなく、上書きする過去の条件もない。"
+        },
+        {
+          "target_id": "r1,r2,r3",
+          "description": "短い提案、状況の受け止め、質問への直接的な回答で構成。異なる伝達目的はsentenceとdiscourse_groupを分けた。",
+          "reason": "『端的にでも寄り添いがある』に合わせ、共感の反復や長い励まし、説明の詰め込みを避けた。提案への選択を促すr1には、問いかけが伝わるよう『？』を付けた。"
+        },
+        {
+          "target_id": "plot.turns",
+          "description": "乾いた洗濯物、炒め物の調理、テーブルの未整理を会話用の仮定として追加。",
+          "reason": "家事の順序について具体的に話せるようにするため。参加者について確認された事実ではなく、interaction_contextには書き込んでいない。身体的な家事の代行や未対応機能は約束していない。"
+        },
+        {
+          "target_id": "plot.runtime_defaults,plot.request_history_refs,plot.interaction_context",
+          "description": "既存設定、履歴参照、背景情報を維持。新規発話の声質には基準値を置き、音声長は未計測としてnullにした。",
+          "reason": "言葉担当の範囲外の変更を避けるため。選択済み話者、基本表情、視線設定は変更せず、表情・動作・pauseも追加していない。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1"
+          ],
+          "field": "voice.rate",
+          "before": 1.0,
+          "after": 1.12,
+          "reason": "明示的な話速要望に基づく変更。受け止めでも速度を落とさず、間延びを避けながら明瞭さを保つため、基準比12%増を選択した。語尾の個別伸長は追加していない。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s2"
+          ],
+          "field": "voice",
+          "before": {
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0
+          },
+          "after": {
+            "pitch": 1.02,
+            "emphasis": 1.1,
+            "joy": 0.3
+          },
+          "reason": "具体的提案では「親しみ」のjoy参考値0.4と「信頼性」のemphasis参考値1.1を参照。joyは微小差にとどめず0.3増やし、突き放さない調子を狙う。pitchは0.02、emphasisは0.1増やし、過度に弾ませず提案を明瞭に伝える。"
+        },
+        {
+          "target_ids": [
+            "r2_s1"
+          ],
+          "field": "voice",
+          "before": {
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0
+          },
+          "after": {
+            "pitch": 1.03,
+            "emphasis": 1.05,
+            "joy": 0.4
+          },
+          "reason": "状況の受け止めは「親しみ」の参考値を中心に、joyを0.4増やして寄り添う調子を試せる設定とした。pitchは0.03、emphasisは0.05増。後続の提案より強調を控え、同一発話内の機能差を速度低下なしで表す。"
+        },
+        {
+          "target_ids": [
+            "r3_s1"
+          ],
+          "field": "voice",
+          "before": {
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0
+          },
+          "after": {
+            "pitch": 1.0,
+            "emphasis": 1.08,
+            "joy": 0.3
+          },
+          "reason": "回答と安心の提供では「親しみ」「信頼性」を参考に、joyを0.3、emphasisを0.08増やした。pitchは基準値を維持し、提案の問いかけとは異なる落ち着いた回答にする。"
+        },
+        {
+          "target_ids": [],
+          "field": "preserved",
+          "reason": "継続要望はなく、上書き対象もない。全sentenceのvolume=1.3、anger=0.0、sadness=0.0を維持。参考対応表は固定規則として適用せず、寄り添いのために不要な悲しさや怒りは加えていない。音声生成先・話者、台詞、意味ラベル、6ターン構成、pause、response_timing、表情・動作、背景情報、request_history_refsは変更していない。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "field": "duration_sec",
+          "before": 0.4,
+          "after": 0.28,
+          "reason": "r2_s1（dg2）の状況の受け止めからr2_s2（dg3）の作業範囲を絞る提案へ移る、同一話題内の伝達目的の切り替えと判断。切り替えが分かる短い区切りを残し、ゆっくりした印象を避けるため0.12秒短縮した。同一まとまり内部のsentence境界は今回のplotにはなく、比較用の間は追加していない。",
+          "timing": {
+            "r2_s1_end_sec": 1.2853125,
+            "r2_s2_start_sec_before": 1.6853125,
+            "r2_s2_start_sec_after": 1.5653125,
+            "r2_total_duration_sec_before": 4.2136875,
+            "r2_total_duration_sec_after": 4.0936875
+          }
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "field": "response_timing",
+          "before": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0
+          },
+          "after": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.0
+          },
+          "reason": "数値は維持し、理由を確定した調整方針に更新。忙しさを根拠に発話終了判定を早めず、不要な追加待ちも設けない。参加者の複数文の文間はmulti_sentence_user_turnで扱う。継続要望はなく、上書きはない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "field": "segments / behaviors",
+          "reason": "単一TTS音声内へのpause挿入や発話末尾のpause追加は行っていない。既存のbehaviorsは空のため再配置対象はなく、演出も追加していない。実測duration_sec、audio、言葉、声質、意味ラベルは維持した。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T13:33:05"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T13:33:05"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家事が重なる状況に対し、夕食を優先する選択肢を短く提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。追加待ちは既存の0秒を維持し、不要な待ちを足さない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは後にして、先に夕飯を進めませんか？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "家事の優先順位の提案",
+                "topic": "夕食準備と洗濯物を畳む順序",
+                "discourse_group": "dg1",
+                "duration_sec": 4.3736875,
+                "audio": {
+                  "key": "855fb01f9f25f5c93c3f08800dcdad81957a576d945a3bd7781028f209983b3b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "efebf3decd23986e3fa93a89",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.3736875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "そうだね。今、野菜を切ってるけど、テーブルの片付けも残ってる。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "残っている片付けを受け止め、今必要な範囲に絞る提案をする",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "片付けもあるんですね。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.03,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "状況の受け止め",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg2",
+                "duration_sec": 1.2853125,
+                "audio": {
+                  "key": "362e223e6786e30bfeb2b46d04d0a5c4fac4949185b1e9722c6476fb3e6f53e5",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "460f963b835eba6d7d94a6ba",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.2853125
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.28
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "今は食べる場所だけ空けておきましょう。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "作業範囲を絞る提案",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg3",
+                "duration_sec": 2.528375,
+                "audio": {
+                  "key": "e3c0aaab494cc019ef0f955750efbeccfbbbd48dfc8486fbdafc55188ad4f5c6",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e3905d86be30db5a851d79be",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.528375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "それならできそう。洗濯物は食後でいいかな？"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "洗濯物を後回しにする判断に簡潔に答え、負担を増やさない",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、乾いているので、畳むのは食後で大丈夫です。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "判断への回答と安心の提供",
+                "topic": "洗濯物を畳む時期",
+                "discourse_group": "dg4",
+                "duration_sec": 3.42975,
+                "audio": {
+                  "key": "5b5cee0a10fdd116badd06b8a1155b37e011592d57153b2eb0afdb55f5f9c153",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "525ec2d49fba32747ec3be82",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.42975
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "じゃあ、先に炒め物を仕上げるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T13:35:34"
+    },
+    {
+      "id": "revision_20261126_134151",
+      "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある\nスピード少し早すぎる\n的確な指示が良い",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある\nスピード少し早すぎる\n的確な指示が良い",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "既存の6ターンと家事の状況・順序を維持し、ロボット発話r1〜r3を、何を先に行い、何を後に回すかが明確な、端的で的確な案内に必要な範囲だけ調整する。継続条件の『端的にでも寄り添いがある』を守り、短い受け止めや負担を増やさない言い方を活用するが、共感文や説明の追加で長くしない。夕食準備・洗濯・片付けを並行している既存の場面と、洗濯物は乾いているという既存の仮定を尊重し、不足情報を尋ねる確認ラリーは追加しない。背景情報や関係性を新たに設定しない。受け止めと具体的な指示など伝達目的が切り替わる部分は、必要に応じてTTSのsentenceを分け、意味のまとまりを保つ。問いかけを残し、疑問の伝わりやすさや柔らかい語尾が必要な箇所では文末の『？』を使用する。変更不要な言葉と参加者発話は維持する。"
+          },
+          {
+            "element": "voice",
+            "instruction": "ロボット発話r1〜r3の話速を現在より少し下げ、速すぎる印象を緩和する。ただし、継続する『ゆっくりは話してほしくない』も満たすよう、遅い話し方にはせず、明瞭で滞りなく聞き取れる速さに調整する。話者nozomi_emo_22_standardと、話速以外の既存の声質・音高・音量・感情設定は維持する。的確な指示という要望を、強い口調や叱責調へ置き換えない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・話速の調整後、AITalkの実音声長を計測してr1〜r3のタイミングを再配置する。r2の受け止めから具体的な指示への切り替わりにある0.28秒の間を基本として維持し、意味のまとまりの内部に不要な間を増やさない。新たに伝達目的を分ける場合も、切り替わりに必要な範囲だけ間を設け、単一TTS音声の途中への後挿入は行わない。各ロボット発話のresponse_timingはsilence_hold_sec=0.6、additional_delay_sec=0.0を維持し、参加者発話が複数文であることを理由に終了判定を延ばさない。ロボット発話末尾の間は設定しない。既存の表情・動作なし、gaze_mode=auto、head_tracking=autoを維持する。"
+          }
+        ],
+        "reason": "過去の『ゆっくりは話してほしくない』『端的にでも寄り添いがある』は今回も明示されており継続する。『スピード少し早すぎる』は遅い話し方への変更ではなく、現在の過度な速さを少し抑える調整として両立できる。新しい『的確な指示が良い』には、既存の家事の順序や行動が明確に伝わるよう言葉を調整して対応する。言葉と話速を変更するため、実音声長に合わせるタイミング担当も選ぶ。表情・動作の変更は明示されておらず、寄り添いを理由に笑顔やうなづきなどへ拡張しない。要望分析の補足は無効のため追加しない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r2"
+          ],
+          "summary": "既存の6ターンと家事の展開を維持し、r2で今行う片付けと後回しにする片付けを明確にしました。短い受け止めと負担を絞る表現を残し、継続条件の「端的にでも寄り添いがある」を維持しています。新しい会話用の仮定は追加していません。声質・タイミングは担当外のため変更していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1"
+          ],
+          "summary": "r1〜r3の全sentenceで話速だけを1.12から1.06へ調整。基準1.0より速い設定を保ち、継続条件の「ゆっくりは話してほしくない」と今回の「少し早すぎる」を両立させる。抽象対応表の速度基準は参考にとどめ、元気・テンションなどの感情演出は追加していない。話者と話速以外の声質、既存の寄り添いを担う感情・抑揚の差は維持した。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "提供済みのAITalk実音声計測値でr1〜r3の時間配置を確認しました。既存設定が担当指示を満たすため、plotの値は維持しています。r2の伝達目的の切り替わりには0.28秒だけ間を置き、追加待ち・発話末尾の間・表情動作は追加していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "r2_s2",
+          "field": "text",
+          "before": "今は食べる場所だけ空けておきましょう。",
+          "after": "今は食べる場所だけ空けて、残りの片付けは後にしましょう。",
+          "reason": "「的確な指示」に合わせ、今必要な作業だけでなく、後回しにしてよい範囲も明示しました。既存の作業順序を変えず、負担を増やさない案内にしています。同じ片付け方針を伝える一まとまりなのでsentenceは分割していません。"
+        },
+        {
+          "target_id": "r2",
+          "field": "intention / segments[r2_s2].communicative_function",
+          "reason": "今行う作業と後回しにする作業を明示した発話内容に合わせ、伝達目的の記述を更新しました。"
+        },
+        {
+          "target_id": "r1,r2_s1,r3",
+          "field": "text",
+          "reason": "r1は既に夕食優先と洗濯物の後回しを明確に伝えているため、柔らかい問いかけと「？」を含めて維持しました。r2の短い受け止めと、r3の食後で大丈夫という回答も、簡潔さと寄り添いを満たすため維持しました。洗濯物は乾いているという既存の会話用の仮定も維持しています。"
+        },
+        {
+          "target_id": "plot",
+          "field": "担当外の設定と会話構成",
+          "reason": "参加者発話、6ターン構成、背景情報、履歴参照、声質、表情・動作、返答タイミング、0.28秒の間を維持しました。「ゆっくりは話してほしくない」と今回の話速微調整の両立は声質担当に委ねています。既存のaudioとduration_secは変更しておらず、変更したr2_s2の音声参照と計測値は旧テキストに対応するため、後続の音声生成・計測での更新が必要です。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1"
+          ],
+          "field": "voice.rate",
+          "before": 1.12,
+          "after": 1.06,
+          "delta": -0.06,
+          "reason": "設定値を約5.4%下げ、過度に速い印象を緩和する。基準倍率1.0を上回る速さを残し、過去の「ゆっくりは話してほしくない」は取り消さず維持する。抽象対応表の「元気」「テンション」にあるrate=1.1は速度の参考としてのみ参照し、その抽象要素自体や他パラメータは適用しない。受け止め・案内・安心の提供という伝達目的の違いは、既存の音高・抑揚・感情設定で保つ。的確さを強い口調や叱責調に置き換えない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "field": "preserved_settings",
+          "reason": "話者nozomi_emo_22_standard、volume・pitch・emphasis・joy・anger・sadnessは全て維持し、「端的にでも寄り添いがある」という継続条件を不要に上書きしない。言葉、意味ラベル、6ターン構成、表情・動作、間、返答タイミング、履歴参照、背景情報も変更していない。audioとduration_secは既存参照・計測値のまま保持し、新しい話速での音声長を推測して上書きしていない。新話速の実音声生成と計測後のタイミング調整は後続処理に委ねる。"
+        },
+        {
+          "target_id": "r1",
+          "status": "verified_unchanged",
+          "reason": "r1_s1は発話開始から0〜4.5904375秒。同一の提案を伝える単一TTS音声のため、内部への間の追加や分割は行わず、末尾pauseも設けない。"
+        },
+        {
+          "target_id": "r2",
+          "status": "verified_unchanged",
+          "boundary": {
+            "left_segment_id": "r2_s1",
+            "right_segment_id": "r2_s2",
+            "kind": "group_transition",
+            "pause_before_sec": 0.28,
+            "pause_after_sec": 0.28
+          },
+          "timeline": [
+            {
+              "segment_id": "r2_s1",
+              "start_sec": 0.0,
+              "end_sec": 1.357875
+            },
+            {
+              "segment_id": "r2_s1_audio_gap_r2_s2",
+              "start_sec": 1.357875,
+              "end_sec": 1.637875
+            },
+            {
+              "segment_id": "r2_s2",
+              "start_sec": 1.637875,
+              "end_sec": 6.284375
+            }
+          ],
+          "reason": "話題はテーブルの片付けで共通だが、dg2の受け止めからdg3の具体的な指示へ伝達目的が切り替わるため、指定された0.28秒を維持する。明示的pauseが既定の音声間隔0.4秒を置き換えるため、両者を加算しない。各まとまり内部には間を追加しない。"
+        },
+        {
+          "target_id": "r3",
+          "status": "verified_unchanged",
+          "reason": "r3_s1は発話開始から0〜3.586秒。回答と安心の提供を一つのまとまりとして維持し、単一TTS音声内への無音追加や末尾pauseの設定は行わない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "status": "maintained",
+          "reason": "silence_hold_sec=0.6、additional_delay_sec=0.0を全ロボット発話で維持する。参加者の複数文の文間はmulti_sentence_user_turnで扱い、通常の終了判定は延長しない。継続条件の『ゆっくりは話してほしくない』『端的にでも寄り添いがある』と今回の指示に合わせ、不要な待ちを増やさず、既存の受け止めを区切る間だけを残した。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "status": "maintained",
+          "reason": "behaviorsは空のまま、gaze_modeはauto、head_trackingは未指定による既定のautoを維持する。言葉・声質・音声計測値・audio・6ターン構成・履歴参照・背景情報は変更せず、新たな会話上の仮定も追加していない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T13:33:05"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家事が重なる状況に対し、夕食を優先する選択肢を短く提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。追加待ちは既存の0秒を維持し、不要な待ちを足さない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは後にして、先に夕飯を進めませんか？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "家事の優先順位の提案",
+                "topic": "夕食準備と洗濯物を畳む順序",
+                "discourse_group": "dg1",
+                "duration_sec": 4.3736875,
+                "audio": {
+                  "key": "855fb01f9f25f5c93c3f08800dcdad81957a576d945a3bd7781028f209983b3b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "efebf3decd23986e3fa93a89",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.3736875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "そうだね。今、野菜を切ってるけど、テーブルの片付けも残ってる。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "残っている片付けを受け止め、今必要な範囲に絞る提案をする",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "片付けもあるんですね。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.03,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "状況の受け止め",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg2",
+                "duration_sec": 1.2853125,
+                "audio": {
+                  "key": "362e223e6786e30bfeb2b46d04d0a5c4fac4949185b1e9722c6476fb3e6f53e5",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "460f963b835eba6d7d94a6ba",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.2853125
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.28
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "今は食べる場所だけ空けておきましょう。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "作業範囲を絞る提案",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg3",
+                "duration_sec": 2.528375,
+                "audio": {
+                  "key": "e3c0aaab494cc019ef0f955750efbeccfbbbd48dfc8486fbdafc55188ad4f5c6",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e3905d86be30db5a851d79be",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.528375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "それならできそう。洗濯物は食後でいいかな？"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "洗濯物を後回しにする判断に簡潔に答え、負担を増やさない",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、乾いているので、畳むのは食後で大丈夫です。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.12,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "判断への回答と安心の提供",
+                "topic": "洗濯物を畳む時期",
+                "discourse_group": "dg4",
+                "duration_sec": 3.42975,
+                "audio": {
+                  "key": "5b5cee0a10fdd116badd06b8a1155b37e011592d57153b2eb0afdb55f5f9c153",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "525ec2d49fba32747ec3be82",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.42975
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "じゃあ、先に炒め物を仕上げるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T13:33:05"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家事が重なる状況に対し、夕食を優先する選択肢を短く提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。追加待ちは既存の0秒を維持し、不要な待ちを足さない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは後にして、先に夕飯を進めませんか？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "家事の優先順位の提案",
+                "topic": "夕食準備と洗濯物を畳む順序",
+                "discourse_group": "dg1",
+                "duration_sec": 4.5904375,
+                "audio": {
+                  "key": "dab9fb8cda550b1881179a411917301519cd7eb82690b05657e9a4859e01b835",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d356c6695fd676c85463737a",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.5904375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "そうだね。今、野菜を切ってるけど、テーブルの片付けも残ってる。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "残っている片付けを受け止め、今必要な範囲と後回しにする範囲を明確にする",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "片付けもあるんですね。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.03,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "状況の受け止め",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg2",
+                "duration_sec": 1.357875,
+                "audio": {
+                  "key": "33f64aed2d0e496ca46addd15529e732c5e419de8b04361d4ba6656df29234f8",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "7c52c1b07e5019bf13c1918a",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.357875
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.28
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "今は食べる場所だけ空けて、残りの片付けは後にしましょう。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "今行う作業と後回しにする作業の案内",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg3",
+                "duration_sec": 4.6465,
+                "audio": {
+                  "key": "93b924a406e7561c436177652c93e25c746eba45ab1426fbee8460ec54d47f3c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "ffde3e01778b3b307236a14e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.6465
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "それならできそう。洗濯物は食後でいいかな？"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "洗濯物を後回しにする判断に簡潔に答え、負担を増やさない",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、乾いているので、畳むのは食後で大丈夫です。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "判断への回答と安心の提供",
+                "topic": "洗濯物を畳む時期",
+                "discourse_group": "dg4",
+                "duration_sec": 3.586,
+                "audio": {
+                  "key": "54add792e94dcd2668490e50a6e68553bb8259acf8c5412f153abbd3d519f27c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "bfa3fe9c88f56d5c76efa15c",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.586
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "じゃあ、先に炒め物を仕上げるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T13:41:51"
+    },
+    {
+      "id": "revision_20261126_134626",
+      "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある\nスピード少し早すぎる\n的確な指示が良い\nニコラの発話で終わってほしい\nスピードもう少し落ち着いて",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0,
+        1
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある\nスピード少し早すぎる\n的確な指示が良い\nニコラの発話で終わってほしい\nスピードもう少し落ち着いて",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "既存対話を基に、最後の参加者発話u3の後に短いロボット発話を追加し、ニコラの発話で終える構成にする。既存の6ターンと家事の優先順位・内容は原則維持する。追加発話は、先に炒め物を仕上げるという参加者の方針を簡潔に受け止める内容とし、不要な再説明・新しい質問・用件を増やさない。継続条件である『端的でも寄り添いがある』『的確な指示』を保ち、既に明確な既存発話を不必要に書き換えない。背景は夕方に夕食準備・洗濯・片付けを並行している場面で、対話内容の追加指定はない。背景情報は変更せず、場面だけから新たな話し方の好みを推測しない。既存の表情・動作は変更しない。"
+          },
+          {
+            "element": "voice",
+            "instruction": "全ロボット発話について、現在より話速をもう少し抑え、落ち着いて聞き取れる速さへ微調整する。過去から継続する『ゆっくりは話してほしくない』も満たし、ゆっくりした話し方にはしない。『少し早すぎる』という既存の減速要望を今回の『もう少し落ち着いて』で追加調整する。追加する締めの発話にも同じ話速方針を適用する。AITalkの選択済み話者nozomi_emo_22_standardと既存の声質・感情表現・音高・音量は維持し、落ち着きを理由に別の声質へ変えない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・声質の確定とTTS生成後、実音声長に合わせて発話内の配置を再調整する。既存のr2では受け止めから具体的な提案へ切り替わる0.28秒の間を維持し、同じ意味のまとまり内へ不要な間を増やさない。既存の表情・動作は追加・変更せず、既存イベントがある場合のみ実音声長に合わせて再配置する。各ロボット発話のresponse_timingはsilence_hold_sec=0.6、additional_delay_sec=0.0を維持し、新しい締めの発話にも適用する。参加者の複数文は予定文間の計数で扱い、それだけを理由に終了判定時間を延ばさない。話速を落ち着かせるために返答前の待ちを増やしたり、ロボット発話末尾の間を設定したりしない。"
+          }
+        ],
+        "reason": "『端的でも寄り添いがある』『的確な指示』『ゆっくりは話してほしくない』は引き続き有効。今回の『スピードもう少し落ち着いて』は、過去の『少し早すぎる』を踏まえた追加の減速調整として扱い、遅い話し方への変更とは解釈しない。現在は参加者のu3で終わっているため、その内容を残して短いロボット発話を追加する。言葉と話速を変更するためタイミング担当も選ぶ。表情・動作への新たな要望はなく、分析補足も無効なので、それらの演出は追加しない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          },
+          {
+            "history_index": 1,
+            "request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある\nスピード少し早すぎる\n的確な指示が良い",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r4",
+            "r4_s1"
+          ],
+          "summary": "既存6ターンをそのまま維持し、u3の後に短い受け止めのr4を追加してニコラの発話で終える7ターン構成にしました。新しい質問・用件・場面の仮定は追加していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "r4_s1"
+          ],
+          "summary": "締めの発話を含む全5文の話速だけを1.06から1.02へ微調整しました。『少し早すぎる』への追加減速と『ゆっくりは話してほしくない』を両立するため、基準倍率1.0をわずかに上回る設定としています。抽象要素の『淡々さ』『信頼性』などによる声質変更は採用せず、既存の音高・音量・抑揚・感情表現と選択済み話者を維持しました。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "summary": "実音声長と既存配置を確認し、担当指示を既に満たすためplotの値は維持しました。r2の伝達目的の切り替えには0.28秒の間を保ち、全ロボット発話は終了判定0.6秒・追加待ち0秒としました。表情・動作や末尾の間は追加していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "r4",
+          "change": "u3の後にロボット発話を1ターン追加。",
+          "reason": "今回の『ニコラの発話で終わってほしい』を反映。既存6ターンと家事の優先順位は変更せず、過去からの『端的でも寄り添いがある』『的確な指示』を維持しました。"
+        },
+        {
+          "target_id": "r4_s1",
+          "change": "『はい、炒め物からで大丈夫です。』を追加し、伝達目的・話題・まとまりのラベルを付与。",
+          "reason": "参加者が示した方針を簡潔に肯定し、作業順序の再説明や新しい質問は加えていません。声質は既存r3_s1を引き継ぎ、話速の追加調整は声質担当に委ねています。未生成音声の長さや音声参照は作成していません。"
+        },
+        {
+          "target_id": "r4",
+          "change": "response_timingは既存と同じ0.6秒・追加待ち0秒、behaviorsは空配列に設定。",
+          "reason": "追加発話に必要な既存基準のみを適用し、表情・動作・末尾の間は追加していません。既存の声質、音声参照、計測長、0.28秒の間、背景情報、request_history_refsはすべて維持しています。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "r4_s1"
+          ],
+          "field": "sentence.voice.rate",
+          "before": 1.06,
+          "after": 1.02,
+          "delta": -0.04,
+          "reason": "最新の『スピードもう少し落ち着いて』を、継続要望『スピード少し早すぎる』への追加調整として反映。現在より約3.8%低い話速倍率とし、『ゆっくりは話してほしくない』を維持するため大幅には下げない。全体に同じ調整を適用して連続性を保ち、伝達目的に応じた既存の音高・抑揚・喜びの違いはそのまま残す。",
+          "abstract_elements": "話速のみを直接調整。落ち着きを別の抽象声質への変更とは解釈しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "operation": "preserve",
+          "reason": "『端的でも寄り添いがある』『的確な指示』『ニコラの発話で終わってほしい』を満たす既存の台詞と構成を維持。volume、pitch、emphasis、joy、anger、sadness、AITalk話者nozomi_emo_22_standard、返答タイミング、0.28秒の間、表情・動作、履歴参照、背景情報は変更しない。既存のaudio参照とduration_secはプログラム管理情報として保持し、新しい話速での音声長を推測して書き換えない。"
+        },
+        {
+          "target_ids": [
+            "r2_s1_audio_gap_r2_s2"
+          ],
+          "action": "維持",
+          "before_sec": 0.28,
+          "after_sec": 0.28,
+          "reason": "r2_s1の状況の受け止め（dg2）からr2_s2の具体的な作業案内（dg3）への伝達目的の切り替え。今回の明示指示を優先し、既定の音声間隔0.4秒には戻さない。r2_s1の実測長1.399625秒と間0.28秒から、r2_s2の開始は発話開始後1.679625秒、終了は6.492625秒。同じ意味のまとまり内には間を追加しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "action": "維持",
+          "reason": "全発話のsilence_hold_sec=0.6、additional_delay_sec=0.0を維持。締めのr4にも適用済み。継続条件の端的さと不要な待ちを増やさない方針を保ち、今回の話速の落ち着きは返答待ちの延長で代用しない。参加者の複数文は予定文間の計数で扱い、終了判定時間を延ばさない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "action": "確認・変更なし",
+          "reason": "既存のbehaviorは全て空のため、実音声長に合わせて再配置するイベントはない。表情・動作およびロボット発話末尾のpauseは追加しない。言葉、声質、音声参照、実測duration_sec、ターン構成、背景情報、履歴参照は保持した。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T13:33:05"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家事が重なる状況に対し、夕食を優先する選択肢を短く提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。追加待ちは既存の0秒を維持し、不要な待ちを足さない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは後にして、先に夕飯を進めませんか？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "家事の優先順位の提案",
+                "topic": "夕食準備と洗濯物を畳む順序",
+                "discourse_group": "dg1",
+                "duration_sec": 4.5904375,
+                "audio": {
+                  "key": "dab9fb8cda550b1881179a411917301519cd7eb82690b05657e9a4859e01b835",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d356c6695fd676c85463737a",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.5904375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "そうだね。今、野菜を切ってるけど、テーブルの片付けも残ってる。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "残っている片付けを受け止め、今必要な範囲と後回しにする範囲を明確にする",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "片付けもあるんですね。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.03,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "状況の受け止め",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg2",
+                "duration_sec": 1.357875,
+                "audio": {
+                  "key": "33f64aed2d0e496ca46addd15529e732c5e419de8b04361d4ba6656df29234f8",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "7c52c1b07e5019bf13c1918a",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.357875
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.28
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "今は食べる場所だけ空けて、残りの片付けは後にしましょう。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "今行う作業と後回しにする作業の案内",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg3",
+                "duration_sec": 4.6465,
+                "audio": {
+                  "key": "93b924a406e7561c436177652c93e25c746eba45ab1426fbee8460ec54d47f3c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "ffde3e01778b3b307236a14e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.6465
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "それならできそう。洗濯物は食後でいいかな？"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "洗濯物を後回しにする判断に簡潔に答え、負担を増やさない",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、乾いているので、畳むのは食後で大丈夫です。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.06,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "判断への回答と安心の提供",
+                "topic": "洗濯物を畳む時期",
+                "discourse_group": "dg4",
+                "duration_sec": 3.586,
+                "audio": {
+                  "key": "54add792e94dcd2668490e50a6e68553bb8259acf8c5412f153abbd3d519f27c",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "bfa3fe9c88f56d5c76efa15c",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.586
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "じゃあ、先に炒め物を仕上げるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1,
+          2
+        ],
+        "project": {
+          "participant_id": "user_nu",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T13:33:05"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家事が重なる状況に対し、夕食を優先する選択肢を短く提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。追加待ちは既存の0秒を維持し、不要な待ちを足さない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは後にして、先に夕飯を進めませんか？",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.02,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "家事の優先順位の提案",
+                "topic": "夕食準備と洗濯物を畳む順序",
+                "discourse_group": "dg1",
+                "duration_sec": 4.78825,
+                "audio": {
+                  "key": "656d7a8811ce9655479c2441494d9c5e88fd718c7a2582874a50cb6125ec92a0",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e2632f4e268add25e4ddddf3",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.78825
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "そうだね。今、野菜を切ってるけど、テーブルの片付けも残ってる。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "残っている片付けを受け止め、今必要な範囲と後回しにする範囲を明確にする",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "片付けもあるんですね。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.02,
+                  "pitch": 1.03,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "状況の受け止め",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg2",
+                "duration_sec": 1.399625,
+                "audio": {
+                  "key": "532d619d9952dcd8564d3699e852af53ba8390fc375602a0407eaf0df85b0859",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "3a9d050b5912c12e43a9d4ac",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.399625
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.28
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "今は食べる場所だけ空けて、残りの片付けは後にしましょう。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.02,
+                  "pitch": 1.02,
+                  "emphasis": 1.1,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "今行う作業と後回しにする作業の案内",
+                "topic": "テーブルの片付け",
+                "discourse_group": "dg3",
+                "duration_sec": 4.813,
+                "audio": {
+                  "key": "356a5eacfca5a0ac9d5447d95658a7c4ace919f5bddd50ed1d887f3dd15e5e78",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4959716145a22b1104195a7f",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.813
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "それならできそう。洗濯物は食後でいいかな？"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "洗濯物を後回しにする判断に簡潔に答え、負担を増やさない",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "発話終了判定は既存の0.6秒を維持し、忙しさを理由に短縮しない。直前の参加者発話の文間はmulti_sentence_user_turnで扱い、そのために終了判定値を延ばさない。追加待ちは既存の0秒を維持する。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、乾いているので、畳むのは食後で大丈夫です。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.02,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "判断への回答と安心の提供",
+                "topic": "洗濯物を畳む時期",
+                "discourse_group": "dg4",
+                "duration_sec": 3.71575,
+                "audio": {
+                  "key": "2911b662af0e7bdd280cdd74012a9844a97dd9404d3de040729b4a578e1c8f16",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "49b480d4dceac8652402858b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.71575
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "じゃあ、先に炒め物を仕上げるね。"
+          },
+          {
+            "id": "r4",
+            "speaker": "robot",
+            "intention": "炒め物を先に仕上げる方針を短く受け止め、安心して作業に戻れるように会話を締める",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0.0,
+              "reason": "既存発話と同じ終了判定0.6秒、追加待ち0秒を適用し、締めのための待ちを増やさない。"
+            },
+            "segments": [
+              {
+                "id": "r4_s1",
+                "type": "sentence",
+                "text": "はい、炒め物からで大丈夫です。",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.02,
+                  "pitch": 1.0,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "communicative_function": "参加者の方針の受容と安心の提供",
+                "topic": "炒め物を先に仕上げる方針",
+                "discourse_group": "dg5",
+                "duration_sec": 2.240125,
+                "audio": {
+                  "key": "e6979360baba844e8d3a9d3936e190f89691e28c7828ce78cfe32ae53e8c40dc",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "3b17513b753b56e6ca2f70ad",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.240125
+                }
+              }
+            ],
+            "behaviors": []
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T13:46:26"
+    }
+  ]
+}

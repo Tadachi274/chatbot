@@ -1,0 +1,334 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "project": {
+    "participant_id": "user1",
+    "scene_id": "fixed_scene",
+    "scene_label": "対話場面",
+    "created_at": "2026-10-15T15:40:30"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmileOpenEyes",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.4
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_user_01",
+      "speaker": "user",
+      "text": "すみません、トイレはどこですか？"
+    },
+    {
+      "id": "turn_robot_01",
+      "speaker": "robot",
+      "intention": "案内を始め、現在地からトイレまでの経路を簡潔に説明する",
+      "response_timing": {
+        "silence_hold_sec": 0.3,
+        "additional_delay_sec": 0.05,
+        "reason": "急いでいる利用者へ素早く案内するため、発話終了判定を0.3秒、判定後の追加待ちを0.05秒に短縮する。短い言いよどみを発話終了と誤認しにくい範囲は残す。"
+      },
+      "segments": [
+        {
+          "id": "sentence_robot_01_01",
+          "type": "sentence",
+          "text": "右の通路をまっすぐ進み、カフェを過ぎたら、エスカレーター手前を左へ。トイレはすぐ右側です。",
+          "voice": {
+            "volume": 1.32,
+            "rate": 1.08,
+            "pitch": 1.0,
+            "emphasis": 1.12,
+            "joy": 0.1,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 6.8419375,
+          "audio": {
+            "key": "dc1ec5ce8d3fda2cbdeb710b14cdd9a69ad6a918921c7f29ea6e573c0bb38115",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "670f0ade20537c7ed314faea",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 6.8419375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_01_welcome",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 1.55,
+          "reason": "sentence_robot_01_01の「右の通路をまっすぐ進み」を開始約0.0秒、終了約1.55秒と推定し、開始時刻は0秒未満にできないため前倒し0.0秒で配置する。後続表情へ速やかに移るため余韻は0.0秒とした。語句単位の時刻は未計測のため推定。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmileOpenEyes",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_robot_01_route",
+          "type": "face",
+          "start_sec": 1.55,
+          "duration_sec": 5.4919375,
+          "reason": "sentence_robot_01_01の「カフェを過ぎたら」から「トイレはすぐ右側です」までを開始約1.70秒、終了約6.84秒と推定し、約0.15秒前から案内表情へ移り、音声終了後も約0.20秒保持する。語句単位の時刻は未計測のため推定。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmileOpenEyes",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "head_robot_01_right_corridor",
+          "type": "head_motion",
+          "start_sec": 0.0,
+          "duration_sec": 1.85,
+          "axes": {
+            "33": 128,
+            "34": 128,
+            "35": 88
+          },
+          "velocity": 2000,
+          "priority": 3,
+          "purpose": "indicate_direction",
+          "coordination_id": "direction_robot_01_right_corridor",
+          "reason": "sentence_robot_01_01の「右の通路をまっすぐ進み」を開始約0.0秒、終了約1.65秒と推定した既存タイミングを維持する。右方向をより明瞭に示すため、AU35の正面値128からの変位を24から40へ拡大して88とした。開始時刻は0秒未満にできないため前倒しは0.0秒で、語句単位の時刻は未計測のため推定。目線は首へ自動追従するためgazeは追加しない。"
+        },
+        {
+          "id": "head_robot_01_left_turn",
+          "type": "head_motion",
+          "start_sec": 2.95,
+          "duration_sec": 2.35,
+          "axes": {
+            "33": 128,
+            "34": 128,
+            "35": 168
+          },
+          "velocity": 2000,
+          "priority": 3,
+          "purpose": "indicate_direction",
+          "coordination_id": "direction_robot_01_left_turn",
+          "reason": "sentence_robot_01_01の「エスカレーター手前を左へ」を開始約3.15秒、終了約5.10秒と推定した既存タイミングを維持する。左方向をより明瞭に示すため、AU35の正面値128からの変位を24から40へ拡大して168とした。約0.20秒前から開始し、約0.20秒の余韻を持たせる既存配置で、語句単位の時刻は未計測のため推定。目線は首へ自動追従するためgazeは追加しない。"
+        },
+        {
+          "id": "head_robot_01_right_destination",
+          "type": "head_motion",
+          "start_sec": 5.35,
+          "duration_sec": 1.55,
+          "axes": {
+            "33": 128,
+            "34": 128,
+            "35": 88
+          },
+          "velocity": 2000,
+          "priority": 3,
+          "purpose": "indicate_direction",
+          "coordination_id": "direction_robot_01_right_destination",
+          "reason": "sentence_robot_01_01の「すぐ右側です」を開始約5.55秒、終了約6.70秒と推定した既存タイミングを維持する。右方向をより明瞭に示すため、AU35の正面値128からの変位を24から40へ拡大して88とした。約0.20秒前から開始し、約0.20秒の余韻を持たせる既存配置で、語句単位の時刻は未計測のため推定。その後の視線は自動追従に任せ、gazeは追加しない。"
+        }
+      ]
+    },
+    {
+      "id": "turn_user_02",
+      "speaker": "user",
+      "text": "カフェを過ぎて、エスカレーターの手前を左ですね？"
+    },
+    {
+      "id": "turn_robot_02",
+      "speaker": "robot",
+      "intention": "利用者が確認した経路を肯定し、目的地の位置を簡潔に補足する",
+      "response_timing": {
+        "silence_hold_sec": 0.3,
+        "additional_delay_sec": 0.05,
+        "reason": "利用者の確認へ機敏に応じるため、発話終了判定を0.3秒、判定後の追加待ちを0.05秒に短縮する。確認発話を遮らないための最低限の無音判定時間は残す。"
+      },
+      "segments": [
+        {
+          "id": "sentence_robot_02_01",
+          "type": "sentence",
+          "text": "はい。左へ曲がった先の右側です。",
+          "voice": {
+            "volume": 1.31,
+            "rate": 1.07,
+            "pitch": 1.0,
+            "emphasis": 1.1,
+            "joy": 0.1,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 2.8924375,
+          "audio": {
+            "key": "8ed2c77209dd06413335573ef23584975a861ee9fab20bef869cfb4ab23e76f3",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "b8660a8ecb8fa1e6965dfda8",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.8924375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_02_confirm",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 0.55,
+          "reason": "sentence_robot_02_01の「はい」を開始約0.0秒、終了約0.45秒と推定し、開始時刻は0秒未満にできないため前倒し0.0秒で開始し、約0.10秒の余韻を持たせる。語句単位の時刻は未計測のため推定。",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_robot_02_detail",
+          "type": "face",
+          "start_sec": 0.55,
+          "duration_sec": 2.5424375,
+          "reason": "sentence_robot_02_01の「左へ曲がった先の右側です」を開始約0.55秒、終了約2.89秒と推定し、直前の肯定表情から語句開始時に切り替え、音声終了後も約0.20秒保持する。前倒しは直前の表情との衝突を避けるため0.0秒とした。語句単位の時刻は未計測のため推定。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmileOpenEyes",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "head_robot_02_left_turn",
+          "type": "head_motion",
+          "start_sec": 0.35,
+          "duration_sec": 1.35,
+          "axes": {
+            "33": 128,
+            "34": 128,
+            "35": 168
+          },
+          "velocity": 2000,
+          "priority": 3,
+          "purpose": "indicate_direction",
+          "coordination_id": "direction_robot_02_left_turn",
+          "reason": "sentence_robot_02_01の「左へ曲がった先」を開始約0.50秒、終了約1.55秒と推定した既存タイミングを維持する。左方向をより明瞭に示すため、AU35の正面値128からの変位を24から40へ拡大して168とした。約0.15秒前から開始し、約0.15秒の余韻を持たせる既存配置で、語句単位の時刻は未計測のため推定。目線は首へ自動追従するためgazeは追加しない。"
+        },
+        {
+          "id": "head_robot_02_right_side",
+          "type": "head_motion",
+          "start_sec": 1.7,
+          "duration_sec": 1.3924375,
+          "axes": {
+            "33": 128,
+            "34": 128,
+            "35": 88
+          },
+          "velocity": 2000,
+          "priority": 3,
+          "purpose": "indicate_direction",
+          "coordination_id": "direction_robot_02_right_side",
+          "reason": "sentence_robot_02_01の「右側です」を開始約1.85秒、終了約2.89秒と推定した既存タイミングを維持する。右方向をより明瞭に示すため、AU35の正面値128からの変位を24から40へ拡大して88とした。約0.15秒前から開始し、音声終了後も約0.20秒保持する既存配置で、語句単位の時刻は未計測のため推定。その後の視線は自動追従に任せ、gazeは追加しない。"
+        }
+      ]
+    },
+    {
+      "id": "turn_user_03",
+      "speaker": "user",
+      "text": "大丈夫です。分かりました。"
+    },
+    {
+      "id": "turn_robot_03",
+      "speaker": "robot",
+      "intention": "理解できたことを受け止めて簡潔に案内を終える",
+      "response_timing": {
+        "silence_hold_sec": 0.3,
+        "additional_delay_sec": 0.05,
+        "reason": "利用者を待たせず簡潔に案内を終えるため、発話終了判定を0.3秒、判定後の追加待ちを0.05秒に短縮する。"
+      },
+      "segments": [
+        {
+          "id": "sentence_robot_03_01",
+          "type": "sentence",
+          "text": "お気をつけて。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.05,
+            "pitch": 1.0,
+            "emphasis": 1.08,
+            "joy": 0.14,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 0.8634375,
+          "audio": {
+            "key": "6a0e833690ff6fcfc9226c2fc696b8046183af697111653fe7e9953a3cfaa18b",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "73458a317c19497f088471a9",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.8634375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_03_farewell",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 1.0634375,
+          "reason": "sentence_robot_03_01の「お気をつけて」を開始約0.0秒、終了約0.86秒と推定し、開始時刻は0秒未満にできないため前倒し0.0秒で温かな表情を開始し、音声終了後も約0.20秒保持する。語句単位の時刻は未計測のため推定。",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "大型ショッピングモール",
+    "task": "トイレへの道案内",
+    "relationship": ""
+  },
+  "updated_at": "2026-10-16T10:07:54"
+}

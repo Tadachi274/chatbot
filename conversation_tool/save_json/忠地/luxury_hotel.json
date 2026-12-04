@@ -12,8 +12,8 @@
       "segments": [
         {
           "type": "sentence",
-          "text": "やあ",
-          "duration": 0.4,
+          "text": " こんにちは。今日は   晴れですね。",
+          "duration": 2.8000000000000003,
           "voice": {
             "controls": {
               "friendly": 1.0,
@@ -49,12 +49,304 @@
           "duration": 0.8
         }
       ],
-      "duration": 1.2,
+      "duration": 3.6,
       "events": [
+        {
+          "lane": "nod",
+          "time": 0.0,
+          "duration": 1.2000000000000002,
+          "value": "お辞儀"
+        },
         {
           "lane": "face",
           "time": 0.0,
-          "duration": 1.2000000000000002,
+          "duration": 1.0,
+          "value": "笑顔",
+          "face": {
+            "id": "smile",
+            "label": "笑顔",
+            "groups": [
+              {
+                "id": "upper_eyelids",
+                "label": "上まぶた",
+                "mode": "set",
+                "axes": [
+                  "1",
+                  "2"
+                ],
+                "values": {
+                  "1": 78,
+                  "2": 78
+                },
+                "enabled_axes": [
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "lower_eyelids",
+                "label": "下瞼",
+                "mode": "set",
+                "axes": [
+                  "6",
+                  "7"
+                ],
+                "values": {
+                  "6": 35,
+                  "7": 35
+                },
+                "enabled_axes": [
+                  "6",
+                  "7"
+                ]
+              },
+              {
+                "id": "outer_brows_up",
+                "label": "眉外側上",
+                "mode": "set",
+                "axes": [
+                  "8",
+                  "12"
+                ],
+                "values": {
+                  "8": 45,
+                  "12": 45
+                },
+                "enabled_axes": [
+                  "8",
+                  "12"
+                ]
+              },
+              {
+                "id": "outer_brows_down",
+                "label": "眉外側下げ",
+                "mode": "set",
+                "axes": [
+                  "9",
+                  "13"
+                ],
+                "values": {
+                  "9": 0,
+                  "13": 0
+                },
+                "enabled_axes": [
+                  "9",
+                  "13"
+                ]
+              },
+              {
+                "id": "cheeks_diagonal",
+                "label": "頬斜め上",
+                "mode": "set",
+                "axes": [
+                  "16",
+                  "17"
+                ],
+                "values": {
+                  "16": 60,
+                  "17": 60
+                },
+                "enabled_axes": [
+                  "16",
+                  "17"
+                ]
+              },
+              {
+                "id": "mouth_corners",
+                "label": "口角",
+                "mode": "set",
+                "axes": [
+                  "18",
+                  "22"
+                ],
+                "values": {
+                  "18": 85,
+                  "22": 85
+                },
+                "enabled_axes": [
+                  "18",
+                  "22"
+                ]
+              },
+              {
+                "id": "mouth_side",
+                "label": "口横",
+                "mode": "set",
+                "axes": [
+                  "20",
+                  "24"
+                ],
+                "values": {
+                  "20": 45,
+                  "24": 45
+                },
+                "enabled_axes": [
+                  "20",
+                  "24"
+                ]
+              },
+              {
+                "id": "upper_lip",
+                "label": "上唇",
+                "mode": "set",
+                "axes": [
+                  "28"
+                ],
+                "values": {
+                  "28": 0
+                },
+                "enabled_axes": [
+                  "28"
+                ]
+              },
+              {
+                "id": "lower_lip",
+                "label": "下唇",
+                "mode": "set",
+                "axes": [
+                  "29"
+                ],
+                "values": {
+                  "29": 0
+                },
+                "enabled_axes": [
+                  "29"
+                ]
+              },
+              {
+                "id": "neck_horizontal",
+                "label": "首の角度横",
+                "mode": "set",
+                "axes": [
+                  "33"
+                ],
+                "values": {
+                  "33": 128
+                },
+                "enabled_axes": [
+                  "33"
+                ]
+              },
+              {
+                "id": "neck_vertical",
+                "label": "首の角度縦",
+                "mode": "set",
+                "axes": [
+                  "34"
+                ],
+                "values": {
+                  "34": 128
+                },
+                "enabled_axes": [
+                  "34"
+                ]
+              },
+              {
+                "id": "face_rotation",
+                "label": "顔の向き",
+                "mode": "set",
+                "axes": [
+                  "35"
+                ],
+                "values": {
+                  "35": 128
+                },
+                "enabled_axes": [
+                  "35"
+                ]
+              }
+            ],
+            "axes": {
+              "1": 78,
+              "2": 78,
+              "6": 35,
+              "7": 35,
+              "8": 45,
+              "12": 45,
+              "9": 0,
+              "13": 0,
+              "16": 60,
+              "17": 60,
+              "18": 85,
+              "22": 85,
+              "20": 45,
+              "24": 45,
+              "28": 0,
+              "29": 0,
+              "33": 128,
+              "34": 128,
+              "35": 128
+            },
+            "command": {
+              "type": "movemulti5",
+              "velocity": 2000,
+              "priority": 3,
+              "keeptime": 3000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "少し暑いですね。",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "そうですね。水分補給をしながら、無理せずお過ごしください。",
+          "duration": 5.0,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            },
+            "tts_instructions": {
+              "tts_volume": 1.3,
+              "tts_rate": 1.0,
+              "tts_pitch": 1.0,
+              "tts_emphasis": 1.0,
+              "tts_emo_joy": 0.0,
+              "tts_emo_angry": 0.0,
+              "tts_emo_sad": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 5.8,
+      "events": [
+        {
+          "lane": "nod",
+          "time": 0.0,
+          "duration": 1.4000000000000001,
+          "value": "お辞儀"
+        },
+        {
+          "lane": "face",
+          "time": 1.4000000000000001,
+          "duration": 4.4,
           "value": "ニュートラル",
           "face": {
             "id": "emotion_neutral",
@@ -68,6 +360,12 @@
               "priority": 5,
               "keeptime": 3000,
               "text": "/emotion neutral 1 5 3000"
+            },
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1,
+              "priority": 3,
+              "keeptime": 3000
             }
           }
         }
@@ -75,7 +373,7 @@
     },
     {
       "speaker": "customer",
-      "text": " すみません。トイレの場所を教えてください",
+      "text": " ありがとう",
       "segments": [],
       "duration": 0.0
     },
@@ -84,8 +382,8 @@
       "segments": [
         {
           "type": "sentence",
-          "text": "ここから、まっすぐにいった突き当たりです",
-          "duration": 2.4000000000000004,
+          "text": "",
+          "duration": 1.8,
           "voice": {
             "controls": {
               "friendly": 1.0,
@@ -94,25 +392,16 @@
               "tension": 1.0,
               "impatience": 1.0,
               "sorry": 1.0,
-              "energetic": 1.5
+              "energetic": 1.0
             },
             "params": {
-              "volume": 1.25,
-              "rate": 1.1,
+              "volume": 1.3,
+              "rate": 1.0,
               "pitch": 1.0,
-              "emphasis": 0.9,
-              "joy": 0.3,
-              "anger": 0.1,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
               "sadness": 0.0
-            },
-            "tts_instructions": {
-              "tts_volume": 1.25,
-              "tts_rate": 1.1,
-              "tts_pitch": 1.0,
-              "tts_emphasis": 0.9,
-              "tts_emo_joy": 0.3,
-              "tts_emo_angry": 0.1,
-              "tts_emo_sad": 0.0
             }
           }
         },
@@ -121,20 +410,21 @@
           "duration": 0.8
         }
       ],
-      "duration": 3.2,
-      "events": []
-    },
-    {
-      "speaker": "customer",
-      "text": "ありがとうございました",
-      "segments": [],
-      "duration": 0.0
+      "duration": 2.6,
+      "events": [
+        {
+          "lane": "nod",
+          "time": 0.0,
+          "duration": 1.0,
+          "value": "お辞儀"
+        }
+      ]
     }
   ],
   "user_name": "忠地",
   "scenario_id": "luxury_hotel",
   "scenario_label": "高級ホテル",
-  "updated_at": "2026-06-04T18:38:21",
+  "updated_at": "2026-08-07T14:55:30",
   "conversation_type_id": "hotel_checkin",
   "conversation_intent": "explanation",
   "scenes": {
@@ -1524,8 +1814,8 @@
           "segments": [
             {
               "type": "sentence",
-              "text": "やあ",
-              "duration": 0.4,
+              "text": " こんにちは。今日は   晴れですね。",
+              "duration": 2.8000000000000003,
               "voice": {
                 "controls": {
                   "friendly": 1.0,
@@ -1561,12 +1851,304 @@
               "duration": 0.8
             }
           ],
-          "duration": 1.2,
+          "duration": 3.6,
           "events": [
+            {
+              "lane": "nod",
+              "time": 0.0,
+              "duration": 1.2000000000000002,
+              "value": "お辞儀"
+            },
             {
               "lane": "face",
               "time": 0.0,
-              "duration": 1.2000000000000002,
+              "duration": 1.0,
+              "value": "笑顔",
+              "face": {
+                "id": "smile",
+                "label": "笑顔",
+                "groups": [
+                  {
+                    "id": "upper_eyelids",
+                    "label": "上まぶた",
+                    "mode": "set",
+                    "axes": [
+                      "1",
+                      "2"
+                    ],
+                    "values": {
+                      "1": 78,
+                      "2": 78
+                    },
+                    "enabled_axes": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "id": "lower_eyelids",
+                    "label": "下瞼",
+                    "mode": "set",
+                    "axes": [
+                      "6",
+                      "7"
+                    ],
+                    "values": {
+                      "6": 35,
+                      "7": 35
+                    },
+                    "enabled_axes": [
+                      "6",
+                      "7"
+                    ]
+                  },
+                  {
+                    "id": "outer_brows_up",
+                    "label": "眉外側上",
+                    "mode": "set",
+                    "axes": [
+                      "8",
+                      "12"
+                    ],
+                    "values": {
+                      "8": 45,
+                      "12": 45
+                    },
+                    "enabled_axes": [
+                      "8",
+                      "12"
+                    ]
+                  },
+                  {
+                    "id": "outer_brows_down",
+                    "label": "眉外側下げ",
+                    "mode": "set",
+                    "axes": [
+                      "9",
+                      "13"
+                    ],
+                    "values": {
+                      "9": 0,
+                      "13": 0
+                    },
+                    "enabled_axes": [
+                      "9",
+                      "13"
+                    ]
+                  },
+                  {
+                    "id": "cheeks_diagonal",
+                    "label": "頬斜め上",
+                    "mode": "set",
+                    "axes": [
+                      "16",
+                      "17"
+                    ],
+                    "values": {
+                      "16": 60,
+                      "17": 60
+                    },
+                    "enabled_axes": [
+                      "16",
+                      "17"
+                    ]
+                  },
+                  {
+                    "id": "mouth_corners",
+                    "label": "口角",
+                    "mode": "set",
+                    "axes": [
+                      "18",
+                      "22"
+                    ],
+                    "values": {
+                      "18": 85,
+                      "22": 85
+                    },
+                    "enabled_axes": [
+                      "18",
+                      "22"
+                    ]
+                  },
+                  {
+                    "id": "mouth_side",
+                    "label": "口横",
+                    "mode": "set",
+                    "axes": [
+                      "20",
+                      "24"
+                    ],
+                    "values": {
+                      "20": 45,
+                      "24": 45
+                    },
+                    "enabled_axes": [
+                      "20",
+                      "24"
+                    ]
+                  },
+                  {
+                    "id": "upper_lip",
+                    "label": "上唇",
+                    "mode": "set",
+                    "axes": [
+                      "28"
+                    ],
+                    "values": {
+                      "28": 0
+                    },
+                    "enabled_axes": [
+                      "28"
+                    ]
+                  },
+                  {
+                    "id": "lower_lip",
+                    "label": "下唇",
+                    "mode": "set",
+                    "axes": [
+                      "29"
+                    ],
+                    "values": {
+                      "29": 0
+                    },
+                    "enabled_axes": [
+                      "29"
+                    ]
+                  },
+                  {
+                    "id": "neck_horizontal",
+                    "label": "首の角度横",
+                    "mode": "set",
+                    "axes": [
+                      "33"
+                    ],
+                    "values": {
+                      "33": 128
+                    },
+                    "enabled_axes": [
+                      "33"
+                    ]
+                  },
+                  {
+                    "id": "neck_vertical",
+                    "label": "首の角度縦",
+                    "mode": "set",
+                    "axes": [
+                      "34"
+                    ],
+                    "values": {
+                      "34": 128
+                    },
+                    "enabled_axes": [
+                      "34"
+                    ]
+                  },
+                  {
+                    "id": "face_rotation",
+                    "label": "顔の向き",
+                    "mode": "set",
+                    "axes": [
+                      "35"
+                    ],
+                    "values": {
+                      "35": 128
+                    },
+                    "enabled_axes": [
+                      "35"
+                    ]
+                  }
+                ],
+                "axes": {
+                  "1": 78,
+                  "2": 78,
+                  "6": 35,
+                  "7": 35,
+                  "8": 45,
+                  "12": 45,
+                  "9": 0,
+                  "13": 0,
+                  "16": 60,
+                  "17": 60,
+                  "18": 85,
+                  "22": 85,
+                  "20": 45,
+                  "24": 45,
+                  "28": 0,
+                  "29": 0,
+                  "33": 128,
+                  "34": 128,
+                  "35": 128
+                },
+                "command": {
+                  "type": "movemulti5",
+                  "velocity": 2000,
+                  "priority": 3,
+                  "keeptime": 3000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "speaker": "customer",
+          "text": "少し暑いですね。",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "そうですね。水分補給をしながら、無理せずお過ごしください。",
+              "duration": 5.0,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "tts_instructions": {
+                  "tts_volume": 1.3,
+                  "tts_rate": 1.0,
+                  "tts_pitch": 1.0,
+                  "tts_emphasis": 1.0,
+                  "tts_emo_joy": 0.0,
+                  "tts_emo_angry": 0.0,
+                  "tts_emo_sad": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 5.8,
+          "events": [
+            {
+              "lane": "nod",
+              "time": 0.0,
+              "duration": 1.4000000000000001,
+              "value": "お辞儀"
+            },
+            {
+              "lane": "face",
+              "time": 1.4000000000000001,
+              "duration": 4.4,
               "value": "ニュートラル",
               "face": {
                 "id": "emotion_neutral",
@@ -1580,6 +2162,12 @@
                   "priority": 5,
                   "keeptime": 3000,
                   "text": "/emotion neutral 1 5 3000"
+                },
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1,
+                  "priority": 3,
+                  "keeptime": 3000
                 }
               }
             }
@@ -1587,7 +2175,7 @@
         },
         {
           "speaker": "customer",
-          "text": " すみません。トイレの場所を教えてください",
+          "text": " ありがとう",
           "segments": [],
           "duration": 0.0
         },
@@ -1596,8 +2184,8 @@
           "segments": [
             {
               "type": "sentence",
-              "text": "ここから、まっすぐにいった突き当たりです",
-              "duration": 2.4000000000000004,
+              "text": "",
+              "duration": 1.8,
               "voice": {
                 "controls": {
                   "friendly": 1.0,
@@ -1606,25 +2194,16 @@
                   "tension": 1.0,
                   "impatience": 1.0,
                   "sorry": 1.0,
-                  "energetic": 1.5
+                  "energetic": 1.0
                 },
                 "params": {
-                  "volume": 1.25,
-                  "rate": 1.1,
+                  "volume": 1.3,
+                  "rate": 1.0,
                   "pitch": 1.0,
-                  "emphasis": 0.9,
-                  "joy": 0.3,
-                  "anger": 0.1,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
                   "sadness": 0.0
-                },
-                "tts_instructions": {
-                  "tts_volume": 1.25,
-                  "tts_rate": 1.1,
-                  "tts_pitch": 1.0,
-                  "tts_emphasis": 0.9,
-                  "tts_emo_joy": 0.3,
-                  "tts_emo_angry": 0.1,
-                  "tts_emo_sad": 0.0
                 }
               }
             },
@@ -1633,222 +2212,30 @@
               "duration": 0.8
             }
           ],
-          "duration": 3.2,
-          "events": []
-        },
-        {
-          "speaker": "customer",
-          "text": "ありがとうございました",
-          "segments": [],
-          "duration": 0.0
+          "duration": 2.6,
+          "events": [
+            {
+              "lane": "nod",
+              "time": 0.0,
+              "duration": 1.0,
+              "value": "お辞儀"
+            }
+          ]
         }
       ],
-      "default_face_label": "笑顔",
+      "default_face_label": "ニュートラル",
       "default_face": {
-        "id": "smile",
-        "label": "笑顔",
-        "groups": [
-          {
-            "id": "upper_eyelids",
-            "label": "上まぶた",
-            "mode": "set",
-            "axes": [
-              "1",
-              "2"
-            ],
-            "values": {
-              "1": 78,
-              "2": 78
-            },
-            "enabled_axes": [
-              "1",
-              "2"
-            ]
-          },
-          {
-            "id": "lower_eyelids",
-            "label": "下瞼",
-            "mode": "set",
-            "axes": [
-              "6",
-              "7"
-            ],
-            "values": {
-              "6": 35,
-              "7": 35
-            },
-            "enabled_axes": [
-              "6",
-              "7"
-            ]
-          },
-          {
-            "id": "outer_brows_up",
-            "label": "眉外側上",
-            "mode": "set",
-            "axes": [
-              "8",
-              "12"
-            ],
-            "values": {
-              "8": 45,
-              "12": 45
-            },
-            "enabled_axes": [
-              "8",
-              "12"
-            ]
-          },
-          {
-            "id": "outer_brows_down",
-            "label": "眉外側下げ",
-            "mode": "set",
-            "axes": [
-              "9",
-              "13"
-            ],
-            "values": {
-              "9": 0,
-              "13": 0
-            },
-            "enabled_axes": [
-              "9",
-              "13"
-            ]
-          },
-          {
-            "id": "cheeks_diagonal",
-            "label": "頬斜め上",
-            "mode": "set",
-            "axes": [
-              "16",
-              "17"
-            ],
-            "values": {
-              "16": 255,
-              "17": 255
-            },
-            "enabled_axes": [
-              "16",
-              "17"
-            ]
-          },
-          {
-            "id": "mouth_corners",
-            "label": "口角",
-            "mode": "set",
-            "axes": [
-              "18",
-              "22"
-            ],
-            "values": {
-              "18": 85,
-              "22": 85
-            },
-            "enabled_axes": [
-              "18",
-              "22"
-            ]
-          },
-          {
-            "id": "mouth_side",
-            "label": "口横",
-            "mode": "set",
-            "axes": [
-              "20",
-              "24"
-            ],
-            "values": {
-              "20": 45,
-              "24": 45
-            },
-            "enabled_axes": [
-              "20",
-              "24"
-            ]
-          },
-          {
-            "id": "upper_lip",
-            "label": "上唇",
-            "mode": "set",
-            "axes": [
-              "28"
-            ],
-            "values": {
-              "28": 0
-            },
-            "enabled_axes": [
-              "28"
-            ]
-          },
-          {
-            "id": "lower_lip",
-            "label": "下唇",
-            "mode": "set",
-            "axes": [
-              "29"
-            ],
-            "values": {
-              "29": 0
-            },
-            "enabled_axes": [
-              "29"
-            ]
-          },
-          {
-            "id": "neck_horizontal",
-            "label": "首の角度横",
-            "mode": "set",
-            "axes": [
-              "33"
-            ],
-            "values": {
-              "33": 128
-            },
-            "enabled_axes": [
-              "33"
-            ]
-          },
-          {
-            "id": "neck_vertical",
-            "label": "首の角度縦",
-            "mode": "set",
-            "axes": [
-              "34"
-            ],
-            "values": {
-              "34": 128
-            },
-            "enabled_axes": [
-              "34"
-            ]
-          }
-        ],
-        "axes": {
-          "1": 78,
-          "2": 78,
-          "6": 35,
-          "7": 35,
-          "8": 45,
-          "12": 45,
-          "9": 0,
-          "13": 0,
-          "16": 255,
-          "17": 255,
-          "18": 85,
-          "22": 85,
-          "20": 45,
-          "24": 45,
-          "28": 0,
-          "29": 0,
-          "33": 128,
-          "34": 128
-        },
+        "id": "emotion_neutral",
+        "label": "ニュートラル",
+        "groups": [],
+        "axes": {},
         "command": {
-          "type": "movemulti5",
-          "velocity": 2000,
-          "priority": 3,
-          "keeptime": 3000
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime": 3000,
+          "text": "/emotion neutral 1 5 3000"
         }
       }
     },
@@ -1866,212 +2253,19 @@
     }
   },
   "active_scene_id": "hotel_checkin",
-  "default_face_label": "笑顔",
+  "default_face_label": "ニュートラル",
   "default_face": {
-    "id": "smile",
-    "label": "笑顔",
-    "groups": [
-      {
-        "id": "upper_eyelids",
-        "label": "上まぶた",
-        "mode": "set",
-        "axes": [
-          "1",
-          "2"
-        ],
-        "values": {
-          "1": 78,
-          "2": 78
-        },
-        "enabled_axes": [
-          "1",
-          "2"
-        ]
-      },
-      {
-        "id": "lower_eyelids",
-        "label": "下瞼",
-        "mode": "set",
-        "axes": [
-          "6",
-          "7"
-        ],
-        "values": {
-          "6": 35,
-          "7": 35
-        },
-        "enabled_axes": [
-          "6",
-          "7"
-        ]
-      },
-      {
-        "id": "outer_brows_up",
-        "label": "眉外側上",
-        "mode": "set",
-        "axes": [
-          "8",
-          "12"
-        ],
-        "values": {
-          "8": 45,
-          "12": 45
-        },
-        "enabled_axes": [
-          "8",
-          "12"
-        ]
-      },
-      {
-        "id": "outer_brows_down",
-        "label": "眉外側下げ",
-        "mode": "set",
-        "axes": [
-          "9",
-          "13"
-        ],
-        "values": {
-          "9": 0,
-          "13": 0
-        },
-        "enabled_axes": [
-          "9",
-          "13"
-        ]
-      },
-      {
-        "id": "cheeks_diagonal",
-        "label": "頬斜め上",
-        "mode": "set",
-        "axes": [
-          "16",
-          "17"
-        ],
-        "values": {
-          "16": 255,
-          "17": 255
-        },
-        "enabled_axes": [
-          "16",
-          "17"
-        ]
-      },
-      {
-        "id": "mouth_corners",
-        "label": "口角",
-        "mode": "set",
-        "axes": [
-          "18",
-          "22"
-        ],
-        "values": {
-          "18": 85,
-          "22": 85
-        },
-        "enabled_axes": [
-          "18",
-          "22"
-        ]
-      },
-      {
-        "id": "mouth_side",
-        "label": "口横",
-        "mode": "set",
-        "axes": [
-          "20",
-          "24"
-        ],
-        "values": {
-          "20": 45,
-          "24": 45
-        },
-        "enabled_axes": [
-          "20",
-          "24"
-        ]
-      },
-      {
-        "id": "upper_lip",
-        "label": "上唇",
-        "mode": "set",
-        "axes": [
-          "28"
-        ],
-        "values": {
-          "28": 0
-        },
-        "enabled_axes": [
-          "28"
-        ]
-      },
-      {
-        "id": "lower_lip",
-        "label": "下唇",
-        "mode": "set",
-        "axes": [
-          "29"
-        ],
-        "values": {
-          "29": 0
-        },
-        "enabled_axes": [
-          "29"
-        ]
-      },
-      {
-        "id": "neck_horizontal",
-        "label": "首の角度横",
-        "mode": "set",
-        "axes": [
-          "33"
-        ],
-        "values": {
-          "33": 128
-        },
-        "enabled_axes": [
-          "33"
-        ]
-      },
-      {
-        "id": "neck_vertical",
-        "label": "首の角度縦",
-        "mode": "set",
-        "axes": [
-          "34"
-        ],
-        "values": {
-          "34": 128
-        },
-        "enabled_axes": [
-          "34"
-        ]
-      }
-    ],
-    "axes": {
-      "1": 78,
-      "2": 78,
-      "6": 35,
-      "7": 35,
-      "8": 45,
-      "12": 45,
-      "9": 0,
-      "13": 0,
-      "16": 255,
-      "17": 255,
-      "18": 85,
-      "22": 85,
-      "20": 45,
-      "24": 45,
-      "28": 0,
-      "29": 0,
-      "33": 128,
-      "34": 128
-    },
+    "id": "emotion_neutral",
+    "label": "ニュートラル",
+    "groups": [],
+    "axes": {},
     "command": {
-      "type": "movemulti5",
-      "velocity": 2000,
-      "priority": 3,
-      "keeptime": 3000
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime": 3000,
+      "text": "/emotion neutral 1 5 3000"
     }
   }
 }

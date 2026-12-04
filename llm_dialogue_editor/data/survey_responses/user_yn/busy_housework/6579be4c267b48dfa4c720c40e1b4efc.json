@@ -1,0 +1,321 @@
+{
+  "schema_version": "dialogue_experience_survey.v1",
+  "id": "6579be4c267b48dfa4c720c40e1b4efc",
+  "answered_at": "2026-11-26T15:30:33",
+  "experience": {
+    "id": "a52e5763aacd40c2b411a24f253bd6dc",
+    "started_at": "2026-11-26T15:26:08",
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_yn",
+      "scene_id": "busy_housework",
+      "scene_label": "家事で忙しい夕方",
+      "created_at": "2026-11-26T15:00:07"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "忙しそうにしている雰囲気を読み取って、「手伝いをしようか」と声をかけてほしい。できれば、「何をしましょうか？」という質問よりも、具体的に「○○しましょうか？」といってくれるとうれしいと思う。ただし手伝いの内容が状況に適したものであれば。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_yn",
+        "scene_id": "busy_housework",
+        "scene_label": "家事で忙しい夕方",
+        "created_at": "2026-11-26T15:00:07"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "r1",
+          "speaker": "robot",
+          "intention": "並行している家事について、会話で提供できる具体的な支援を申し出る",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0,
+            "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+          },
+          "segments": [
+            {
+              "id": "r1_s1",
+              "type": "sentence",
+              "text": "夕食の準備と洗濯物の片付け、進める順番を整理しましょうか？",
+              "communicative_function": "具体的な支援の申し出",
+              "topic": "家事を進める順番",
+              "discourse_group": "dg1",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 5.435375,
+              "audio": {
+                "key": "3a811e9a15459ee28ac45f295f81b96de4a9dac5a35c1cc3a845a47793e31d45",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "302c1c49bacada1919e9c58d",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.435375
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u1",
+          "speaker": "user",
+          "text": "お願い。夕食を先に進めたいんだ。"
+        },
+        {
+          "id": "r2",
+          "speaker": "robot",
+          "intention": "夕食を優先する希望を受け、家事を進める順番を具体化する",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0,
+            "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+          },
+          "segments": [
+            {
+              "id": "r2_s1",
+              "type": "sentence",
+              "text": "まず炊飯器をセットして、炊いている間におかずの準備を進めるとよさそうです。",
+              "communicative_function": "作業順序の提案",
+              "topic": "夕食の準備",
+              "discourse_group": "dg2",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 5.900625,
+              "audio": {
+                "key": "68f04c3b3ff6962f89ba4d316ec866cb307117290d0942fabc1d98207aba5319",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "6685b0bc16d56ff16dd79fc5",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.900625
+              }
+            },
+            {
+              "id": "r2_s1_audio_gap_r2_s2",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "r2_s2",
+              "type": "sentence",
+              "text": "洗濯物を畳むのは、食後に回せます。",
+              "communicative_function": "作業順序の提案",
+              "topic": "洗濯物を片付ける時期",
+              "discourse_group": "dg3",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 2.9431875,
+              "audio": {
+                "key": "9c44104f50689bed84385af7652348d65192844688446952c199d3c3ef165213",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "17507be5d203df2ae4ba7596",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.9431875
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u2",
+          "speaker": "user",
+          "text": "食後は休みたいから、洗濯物は明日でもいいかな。"
+        },
+        {
+          "id": "r3",
+          "speaker": "robot",
+          "intention": "食後に休みたいという希望に合わせ、洗濯物の片付けを翌日に変更する",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0,
+            "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+          },
+          "segments": [
+            {
+              "id": "r3_s1",
+              "type": "sentence",
+              "text": "はい、もう乾いているので、畳むのは明日に回せます。",
+              "communicative_function": "予定変更への回答",
+              "topic": "洗濯物を片付ける時期",
+              "discourse_group": "dg4",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 3.7170625,
+              "audio": {
+                "key": "b34a8a70127283957a5bee4ca18fc21843242ade217fbe215ebf9373ff170353",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "21dca20abdd5cf53d6784d4e",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.7170625
+              }
+            },
+            {
+              "id": "r3_s1_audio_gap_r3_s2",
+              "type": "pause",
+              "duration_sec": 0.6
+            },
+            {
+              "id": "r3_s2",
+              "type": "sentence",
+              "text": "今夜使う分だけ取り出しておけば、食後はそのまま休めます。",
+              "communicative_function": "変更に伴う具体的な助言",
+              "topic": "今夜必要な洗濯物への対応",
+              "discourse_group": "dg5",
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "duration_sec": 4.16825,
+              "audio": {
+                "key": "a595d9d1e37113d9581dc8132bb721158976e2be5fd7ce3ccd715b2c2c1d9415",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "8e50ca85d5dc65b1bdece025",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.16825
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "u3",
+          "speaker": "user",
+          "text": "それなら助かる。先にお米をセットしてくるね。"
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "questions": [
+    {
+      "id": "request_match",
+      "text": "1. 要望通りに修正されていましたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く要望通りではない",
+      "high_label": "非常に要望通りだった"
+    },
+    {
+      "id": "liking",
+      "text": "2. 今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好みではない",
+      "high_label": "非常に好み"
+    },
+    {
+      "id": "naturalness",
+      "text": "3. 会話はどのくらい自然でしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に不自然",
+      "high_label": "非常に自然"
+    },
+    {
+      "id": "impression",
+      "text": "4. ロボットの総合的な印象はいかがでしたか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "非常に悪い",
+      "high_label": "非常に良い"
+    }
+  ],
+  "answers": {
+    "request_match": {
+      "score": 3,
+      "reason": "もう少し役に立つ内容にしてほしい。洗濯か食事の準備かぐらいは自分で決められるので。\n例えば、あるもので簡単に作れる献立を提案するとか、お米を炊きましょうかとか、こちらの労力を削減できるような手伝いをしてほしい。"
+    },
+    "liking": {
+      "score": 6,
+      "reason": "いいと思う。"
+    },
+    "naturalness": {
+      "score": 6,
+      "reason": ""
+    },
+    "impression": {
+      "score": 5,
+      "reason": "手伝いの提案内容さえ満足できるようなものであれば、ロボットの雰囲気やしゃべり方はこれでよい。"
+    }
+  }
+}

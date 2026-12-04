@@ -55,6 +55,7 @@ class ConversationToolApp(tk.Tk):
         self.new_user_var = tk.StringVar()
         self.active_user = None
         self.active_scenario = None
+        self.active_user_scenarios = []
         self.demo_shortcut_active = False
         self.store = None
         self.editor_tab = None
@@ -283,10 +284,10 @@ class ConversationToolApp(tk.Tk):
         self.clear_frame(self.session_bar)
         self.session_bar.pack(fill="x", padx=ui.SPACING["page_x"], pady=(ui.SPACING["page_y"], ui.SPACING["gap"]))
 
-        label = f"ユーザー: {self.active_user} / シナリオ: {self.active_scenario['label']}"
+        label = f"ユーザー: {self.active_user} / 場面: {self.active_scenario['label']}"
         ui.sub_button(
             self.session_bar,
-            text="デモ選択へ戻る" if self.demo_shortcut_active else "ユーザーやシナリオを変更",
+            text="デモ選択へ戻る" if self.demo_shortcut_active else "ユーザーや場面を変更",
             command=self.change_user_or_scenario,
         ).pack(side="right", padx=(ui.SPACING["gap"], 0))
         ui.label(
@@ -334,7 +335,7 @@ class ConversationToolApp(tk.Tk):
         )
         ui.label(
             existing_card,
-            text="保存済みのシナリオJSONを選んで、そのユーザーとシナリオを読み込みます。",
+            text="保存済みユーザーのフォルダを選ぶと、そのユーザーが持っている会話場面を読み込みます。",
             font="small",
             bg="card",
             fg="muted",
@@ -344,7 +345,7 @@ class ConversationToolApp(tk.Tk):
 
         existing_row = ui.frame(existing_card, bg="card")
         existing_row.pack(fill="x", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["card_y"]))
-        ui.sub_button(existing_row, text="既存ユーザーのファイルを選択", command=self.load_existing_user_file).pack(side="left")
+        ui.sub_button(existing_row, text="ユーザーフォルダを開く", command=self.load_existing_user_folder).pack(side="left")
 
     def render_empty_state(self):
         for child in self.main_area.winfo_children():
@@ -802,7 +803,13 @@ class ConversationToolApp(tk.Tk):
         created = self.ensure_primary_scenario_files(username)
         scenario = self.scenario_by_id("direction_guidance")
         path = self.scenario_path(username, scenario["id"])
-        self.load_session(path=path, username=username, scenario=scenario, create=created)
+        self.load_session(
+            path=path,
+            username=username,
+            scenario=scenario,
+            create=created,
+            available_scenarios=self.scenarios_for_user(username),
+        )
 
     def ensure_primary_scenario_files(self, username):
         created_any = False
@@ -831,26 +838,43 @@ class ConversationToolApp(tk.Tk):
 
         return conversation_scene_options(scenario["id"])[0]
 
-    def load_existing_user_file(self):
+    def load_existing_user_folder(self):
         SAVE_DIR.mkdir(parents=True, exist_ok=True)
-        path = filedialog.askopenfilename(
-            title="保存済みシナリオJSONを選択",
+        folder = filedialog.askdirectory(
+            title="保存済みユーザーのフォルダを選択",
             initialdir=str(SAVE_DIR),
-            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
         )
-        if not path:
+        if not folder:
             return
 
-        path = Path(path)
+        folder = Path(folder)
         try:
-            temp_store = ScenarioStore(path=path)
-            scenario = self.scenario_from_data_or_path(temp_store.data, path)
-            username = temp_store.data.get("user_name") or path.parent.name
-            self.load_session(path=path, username=username, scenario=scenario, create=False)
+            scenarios = self.scenarios_from_user_folder(folder)
+            if not scenarios:
+                messagebox.showwarning("読み込みエラー", "選択したフォルダに会話場面JSONがありません")
+                return
+            first = self.preferred_initial_scenario(scenarios)
+            username = first.get("user_name") or folder.name
+            self.load_session(
+                path=first["path"],
+                username=username,
+                scenario=first,
+                create=False,
+                available_scenarios=scenarios,
+            )
         except Exception as exc:
             messagebox.showerror("読み込みエラー", str(exc))
 
-    def load_session(self, path, username, scenario, create, active_scene_id=None, demo_shortcut=False):
+    def load_session(
+        self,
+        path,
+        username,
+        scenario,
+        create,
+        active_scene_id=None,
+        demo_shortcut=False,
+        available_scenarios=None,
+    ):
         self.store = ScenarioStore(path=path)
         self.store.data["user_name"] = username
         self.store.data["scenario_id"] = scenario["id"]
@@ -861,6 +885,7 @@ class ConversationToolApp(tk.Tk):
         self.store.save()
         self.active_user = username
         self.active_scenario = scenario
+        self.active_user_scenarios = available_scenarios or self.scenarios_for_user(username)
         self.demo_shortcut_active = bool(demo_shortcut)
 
         self.build_tabs()
@@ -868,8 +893,8 @@ class ConversationToolApp(tk.Tk):
         action = "開始しました" if create else "読み込みました"
         self.status_var.set(f"{username} / {scenario['label']} を{action}")
 
-    def switch_primary_scenario(self, label):
-        scenario = self.selected_primary_scenario(label)
+    def switch_user_scenario(self, label):
+        scenario = self.selected_active_user_scenario(label)
         if scenario is None:
             return False
         if self.active_scenario and self.active_scenario.get("id") == scenario["id"]:
@@ -880,9 +905,14 @@ class ConversationToolApp(tk.Tk):
         username = self.active_user
         if not username:
             return False
-        self.ensure_primary_scenario_files(username)
-        path = self.scenario_path(username, scenario["id"])
-        self.load_session(path=path, username=username, scenario=scenario, create=False)
+        path = scenario.get("path") or self.scenario_path(username, scenario["id"])
+        self.load_session(
+            path=path,
+            username=username,
+            scenario=scenario,
+            create=False,
+            available_scenarios=self.active_user_scenarios,
+        )
         return True
 
     def change_user_or_scenario(self):
@@ -895,6 +925,7 @@ class ConversationToolApp(tk.Tk):
         self.notebook = None
         self.active_user = None
         self.active_scenario = None
+        self.active_user_scenarios = []
         self.demo_shortcut_active = False
         self.show_user_selection()
 
@@ -904,7 +935,7 @@ class ConversationToolApp(tk.Tk):
 
         result = messagebox.askyesnocancel(
             "保存確認",
-            "ユーザーやシナリオを変更する前に、現在の内容を保存しますか？",
+            "ユーザーや場面を変更する前に、現在の内容を保存しますか？",
         )
         if result is None:
             return False
@@ -932,9 +963,9 @@ class ConversationToolApp(tk.Tk):
             status_var=self.status_var,
             on_try_robot=self.open_robot_run_tab,
             get_tts_engine=lambda: self.tts_engine_var.get(),
-            scene_switch_options=self.primary_scenarios() if self.is_primary_session() else None,
-            active_scene_label=self.active_scenario["label"] if self.is_primary_session() else None,
-            on_scene_switch=self.switch_primary_scenario if self.is_primary_session() else None,
+            scene_switch_options=self.active_user_scenarios if self.can_switch_user_scenarios() else None,
+            active_scene_label=self.active_scenario["label"] if self.can_switch_user_scenarios() else None,
+            on_scene_switch=self.switch_user_scenario if self.can_switch_user_scenarios() else None,
         )
         self.run_tab = RobotRunTab(
             self.notebook,
@@ -975,26 +1006,68 @@ class ConversationToolApp(tk.Tk):
     def primary_scenarios(self):
         return [self.scenario_by_id(scenario_id) for scenario_id in PRIMARY_SCENARIO_IDS]
 
-    def selected_primary_scenario(self, label):
-        for option in self.primary_scenarios():
+    def selected_active_user_scenario(self, label):
+        for option in self.active_user_scenarios:
             if option["label"] == label:
                 return option
         return None
 
-    def is_primary_session(self):
-        return (
-            not self.demo_shortcut_active
-            and self.active_scenario is not None
-            and self.active_scenario.get("id") in PRIMARY_SCENARIO_IDS
-        )
+    def can_switch_user_scenarios(self):
+        return not self.demo_shortcut_active and len(self.active_user_scenarios) > 1
 
     def scenario_from_data_or_path(self, data, path):
         scenario_id = data.get("scenario_id") or path.stem
         scenario_label = data.get("scenario_label")
         for option in SCENARIO_OPTIONS:
             if option["id"] == scenario_id or option["label"] == scenario_label:
-                return option
-        raise ValueError("選択したJSONのシナリオを判定できませんでした")
+                scenario = dict(option)
+                scenario["path"] = Path(path)
+                scenario["user_name"] = data.get("user_name") or Path(path).parent.name
+                return scenario
+        label = scenario_label or data.get("scenario_title") or Path(path).stem
+        return {
+            "id": scenario_id,
+            "label": label,
+            "default_title": data.get("scenario_title") or label,
+            "path": Path(path),
+            "user_name": data.get("user_name") or Path(path).parent.name,
+        }
+
+    def scenarios_for_user(self, username):
+        folder = SAVE_DIR / self.safe_filename(username)
+        scenarios = self.scenarios_from_user_folder(folder)
+        if scenarios:
+            return scenarios
+        scenarios = []
+        for scenario in self.primary_scenarios():
+            option = dict(scenario)
+            option["path"] = self.scenario_path(username, option["id"])
+            option["user_name"] = username
+            scenarios.append(option)
+        return scenarios
+
+    def scenarios_from_user_folder(self, folder):
+        folder = Path(folder)
+        scenarios = []
+        seen = set()
+        for path in sorted(folder.glob("*.json")):
+            store = ScenarioStore(path=path)
+            scenario = self.scenario_from_data_or_path(store.data, path)
+            scenario["path"] = path
+            scenario["user_name"] = store.data.get("user_name") or folder.name
+            key = str(path.resolve())
+            if key in seen:
+                continue
+            seen.add(key)
+            scenarios.append(scenario)
+        return scenarios
+
+    def preferred_initial_scenario(self, scenarios):
+        for scenario_id in PRIMARY_SCENARIO_IDS:
+            for scenario in scenarios:
+                if scenario.get("id") == scenario_id:
+                    return scenario
+        return scenarios[0]
 
     def scenario_path(self, username, scenario_id):
         safe_user = self.safe_filename(username)

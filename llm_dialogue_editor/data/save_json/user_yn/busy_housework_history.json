@@ -1,0 +1,2787 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user_yn",
+  "scene_id": "busy_housework",
+  "entries": [
+    {
+      "id": "revision_20261126_151807",
+      "user_request": "忙しそうにしている雰囲気を読み取って、「手伝いをしようか」と声をかけてほしい。できれば、「何をしましょうか？」という質問よりも、具体的に「○○しましょうか？」といってくれるとうれしいと思う。ただし手伝いの内容が状況に適したものであれば。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "忙しそうにしている雰囲気を読み取って、「手伝いをしようか」と声をかけてほしい。できれば、「何をしましょうか？」という質問よりも、具体的に「○○しましょうか？」といってくれるとうれしいと思う。ただし手伝いの内容が状況に適したものであれば。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "夕方、夕食の準備・洗濯・片付けなどを並行している場面で、ロボットと参加者が交互に話す3ラリー、計6ターンの初期対話を作成する。ロボットは忙しい状況を既に把握している設定とし、冒頭から状況に合う具体的な手伝いを『○○しましょうか？』と提案する。『何をしましょうか？』など、手伝いの内容を参加者に一から考えさせる質問にはしない。手や腕による家事の代行など、ロボットにできない作業は申し出ず、例えば『夕食の準備と洗濯物の片付け、進める順番を整理しましょうか？』のように、会話で提供できる具体的な支援を選ぶ。必要な家事の進行状況は場面に矛盾しない範囲で仮定し、情報不足を埋めるためだけの確認ラリーは入れない。提案への参加者の返答を受けて、その支援を具体化する。仮定は参加者について確認された事実として扱わない。提案の問いかけには、AITalkで疑問の意図が伝わるよう文末の『？』を使用する。忙しさから話速・敬語・笑顔・関係性などの好みを推測せず、例文の方言も引き継がない。同じロボット発話内で提案と具体的な説明などの伝達目的が切り替わる場合は、意味のまとまりを保ってsentenceを分ける。元の背景情報は変更しない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉の生成後、UIで選択済みのAITalk音声による実音声長に合わせて発話と既定の表出のタイミングを整える。同一ロボット発話内で伝達目的・話題が切り替わる場合は、言葉担当が分割したsentence間に、同じまとまり内より少し長い間を設ける。忙しい場面であることだけを理由に間や返答待ちを短縮しない。ロボット発話末尾の間は設定せず、参加者の台詞が複数文であることだけを理由にsilence_hold_secを長くしない。声質・表情・動作への追加演出は行わない。"
+          }
+        ],
+        "reason": "初期対話が未作成のため、言葉担当に場面に適した具体的な手伝いの申し出を含む6ターンの作成を依頼する。要望の中心は申し出の内容と問いかけ方であり、声質・表情・首動作の変更は求められていないため、それらの担当は追加しない。言葉の生成に伴い、実音声長に基づく配置のためタイミング担当を選ぶ。継続要望や上書き対象はなく、要望分析も無効のため補足演出は加えない。",
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r1",
+            "u1",
+            "r2",
+            "u2",
+            "r3",
+            "u3"
+          ],
+          "summary": "家事で忙しい夕方を舞台に、作業順序の整理を具体的に申し出る3ラリー・6ターンの初期対話を作成しました。会話用の仮定として、炊飯器でご飯を炊く前であり、洗濯物は乾いて取り込み済みとしました。これらは参加者について確認された事実ではなく、背景情報には追加していません。声質・表情・動作の演出は追加していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r2_s1_audio_gap_r2_s2",
+            "r3_s1_audio_gap_r3_s2"
+          ],
+          "summary": "実測済みのAITalk音声長を維持し、話題・伝達目的が切り替わる2か所の文間だけを調整しました。返答タイミング、台詞、声質、表情、動作、6ターンの構成は維持し、追加演出や発話末尾の間は設けていません。新たな場面の仮定は追加していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_ids": [
+            "r1",
+            "u1",
+            "r2",
+            "u2",
+            "r3",
+            "u3"
+          ],
+          "element": "text",
+          "description": "空のturnsに、ロボットと参加者が交互に話す6ターンを作成。",
+          "reason": "初期対話の指定に従い、具体的な支援の申し出、承諾を受けた具体化、参加者の希望に応じた変更という流れにした。情報不足を埋めるだけの確認ラリーは設けていない。"
+        },
+        {
+          "target_ids": [
+            "r1_s1"
+          ],
+          "element": "text",
+          "description": "冒頭で家事を進める順番の整理を『整理しましょうか？』と提案。",
+          "reason": "忙しい状況を既に把握している設定から、参加者に支援内容を一から考えさせず、身体作業を伴わない支援を申し出た。AITalkで問いかけの意図を伝えるため文末に『？』を使用した。"
+        },
+        {
+          "target_ids": [
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "r3_s2"
+          ],
+          "element": "text",
+          "description": "夕食優先の順序を提示した後、食後に休みたいという希望に合わせて洗濯物を畳む時期だけを変更。",
+          "reason": "合意済みの内容を全て繰り返さず、返答に必要な提案と変更点を伝えた。会話用の仮定として、炊飯前であること、洗濯物が乾いて取り込み済みであることを補った。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "r3_s2"
+          ],
+          "element": "text",
+          "description": "全ロボットsentenceにcommunicative_function、topic、discourse_groupを付与。",
+          "reason": "話題や伝達目的の境界でsentenceとまとまりを分け、後続担当が意味に沿ってタイミングを判断できるようにした。音声長は未計測のためduration_secを作成せず、間の調整は後続のタイミング担当に委ねた。"
+        },
+        {
+          "target_ids": [],
+          "element": "preservation",
+          "description": "背景情報、履歴参照、プロジェクト情報、音声生成先・話者、基本表情などの既存設定を維持。",
+          "reason": "継続要望や上書き対象はない。忙しさから話速・笑顔・関係性などの好みを推測せず、担当外の追加演出を行わなかった。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "field": "duration_sec",
+          "before": 0.4,
+          "after": 0.55,
+          "reason": "r2_s1からr2_s2は作業順序の提案という目的は共通ですが、夕食の準備（dg2）から洗濯物を片付ける時期（dg3）への話題の切り替わりです。同一まとまり内の音声間の基準0.4秒より少し長くし、関連する提案の連続性も保ちます。",
+          "timing": {
+            "right_segment_id": "r2_s2",
+            "right_start_sec_before": 6.300625,
+            "right_start_sec_after": 6.450625,
+            "turn_duration_sec_after": 9.3938125
+          }
+        },
+        {
+          "target_id": "r3_s1_audio_gap_r3_s2",
+          "field": "duration_sec",
+          "before": 0.4,
+          "after": 0.6,
+          "reason": "r3_s1からr3_s2は予定変更への回答（dg4）から、今夜必要な洗濯物への具体的な助言（dg5）への伝達目的・話題の切り替わりです。回答を受け止めてから実行内容へ移れるよう、基準0.4秒より0.2秒長い間にします。",
+          "timing": {
+            "right_segment_id": "r3_s2",
+            "right_start_sec_before": 4.1170625,
+            "right_start_sec_after": 4.3170625,
+            "turn_duration_sec_after": 8.4853125
+          }
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "field": "response_timing",
+          "operation": "preserve",
+          "reason": "各発話のsilence_hold_sec=0.6、additional_delay_sec=0を維持しました。忙しさからの短縮や、参加者の複数文を理由とした終了判定の延長は行いません。複数文の文間は既存のmulti_sentence_user_turnの仕組みで扱います。継続要望・上書き対象はありません。behaviorsは空のまま維持し、文間変更に伴う動作の再配置は不要です。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "並行している家事について、会話で提供できる具体的な支援を申し出る",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食の準備と洗濯物の片付け、進める順番を整理しましょうか？",
+                "communicative_function": "具体的な支援の申し出",
+                "topic": "家事を進める順番",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.435375,
+                "audio": {
+                  "key": "3a811e9a15459ee28ac45f295f81b96de4a9dac5a35c1cc3a845a47793e31d45",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "302c1c49bacada1919e9c58d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.435375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。夕食を先に進めたいんだ。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "夕食を優先する希望を受け、家事を進める順番を具体化する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "まず炊飯器をセットして、炊いている間におかずの準備を進めるとよさそうです。",
+                "communicative_function": "作業順序の提案",
+                "topic": "夕食の準備",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.900625,
+                "audio": {
+                  "key": "68f04c3b3ff6962f89ba4d316ec866cb307117290d0942fabc1d98207aba5319",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "6685b0bc16d56ff16dd79fc5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.900625
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは、食後に回せます。",
+                "communicative_function": "作業順序の提案",
+                "topic": "洗濯物を片付ける時期",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 2.9431875,
+                "audio": {
+                  "key": "9c44104f50689bed84385af7652348d65192844688446952c199d3c3ef165213",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "17507be5d203df2ae4ba7596",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.9431875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、洗濯物は明日でもいいかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたいという希望に合わせ、洗濯物の片付けを翌日に変更する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、もう乾いているので、畳むのは明日に回せます。",
+                "communicative_function": "予定変更への回答",
+                "topic": "洗濯物を片付ける時期",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 3.7170625,
+                "audio": {
+                  "key": "b34a8a70127283957a5bee4ca18fc21843242ade217fbe215ebf9373ff170353",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "21dca20abdd5cf53d6784d4e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.7170625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "今夜使う分だけ取り出しておけば、食後はそのまま休めます。",
+                "communicative_function": "変更に伴う具体的な助言",
+                "topic": "今夜必要な洗濯物への対応",
+                "discourse_group": "dg5",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.16825,
+                "audio": {
+                  "key": "a595d9d1e37113d9581dc8132bb721158976e2be5fd7ce3ccd715b2c2c1d9415",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "8e50ca85d5dc65b1bdece025",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.16825
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T15:18:07"
+    },
+    {
+      "id": "revision_20261126_153505",
+      "user_request": "手伝いの提案の内容をもっと充実させてほしい。夕食か洗濯かの順番は自分で決められるので、必要ない。\n家にあるもので簡単な献立を提案してくれるとか、私が料理をしている間に、キッチンのテーブルを片付けてくれるとか、こちらの労力を削減できるような内容がいい。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "手伝いの提案の内容をもっと充実させてほしい。夕食か洗濯かの順番は自分で決められるので、必要ない。\n家にあるもので簡単な献立を提案してくれるとか、私が料理をしている間に、キッチンのテーブルを片付けてくれるとか、こちらの労力を削減できるような内容がいい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "既存対話の手伝いの提案を、家事の順番の整理ではなく、参加者の実際の労力を減らす具体的な支援へ改める。夕食と洗濯の優先順位の提案・確認は不要なので取り除き、関連する応答も自然につながるよう必要な範囲で修正する。過去の『状況に適した具体的な手伝いをロボットから申し出る』『何をしましょうか、という漠然とした質問より具体案を示す』という条件は維持する。今回は、家にある食材で作れる簡単な献立と、調理の手間を減らせる具体的な方法を中心に提案する。食材の在庫など必要な場面情報は、既存設定と矛盾しない範囲で会話用に仮定し、ロボットが既に把握している設定にする。在庫確認だけの質問や確認ラリーは入れない。仮定を参加者の確認済みの事実として扱わない。ニコラには手・腕がないため、テーブルの片付けなどの物理的な家事を実行すると約束しない。また、それを参加者への片付け指示に置き換えて負担を増やさない。夕方に複数の家事をしている場面、夕食を進めたい意向など、今回と矛盾しない既存内容は尊重し、関係のない設定を作り直さない。利用者指定の対話内容設定は未指定。基本は既存の交互の3ラリー・6ターンを維持し、必要箇所だけ変更する。同一発話に提案と調理方法の説明など異なる伝達目的が含まれる場合は、意味のまとまりでsentenceを分ける。具体的な申し出を柔らかな問いかけにする場合は文末の『？』を使用する。声質・表情・動作のスタイルは変更しない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉の変更とTTS生成後の実音声長に合わせて、変更したロボット発話のタイミングを再配置する。同じ意味のまとまり内では間に一貫性を持たせ、提案から説明など伝達目的が切り替わるsentence間には必要に応じて少し長い間を置く。既存の0.55秒・0.6秒の間は対応する意味の区切りが残る場合に活かし、過去の調整として累積変更しない。声質・表情・動作は維持し、新しい演出を追加しない。response_timingは各発話のsilence_hold_sec=0.6、additional_delay_sec=0を維持する。忙しさや参加者発話の文数を理由に変更せず、ロボット発話末尾の間は設定しない。"
+          }
+        ],
+        "reason": "今回の要望は、手伝いの申し出方ではなく支援内容の充実を求めているため、言葉担当で内容を修正し、音声長の変化に対応するタイミング担当を選ぶ。過去の『具体的で状況に適した手伝いを申し出る』条件は継続する。一方、家事の順番を整理する現在の提案は明示的に不要とされたため、実際の労力を減らす献立提案などへ置き換える。テーブルの片付けは求める支援の具体例だが、手・腕のない実機では実行できないため実行を約束しない。声質・表情・動作や返答待ちの変更は求められておらず維持する。要望分析は無効のため分析由来の補足は加えない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "忙しそうにしている雰囲気を読み取って、「手伝いをしようか」と声をかけてほしい。できれば、「何をしましょうか？」という質問よりも、具体的に「○○しましょうか？」といってくれるとうれしいと思う。ただし手伝いの内容が状況に適したものであれば。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r1",
+            "r2",
+            "u2",
+            "r3"
+          ],
+          "summary": "家事の優先順位を整理する提案を、家にある食材で作る卵丼と冷ややっこの提案、包丁や加熱の手間を減らす具体的な方法へ変更しました。夕方の家事場面、夕食を進めたい意向、食後に休みたい希望、交互の3ラリー・6ターンを維持しています。食材の在庫と必要な調理器具は会話用の仮定であり、参加者が確認した事実ではありません。声質・表情・動作のスタイルは変更していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "変更後の発話内容とTTS実測長でタイミングを確認。既存の文間0.55秒・0.6秒は現在の意味の区切りに適合するため維持し、数値変更は行っていません。全ロボ発話の終了判定0.6秒・追加待ち0秒を維持し、末尾の間や新しい演出は追加していません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_ids": [
+            "r1_s1"
+          ],
+          "description": "夕食と洗濯の順番を整理する申し出を削除し、卵と冷凍ほうれん草を使った、包丁不要の卵丼を柔らかく提案する疑問文へ変更しました。",
+          "reason": "今回不要とされた家事の優先順位の提案を上書きし、過去の『状況に適した具体的な手伝いをロボットから申し出る』『漠然とした質問より具体案を示す』という継続条件を維持するためです。"
+        },
+        {
+          "target_ids": [
+            "r2_s1",
+            "r2_s2"
+          ],
+          "description": "炊飯と洗濯の順序に関する助言を、フライパンで卵丼を作る方法へ変更しました。連続する調理説明として同じdiscourse_groupを付けています。",
+          "reason": "家事の順番ではなく、献立を考える負担と調理の手間を減らす支援へ置き換えるためです。"
+        },
+        {
+          "target_ids": [
+            "u2",
+            "r3_s1",
+            "r3_s2"
+          ],
+          "description": "洗濯物を翌日に回す相談を、手間の少ない副菜の希望と、それに応える冷ややっこの提案へ変更しました。副菜の提案と準備方法の説明は別sentence・別discourse_groupにしています。",
+          "reason": "食後に休みたいという既存の希望を維持しながら、不要になった洗濯の優先順位の話題を取り除くためです。物理的な家事の実行を約束したり、テーブルの片付けを参加者へ指示したりしていません。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "description": "卵、カット済み冷凍ほうれん草、めんつゆ、豆腐、しょうゆ、米と必要な調理器具が家にあり、ロボットが把握している設定を会話用に仮定しました。",
+          "reason": "在庫確認だけの質問を挟まず、具体的な提案へ進むためです。参加者の確認済み情報として扱わず、interaction_contextにも追記していません。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "description": "声質、behaviors、response_timing、既存の文間pauseの0.55秒・0.6秒は維持しました。変更したsentenceの旧audio参照と旧duration_secは除去し、再生成・再計測の対象としました。",
+          "reason": "言葉以外のスタイル変更を避け、変更前の音声参照と計測値を新しい台詞へ流用しないためです。文間の最終調整は後続のタイミング担当に委ね、末尾pauseは追加していません。"
+        },
+        {
+          "target_id": "r1",
+          "operation": "maintain",
+          "reason": "単一sentenceの献立提案。実測音声長6.5985秒で、文間pauseや再配置対象のbehaviorはない。発話末尾のpauseも追加しない。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "operation": "maintain",
+          "boundary": {
+            "left_segment_id": "r2_s1",
+            "right_segment_id": "r2_s2",
+            "kind": "within_group",
+            "discourse_group": "dg2"
+          },
+          "before_sec": 0.55,
+          "after_sec": 0.55,
+          "right_sentence_start_sec": 6.83575,
+          "turn_audio_end_sec": 11.3049375,
+          "reason": "両sentenceは同じ話題・伝達目的の調理手順説明。既存の0.55秒を活かし、過去の調整を累積しない。先行音声6.28575秒と明示pause0.55秒を合計して後続音声の開始を確認した。明示pauseに既定の0.4秒は加算しない。"
+        },
+        {
+          "target_id": "r3_s1_audio_gap_r3_s2",
+          "operation": "maintain",
+          "boundary": {
+            "left_segment_id": "r3_s1",
+            "right_segment_id": "r3_s2",
+            "kind": "group_transition",
+            "left_discourse_group": "dg3",
+            "right_discourse_group": "dg4"
+          },
+          "before_sec": 0.6,
+          "after_sec": 0.6,
+          "right_sentence_start_sec": 5.314625,
+          "turn_audio_end_sec": 11.0035625,
+          "reason": "副菜の提案から準備方法の説明へ伝達目的が切り替わるため、同一まとまり内の0.55秒より少し長い既存の0.6秒を維持。先行音声4.714625秒と明示pause0.6秒を合計して後続音声の開始を確認した。過去の調整や既定の音声間pauseを重ねて加算しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "maintain",
+          "response_timing": {
+            "silence_hold_sec": {
+              "before": 0.6,
+              "after": 0.6
+            },
+            "additional_delay_sec": {
+              "before": 0,
+              "after": 0
+            }
+          },
+          "reason": "今回の明示指示を優先して既存値を維持。忙しさや参加者発話の文数による変更は行わない。継続条件である具体的な支援提案を保ち、言葉・声質・表情・動作・音声参照・履歴参照・背景情報は変更しない。既存behaviorは全て空のため動作の再配置や追加はない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "並行している家事について、会話で提供できる具体的な支援を申し出る",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食の準備と洗濯物の片付け、進める順番を整理しましょうか？",
+                "communicative_function": "具体的な支援の申し出",
+                "topic": "家事を進める順番",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.435375,
+                "audio": {
+                  "key": "3a811e9a15459ee28ac45f295f81b96de4a9dac5a35c1cc3a845a47793e31d45",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "302c1c49bacada1919e9c58d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.435375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。夕食を先に進めたいんだ。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "夕食を優先する希望を受け、家事を進める順番を具体化する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "まず炊飯器をセットして、炊いている間におかずの準備を進めるとよさそうです。",
+                "communicative_function": "作業順序の提案",
+                "topic": "夕食の準備",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.900625,
+                "audio": {
+                  "key": "68f04c3b3ff6962f89ba4d316ec866cb307117290d0942fabc1d98207aba5319",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "6685b0bc16d56ff16dd79fc5",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.900625
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "洗濯物を畳むのは、食後に回せます。",
+                "communicative_function": "作業順序の提案",
+                "topic": "洗濯物を片付ける時期",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 2.9431875,
+                "audio": {
+                  "key": "9c44104f50689bed84385af7652348d65192844688446952c199d3c3ef165213",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "17507be5d203df2ae4ba7596",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.9431875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、洗濯物は明日でもいいかな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたいという希望に合わせ、洗濯物の片付けを翌日に変更する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "はい、もう乾いているので、畳むのは明日に回せます。",
+                "communicative_function": "予定変更への回答",
+                "topic": "洗濯物を片付ける時期",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 3.7170625,
+                "audio": {
+                  "key": "b34a8a70127283957a5bee4ca18fc21843242ade217fbe215ebf9373ff170353",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "21dca20abdd5cf53d6784d4e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.7170625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "今夜使う分だけ取り出しておけば、食後はそのまま休めます。",
+                "communicative_function": "変更に伴う具体的な助言",
+                "topic": "今夜必要な洗濯物への対応",
+                "discourse_group": "dg5",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.16825,
+                "audio": {
+                  "key": "a595d9d1e37113d9581dc8132bb721158976e2be5fd7ce3ccd715b2c2c1d9415",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "8e50ca85d5dc65b1bdece025",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.16825
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家にある食材で作れる、調理の手間が少ない具体的な献立を自発的に提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食は、家にある卵と冷凍ほうれん草で、包丁を使わない卵丼にしませんか？",
+                "communicative_function": "調理負担を減らす具体的な献立の提案",
+                "topic": "家にある食材で作る卵丼",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.5985,
+                "audio": {
+                  "key": "655551ed93fcc0642286989b70888755ff6c1c91c7c6fac5853a1f3930ed7845",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4db5f12135c943819bdc5401",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.5985
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。夕食を先に進めたいんだ。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "提案した卵丼について、調理器具を増やさず作れる簡単な方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "フライパンに水とめんつゆ、冷凍ほうれん草を入れて、煮立ったら溶き卵を加えます。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.28575,
+                "audio": {
+                  "key": "ece31e510587fbe6d3cc89393f753254bb9304de299ed1a215320801b2c103c7",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4a6ce7cfe76330ef7dc3cec3",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.28575
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "卵にしっかり火が通ったら、ご飯にのせれば出来上がりです。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.4691875,
+                "audio": {
+                  "key": "3f30d936492db6d6f706910611a305e0c13333111d4edc095c0bb5ba47b5c0dc",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5ac6f4fc7487ddaf59bc793e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.4691875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、副菜も手間のかからないものがいいな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたい希望に応え、加熱も包丁も不要な副菜と準備方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "それなら、冷蔵庫の豆腐にしょうゆをかけるだけの冷ややっこが合います。",
+                "communicative_function": "手間の少ない副菜の提案",
+                "topic": "冷ややっこの追加",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.714625,
+                "audio": {
+                  "key": "da227d7a11f9929af4f446d3b800fb655d32259b032901361a924dbd24d9cfe3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d60fa063ed0b38086e4af96e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.714625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "パックからスプーンですくって器に盛れば、包丁とまな板を使わずに用意できます。",
+                "communicative_function": "調理と洗い物の手間を減らす方法の説明",
+                "topic": "冷ややっこの準備方法",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.6889375,
+                "audio": {
+                  "key": "0e593dfa7b03a65345d6e330ecef2823ee97f2ab412535c511c2681fa1572f56",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e2d74dee62fb05303f5a1ba6",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.6889375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T15:35:05"
+    },
+    {
+      "id": "revision_20261126_155355",
+      "user_request": "先ほどの内容よりもかなり良い感じ。自然だけど、一つ、かみ合わないのは、夕食の話をすでに進めているのに、夕食を先に進めたいんだ、というセリフは必要ないのでは？表情がもう少し柔らかくなるといい。声や話し方は問題ないが、顔が険しい。視線も合わない。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0,
+        1
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "先ほどの内容よりもかなり良い感じ。自然だけど、一つ、かみ合わないのは、夕食の話をすでに進めているのに、夕食を先に進めたいんだ、というセリフは必要ないのでは？表情がもう少し柔らかくなるといい。声や話し方は問題ないが、顔が険しい。視線も合わない。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "u1の「夕食を先に進めたいんだ。」を削除し、「お願い。」という自然な承諾を残す。夕食の相談は既に進んでいるため、順番や目的を説明し直す台詞は追加しない。変更はu1に限定し、ほかの台詞、6ターンの構成、既存のsentence分割を維持する。対話内容の追加指定はない。背景は家事で忙しい夕方であり、状況に適した具体的な手助けと、家にある材料で簡単に作れて労力を減らせる献立の提案という継続条件を維持する。家事の優先順位を尋ねたり、情報不足を埋める確認ラリーを追加したりしない。"
+          },
+          {
+            "element": "face",
+            "instruction": "r1・r2・r3の表情を、現在より少し柔らかく、険しく見えないものに調整する。各発話の内容に合う既存表情の種類・レベルを選び、強い笑顔を一律に付けるのではなく、自然で穏やかな表情にする。顔の特定部位は指定されていないため、まず表情の種類・レベルの選択で対応し、絶対軸値や新たなaxis_deltasは生成しない。声や話し方、台詞、既存の間は変更しない。",
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "motion",
+            "instruction": "視線が合わないという要望への対応は、音声方向への自動追従を利用する方針とする。現在のgaze_mode=auto、head_tracking=autoを維持し、自動追従を妨げる視線逸らしや首の固定指示は追加しない。相手を見るためのgaze、正面へ戻すhead_motion、正面固定、head_tracking=fixedは依頼しない。現在は視線・首動作コマンドがないため、新規動作だけで視線の一致が改善すると保証しない。うなづきなど無関係な動作も追加しない。"
+          },
+          {
+            "element": "timing",
+            "instruction": "u1の短縮と表情変更を反映し、表情の配置を既存のロボット音声に合わせる。ロボットの台詞・声質は変更しないため、既存音声長とr2の0.55秒、r3の0.6秒の間を維持する。各ロボット発話のresponse_timingはsilence_hold_sec=0.6、additional_delay_sec=0を維持し、発話末尾の間は追加しない。"
+          }
+        ],
+        "reason": "今回の修正は、u1の文脈上不要な説明の削除、ロボット全発話の表情の軟化、視線の自動追従方針の確認に限定する。過去の具体的で状況に適した手助け、利用者の労力を減らす献立提案という条件は矛盾しないため維持し、「もっと充実」を再適用して内容を増やさない。声と話し方は明示的に肯定されているため変更しない。視線は既に自動追従設定で、妨げる動作もないため、固定や不要な視線コマンドによる代替は行わない。場面の忙しさから新たな話速・短さ・演出の好みは推測しない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "忙しそうにしている雰囲気を読み取って、「手伝いをしようか」と声をかけてほしい。できれば、「何をしましょうか？」という質問よりも、具体的に「○○しましょうか？」といってくれるとうれしいと思う。ただし手伝いの内容が状況に適したものであれば。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          },
+          {
+            "history_index": 1,
+            "request": "手伝いの提案の内容をもっと充実させてほしい。夕食か洗濯かの順番は自分で決められるので、必要ない。\n家にあるもので簡単な献立を提案してくれるとか、私が料理をしている間に、キッチンのテーブルを片付けてくれるとか、こちらの労力を削減できるような内容がいい。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "u1"
+          ],
+          "summary": "u1の不要な説明だけを削除し、「お願い。」を残しました。具体的で労力を減らす献立提案、ほかの台詞、6ターン構成、既存のsentence分割と担当外の設定は維持しています。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "基本表情をneutral level 1から、微かに柔らかいAffiliativeSmile level 1へ変更しました。r1・r3の献立提案とr2の調理説明を、強い笑顔や不要な表情切り替えを加えず穏やかにつなぎます。台詞・声質・既存の間・音声・視線設定は維持しています。"
+        },
+        {
+          "element": "motion",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "動作担当として既存設定を確認し、plotは変更せず維持。視線は音声方向への自動追従に任せ、視線・首固定・うなづき等の動作は追加していない。視線の一致が改善することは保証しない。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "タイミングの変更はありません。短縮済みのu1、既存音声、r2の0.55秒・r3の0.6秒の文間、全ロボット発話の終了判定0.6秒・追加待ち0秒を維持しました。入力plotには個別の表情behaviorがないため、再配置対象はなく、担当外の表情の新設は行っていません。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "u1",
+          "field": "text",
+          "before": "お願い。夕食を先に進めたいんだ。",
+          "after": "お願い。",
+          "reason": "夕食の相談は既に進んでおり、順番や目的の説明し直しは不要なため削除。自然な承諾を残し、過去の継続条件である状況に適した具体的な手助けと、家にある材料で簡単に作れて労力を減らす献立提案は変更せず維持した。確認ラリーや新たな説明は追加していない。"
+        },
+        {
+          "path": "runtime_defaults.default_face",
+          "before": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1
+          },
+          "after": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1
+          },
+          "reason": "今回の「もう少し柔らかく」「顔が険しい」という明示的な要望に対応。明確な笑顔ではなく、無表情より微かに柔らかい表出を意図してlevel 1を選択した。r1_s1の献立提案、r2_s1・r2_s2の調理説明、r3_s1の副菜提案とr3_s2の準備方法説明は、いずれも控えめで穏やかな基本表情が適しているため、この表情を継続する。目的の切り替わりだけを理由に表情を変えず、同一表情の再送や復帰専用イベントは追加しない。smile_overlay、優先度、既存の保持設定は維持し、軸値やaxis_deltasは生成していない。"
+        },
+        {
+          "path": "turns",
+          "operation": "preserve",
+          "reason": "過去の継続条件である具体的で状況に適した手助けと、利用者の労力を減らす献立提案は維持し、内容の追加や強調の累積変更は行わない。u1の修正は受領時点で反映済みのため維持。声・話し方・全台詞・6ターン構成・音声参照・実測音声長・r2の0.55秒とr3の0.6秒の間・response_timingを変更していない。視線と首動作は担当外のため変更せず、gaze_mode=autoを維持した。request_history_refsとinteraction_contextも変更していない。"
+        },
+        {
+          "target": "runtime_defaults",
+          "action": "maintain",
+          "reason": "gaze_mode=autoを維持。head_trackingは未指定時の既定値autoが有効なため、追記せず自動追従を維持した。正面固定やhead_tracking=fixedは設定しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "action": "maintain",
+          "reason": "既存のbehaviorsは空で、自動追従を妨げる動作はない。相手を見るためのgaze、正面へ戻すhead_motion、視線逸らし、無関係なうなづきは追加しない。新規動作による視線一致の改善は保証しない。"
+        },
+        {
+          "target": "plot",
+          "action": "maintain",
+          "reason": "状況に適した具体的な手助けと調理負担を減らす献立提案という継続条件を維持し、過去の相対要望は再適用しない。担当外の台詞、表情、声質、音声参照、計測時間、間、6ターン構成、背景情報、履歴参照は変更しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "preserve",
+          "field": "response_timing",
+          "before": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0
+          },
+          "after": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0
+          },
+          "reason": "今回の明示指示に従い維持。u1の短縮は反映済みで、ロボット音声内の時刻には影響しない。発話末尾のpauseも追加しない。"
+        },
+        {
+          "target_ids": [
+            "r2_s1_audio_gap_r2_s2"
+          ],
+          "operation": "preserve",
+          "field": "duration_sec",
+          "before": 0.55,
+          "after": 0.55,
+          "reason": "r2_s1とr2_s2は、同じ話題・伝達目的・discourse_group=dg2内の境界。指定どおり間を維持し、r2_s2の開始は発話開始から6.83575秒、発話全体は11.3049375秒となる。"
+        },
+        {
+          "target_ids": [
+            "r3_s1_audio_gap_r3_s2"
+          ],
+          "operation": "preserve",
+          "field": "duration_sec",
+          "before": 0.6,
+          "after": 0.6,
+          "reason": "副菜の提案dg3から準備方法の説明dg4への切り替え境界。同一まとまり内のr2より少し長い既存の間を維持し、r3_s2の開始は発話開始から5.314625秒、発話全体は11.0035625秒となる。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "preserve",
+          "field": "behaviors",
+          "reason": "入力では全発話のbehaviorsが空で、表情担当が選択した個別の表情イベントは含まれていない。タイミング担当として表情の種類・レベルを新設せず、再配置なしとした。基本表情への復帰用イベントや末尾pauseも追加しない。"
+        },
+        {
+          "target_ids": [
+            "u1",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "preserve",
+          "field": "non_timing_settings",
+          "reason": "u1の「お願い。」、ロボットの台詞・声質・実測音声長・音声参照、6ターン構成を維持。過去の具体的な手助けと労力を減らす献立提案の条件はそのまま保持し、再適用による内容追加や速度変更は行わない。履歴参照、背景情報、自動追従設定も変更しない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家にある食材で作れる、調理の手間が少ない具体的な献立を自発的に提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食は、家にある卵と冷凍ほうれん草で、包丁を使わない卵丼にしませんか？",
+                "communicative_function": "調理負担を減らす具体的な献立の提案",
+                "topic": "家にある食材で作る卵丼",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.5985,
+                "audio": {
+                  "key": "655551ed93fcc0642286989b70888755ff6c1c91c7c6fac5853a1f3930ed7845",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4db5f12135c943819bdc5401",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.5985
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。夕食を先に進めたいんだ。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "提案した卵丼について、調理器具を増やさず作れる簡単な方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "フライパンに水とめんつゆ、冷凍ほうれん草を入れて、煮立ったら溶き卵を加えます。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.28575,
+                "audio": {
+                  "key": "ece31e510587fbe6d3cc89393f753254bb9304de299ed1a215320801b2c103c7",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4a6ce7cfe76330ef7dc3cec3",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.28575
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "卵にしっかり火が通ったら、ご飯にのせれば出来上がりです。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.4691875,
+                "audio": {
+                  "key": "3f30d936492db6d6f706910611a305e0c13333111d4edc095c0bb5ba47b5c0dc",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5ac6f4fc7487ddaf59bc793e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.4691875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、副菜も手間のかからないものがいいな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたい希望に応え、加熱も包丁も不要な副菜と準備方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "それなら、冷蔵庫の豆腐にしょうゆをかけるだけの冷ややっこが合います。",
+                "communicative_function": "手間の少ない副菜の提案",
+                "topic": "冷ややっこの追加",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.714625,
+                "audio": {
+                  "key": "da227d7a11f9929af4f446d3b800fb655d32259b032901361a924dbd24d9cfe3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d60fa063ed0b38086e4af96e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.714625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "パックからスプーンですくって器に盛れば、包丁とまな板を使わずに用意できます。",
+                "communicative_function": "調理と洗い物の手間を減らす方法の説明",
+                "topic": "冷ややっこの準備方法",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.6889375,
+                "audio": {
+                  "key": "0e593dfa7b03a65345d6e330ecef2823ee97f2ab412535c511c2681fa1572f56",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e2d74dee62fb05303f5a1ba6",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.6889375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1,
+          2
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家にある食材で作れる、調理の手間が少ない具体的な献立を自発的に提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食は、家にある卵と冷凍ほうれん草で、包丁を使わない卵丼にしませんか？",
+                "communicative_function": "調理負担を減らす具体的な献立の提案",
+                "topic": "家にある食材で作る卵丼",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.5985,
+                "audio": {
+                  "key": "655551ed93fcc0642286989b70888755ff6c1c91c7c6fac5853a1f3930ed7845",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4db5f12135c943819bdc5401",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.5985
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "提案した卵丼について、調理器具を増やさず作れる簡単な方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "フライパンに水とめんつゆ、冷凍ほうれん草を入れて、煮立ったら溶き卵を加えます。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.28575,
+                "audio": {
+                  "key": "ece31e510587fbe6d3cc89393f753254bb9304de299ed1a215320801b2c103c7",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4a6ce7cfe76330ef7dc3cec3",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.28575
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "卵にしっかり火が通ったら、ご飯にのせれば出来上がりです。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.4691875,
+                "audio": {
+                  "key": "3f30d936492db6d6f706910611a305e0c13333111d4edc095c0bb5ba47b5c0dc",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5ac6f4fc7487ddaf59bc793e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.4691875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、副菜も手間のかからないものがいいな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたい希望に応え、加熱も包丁も不要な副菜と準備方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "それなら、冷蔵庫の豆腐にしょうゆをかけるだけの冷ややっこが合います。",
+                "communicative_function": "手間の少ない副菜の提案",
+                "topic": "冷ややっこの追加",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.714625,
+                "audio": {
+                  "key": "da227d7a11f9929af4f446d3b800fb655d32259b032901361a924dbd24d9cfe3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d60fa063ed0b38086e4af96e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.714625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "パックからスプーンですくって器に盛れば、包丁とまな板を使わずに用意できます。",
+                "communicative_function": "調理と洗い物の手間を減らす方法の説明",
+                "topic": "冷ややっこの準備方法",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.6889375,
+                "audio": {
+                  "key": "0e593dfa7b03a65345d6e330ecef2823ee97f2ab412535c511c2681fa1572f56",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e2d74dee62fb05303f5a1ba6",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.6889375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T15:53:55"
+    },
+    {
+      "id": "revision_20261126_161707",
+      "user_request": "声や話し方良いが、もう少し温かみがあってもよいかと思った。あと表情はまだ違和感あり。険しい。\nこうしたらできる、だけでなくて、僕が作るから的なことを言って、役割分担をしてくれるとうれしい。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0,
+        1,
+        2
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "user_request": "声や話し方良いが、もう少し温かみがあってもよいかと思った。あと表情はまだ違和感あり。険しい。\nこうしたらできる、だけでなくて、僕が作るから的なことを言って、役割分担をしてくれるとうれしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "instruction": "既存の夕食準備の会話を基に、方法を教えるだけでなく、ロボット自身が役割を引き受けることが伝わる内容へ修正する。ロボットには手・腕がないため、実際に調理や片付けを行う約束ではなく、献立や手順を考える、調理の進行に合わせて案内するなど実行可能な担当を明示し、参加者の調理と自然に分担する。説明を足すだけでなく、既存の説明の一部を引き受けの表現に置き換え、負担軽減につなげる。卵と冷凍ほうれん草の卵丼、冷ややっこ、包丁を使わない方針は維持する。継続条件として、状況に適した具体的な手助け、家にあるもので簡単に作れる献立、参加者の労力削減を重視し、家事の順番を選ばせる質問や、既に夕食の話をしていることへの不要な言い直しは入れない。背景情報は変更せず、不足情報を尋ねるラリーも追加しない。基本の交互6ターンを維持し、参加者の台詞は整合に必要な範囲だけ変更する。伝達目的が引き受けから調理説明へ切り替わる場合は、意味のまとまりでsentenceを分ける。既存の問いかけの柔らかさに必要な文末の「？」は維持する。"
+          },
+          {
+            "element": "voice",
+            "instruction": "現在の声や話し方への肯定を尊重し、AITalkの選択話者、現在の話速、聞き取りやすさ、基本的な調子を維持する。その上で今回の要望に合わせ、冷たく聞こえない穏やかな抑揚や語尾により、温かみを少し加える。話速の一律低下や過剰な感情付与はしない。引き受けと具体的な手順説明を一様なトーンにせず、内容に応じて自然に調整する。過去の相対要望は再適用しない。"
+          },
+          {
+            "element": "face",
+            "instruction": "全ロボット発話について、険しく違和感があるという今回の指摘を踏まえ、提供された表情対応表から自然で柔らかい種類・レベルを選び直す。過去の『柔らかく』を重ねて強めるのではなく、現在の表情を出発点に険しさを解消する。常時強い笑顔にせず、引き受けと調理説明それぞれの言葉に合う表情にする。『任せて』など役割を引き受ける承諾箇所ではRewardSmile系ではなくWarmSmile level 2を用いる。特定部位の調整指定はないため、顔の絶対軸値や新たな軸差分は生成せず、種類・レベルの選択で対応する。",
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "timing",
+            "instruction": "言葉・声質の修正後、TTS生成で計測した実音声長に合わせ、表情と既存の間を再配置する。同じ手順説明のまとまりでは間に一貫性を持たせ、役割の引き受けから手順説明など伝達目的が切り替わる箇所は、分割されたsentence間に少し長い間を設ける。既存の0.55秒・0.6秒の文間の間は、対応する意味の区切りが残る限り維持し、無関係に延長しない。各ロボット発話のresponse_timingはsilence_hold_sec=0.6、additional_delay_sec=0を維持し、発話末尾の間は設定しない。視線は自動追従を維持し、相手を見るためのgazeや首の正面固定、不要な動作は追加しない。"
+          }
+        ],
+        "reason": "今回は、現在の声や話し方を大きく変えず温かみを加えること、険しい表情を改善すること、ロボットも役割を引き受ける会話へ変えることが対象のため、言葉・声・表情と、それらの変更に伴うタイミングを依頼する。具体的で状況に適した手助け、簡単な献立による労力削減、不要な家事順序の確認や言い直しを避ける条件は継続する。方法説明中心だった構成は今回の役割分担の要望に合わせて変更するが、既存の献立や場面は維持する。調理を引き受ける趣旨は、手・腕のないロボットが実行できる献立・手順・進行案内の担当として反映する。過去の柔らかさの相対変更は累積させず、視線が合うことは既存の自動追従に任せる。今回の要望分析による補足はない。",
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "家事で忙しい夕方",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "baseline_without_request": false,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "忙しそうにしている雰囲気を読み取って、「手伝いをしようか」と声をかけてほしい。できれば、「何をしましょうか？」という質問よりも、具体的に「○○しましょうか？」といってくれるとうれしいと思う。ただし手伝いの内容が状況に適したものであれば。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          },
+          {
+            "history_index": 1,
+            "request": "手伝いの提案の内容をもっと充実させてほしい。夕食か洗濯かの順番は自分で決められるので、必要ない。\n家にあるもので簡単な献立を提案してくれるとか、私が料理をしている間に、キッチンのテーブルを片付けてくれるとか、こちらの労力を削減できるような内容がいい。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          },
+          {
+            "history_index": 2,
+            "request": "先ほどの内容よりもかなり良い感じ。自然だけど、一つ、かみ合わないのは、夕食の話をすでに進めているのに、夕食を先に進めたいんだ、というセリフは必要ないのでは？表情がもう少し柔らかくなるといい。声や話し方は問題ないが、顔が険しい。視線も合わない。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "target_ids": [
+            "r2",
+            "r2_s1",
+            "r2_s2"
+          ],
+          "summary": "夕食準備の説明の一部を、ロボットが手順の組み立てと進行案内を引き受ける表現に置き換えました。参加者が調理し、ロボットが考える・案内する役割分担です。既存の献立、包丁を使わない方針、交互6ターン、参加者の台詞を維持しています。新しい場面の仮定は追加していません。",
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "voice",
+          "target_ids": [
+            "r1_s1",
+            "r2_s1",
+            "r2_s2",
+            "r3_s1",
+            "r3_s2"
+          ],
+          "summary": "選択中のAITalk話者、話速1.0、音量1.3と基本的な調子を維持し、sentence.voiceだけを調整した。参考表の「親しみ」を選択的に参照し、提案はjoyを0から0.2、引き受けは0.3、手順説明は0.15に変更。高さと抑揚は小幅に調整し、引き受けに温かさを持たせつつ、説明は穏やかで明瞭な調子にした。過去の相対要望は再適用せず、表情・言葉・間・背景情報は変更していない。"
+        },
+        {
+          "element": "face",
+          "target_ids": [
+            "runtime_defaults.default_face",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "summary": "険しさへの今回の指摘を受け、全ロボット発話の基本表情をAffiliativeSmile level 1から控えめなWarmSmile level 1へ選び直しました。献立提案と調理説明は穏やかな基本表情でつなぎ、「任せてください」の引き受け部分だけWarmSmile level 2を配置しました。過去の柔らかさの要望を累積適用せず、常時強い笑顔にはしていません。言葉・声質・音声参照・間・視線設定は維持しています。"
+        },
+        {
+          "element": "timing",
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r2_s1_audio_gap_r2_s2",
+            "r3_s1_audio_gap_r3_s2",
+            "r2_face_acceptance"
+          ],
+          "summary": "実測音声長と意味の区切りを確認した結果、現在のタイミングが今回の担当指示を満たしているため、数値の不要な変更は行わず維持した。引き受けから手順案内への0.55秒、副菜提案から準備説明への0.6秒の間、および承諾表現に対応する表情の配置を維持。全ロボット発話の終了判定0.6秒・追加待ち0秒、自動追従、末尾pauseなしも維持した。"
+        }
+      ],
+      "changes": [
+        {
+          "target_id": "r2_s1",
+          "description": "調理方法の説明を、手順を組み、調理の進み具合に合わせて案内する役割の引き受けに変更。",
+          "reason": "今回の役割分担の要望を優先し、方法を教えるだけの構成を修正した。手・腕を必要とする調理や片付けの実行は約束せず、継続条件である具体的な手助けと参加者の負担軽減を、手順を考える負担の引き受けとして反映した。"
+        },
+        {
+          "target_id": "r2_s2",
+          "description": "完成までの説明をまとめて伝える代わりに、最初の調理手順を案内する内容へ変更。引き受けとは別のsentence・discourse_groupにした。",
+          "reason": "進行に合わせて一つずつ案内する担当を明確にし、説明を足すだけの修正を避けた。卵を加える工程以降は実際の進行に合わせた後続案内に委ね、今回の会話に確認ラリーは追加していない。"
+        },
+        {
+          "target_id": "r2",
+          "description": "変更した2つのsentenceの旧audioとduration_secを除外。",
+          "reason": "旧テキストに対する音声参照と実測長を、新しい発話のものとして流用しないため。変更後の音声生成と計測が必要。変更していないsentenceの音声参照・実測長は維持した。"
+        },
+        {
+          "target_id": "plot",
+          "description": "献立、背景情報、履歴参照、6ターン構成、参加者の台詞、提案文末の「？」、声質、表情、動作、返答タイミング、既存の0.55秒・0.6秒のpauseを維持。",
+          "reason": "今回の言葉担当に必要な変更だけに限定した。家にあるもので簡単に作り、調理と洗い物の労力を減らす継続条件を保持し、家事順序を選ばせる質問や夕食の話への不要な言い直しは追加していない。伝達目的の切り替えに応じた間と表情の再配置は後続担当に委ねる。"
+        },
+        {
+          "target_ids": [
+            "r1_s1",
+            "r3_s1"
+          ],
+          "element": "sentence.voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.3,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.02,
+            "volume": 1.3,
+            "emphasis": 1.04,
+            "joy": 0.2,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "献立・副菜の提案としてトーンをそろえ、「親しみ」の参考target（pitch=1.05、emphasis=1.05、joy=0.4）を起点に控えめに調整。変化量はpitch +0.02、emphasis +0.04、joy +0.2とし、微小な感情差だけで済ませず、現在の話し方への肯定も尊重した。悲しさは求められていないため参考値を機械的に加算せず0を維持した。"
+        },
+        {
+          "target_ids": [
+            "r2_s1"
+          ],
+          "element": "sentence.voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.3,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.03,
+            "volume": 1.3,
+            "emphasis": 1.08,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "「任せてください」から進行案内を引き受けるまとまりは、「親しみ」を参照してpitch +0.03、emphasis +0.08、joy +0.3とした。引き受けが事務的に聞こえない温かさを狙い、後続の手順説明よりやや表情のある声にする。joyの参考target 0.4より抑え、速度・音量は変えず、過剰な高揚や感情付与を避けた。"
+        },
+        {
+          "target_ids": [
+            "r2_s2",
+            "r3_s2"
+          ],
+          "element": "sentence.voice",
+          "before": {
+            "rate": 1.0,
+            "pitch": 1.0,
+            "volume": 1.3,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "after": {
+            "rate": 1.0,
+            "pitch": 1.01,
+            "volume": 1.3,
+            "emphasis": 1.02,
+            "joy": 0.15,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "reason": "具体的な手順説明同士は連続性のある調子にし、「親しみ」の参考値からpitch +0.01、emphasis +0.02、joy +0.15を選択。引き受けと一様なトーンにせず、明瞭さを優先しながら無感情な説明との差をつける意図で調整した。感情値0.04程度の微差だけにはせず、実際の聞こえ方は試聴で確認する前提とする。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "element": "preservation",
+          "reason": "過去の『声や話し方は問題ない』と今回の肯定を継続し、話者、話速、音量、返答タイミング、文間の0.55秒・0.6秒を維持した。過去の柔らかさの要望を声へ重ねて適用せず、今回明示された温かみだけを調整した。担当外の表情、動作、台詞、意味ラベル、ターン構成、履歴参照、背景情報、音声参照と既存の計測値は変更していない。"
+        },
+        {
+          "target_id": "runtime_defaults.default_face",
+          "before": {
+            "emotion": "AffiliativeSmile",
+            "level": 1
+          },
+          "after": {
+            "emotion": "WarmSmile",
+            "level": 1
+          },
+          "reason": "過去の柔らかさの条件は維持しつつ、今回も険しいとの指摘があるため、強度を単純に加算せず基本プリセットを選び直した。r1の献立提案、r2の調理説明、r3の副菜提案と準備説明には控えめなWarmSmile level 1を用い、文ごとの不要な切り替えや常時の強い笑顔を避けた。新たな軸差分は生成していない。"
+        },
+        {
+          "target_id": "r2",
+          "behavior_id": "r2_face_acceptance",
+          "before": null,
+          "after": {
+            "emotion": "WarmSmile",
+            "level": 2,
+            "start_sec": 0,
+            "duration_sec": 3.4
+          },
+          "reason": "r2_s1の「任せてください。僕が手順を組んで」という引き受け部分に、指定されたWarmSmile level 2を追加した。語句時刻は0.0〜2.8秒の推定で、前倒し0秒、余韻0.6秒。実音声長7.9791875秒と既存pause 0.55秒を維持し、8.5291875秒からの調理説明までに段階的復帰の余地を残した。復帰専用イベント、RewardSmile系、追加笑顔は生成していない。"
+        },
+        {
+          "target_id": "r2_s1_audio_gap_r2_s2",
+          "operation": "maintain",
+          "before_sec": 0.55,
+          "after_sec": 0.55,
+          "reason": "r2_s1の役割の引き受け（dg2_support）からr2_s2の調理手順案内（dg2）へ伝達目的が切り替わる境界。既存の意味の区切りが残っているため維持する。実測7.9791875秒に明示pauseの0.55秒を加え、r2_s2は8.5291875秒から開始する。既定の音声間pause0.4秒は重ねて加算しない。"
+        },
+        {
+          "target_id": "r3_s1_audio_gap_r3_s2",
+          "operation": "maintain",
+          "before_sec": 0.6,
+          "after_sec": 0.6,
+          "reason": "r3_s1の副菜提案（dg3）からr3_s2の準備方法の説明（dg4）へ伝達目的が切り替わる境界。既存の区切りに対応する0.6秒を延長せず維持する。実測4.6250625秒に明示pauseを加え、r3_s2は5.2250625秒から開始する。同一手順説明内には追加のsentence境界がないため、新たな間は挿入しない。"
+        },
+        {
+          "target_id": "r2_face_acceptance",
+          "operation": "maintain",
+          "before": {
+            "start_sec": 0,
+            "duration_sec": 3.4
+          },
+          "after": {
+            "start_sec": 0,
+            "duration_sec": 3.4
+          },
+          "target_sentence_id": "r2_s1",
+          "target_phrase": "任せてください。僕が手順を組んで",
+          "estimated_phrase_start_sec": 0,
+          "estimated_phrase_end_sec": 2.8,
+          "anticipation_sec": 0,
+          "hold_after_phrase_sec": 0.6,
+          "reason": "実測7.9791875秒のr2_s1内にある承諾と役割引き受けに対応する配置を確認し維持する。語句時刻は未計測で上記区間は推定。冒頭のため前倒しは0秒とし、推定語句終了後0.6秒の余韻を確保する。保持終了3.4秒から次の調理説明開始8.5291875秒まで復帰の余地があるため、復帰用表情や末尾pauseを追加しない。表情の種類・レベル・軸差分は変更しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "maintain",
+          "before": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0
+          },
+          "after": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0
+          },
+          "reason": "今回の明示指示に従い、通常の発話終了判定と追加待ちを区別して既存値を維持する。過去の要望や場面の忙しさを理由に短縮・延長せず、発話末尾にもpauseを追加しない。"
+        },
+        {
+          "target_ids": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "operation": "maintain",
+          "reason": "過去の視線に関する要望は既存の自動追従で維持し、今回の指示どおり相手を見るためのgaze、首の正面固定、不要な動作は追加しない。言葉・声質・音声参照・実測duration_sec・6ターン構成・背景情報・履歴参照は担当外として変更しない。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "家事で忙しい夕方",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1,
+          2
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家にある食材で作れる、調理の手間が少ない具体的な献立を自発的に提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食は、家にある卵と冷凍ほうれん草で、包丁を使わない卵丼にしませんか？",
+                "communicative_function": "調理負担を減らす具体的な献立の提案",
+                "topic": "家にある食材で作る卵丼",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.5985,
+                "audio": {
+                  "key": "655551ed93fcc0642286989b70888755ff6c1c91c7c6fac5853a1f3930ed7845",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4db5f12135c943819bdc5401",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.5985
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "提案した卵丼について、調理器具を増やさず作れる簡単な方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "フライパンに水とめんつゆ、冷凍ほうれん草を入れて、煮立ったら溶き卵を加えます。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.28575,
+                "audio": {
+                  "key": "ece31e510587fbe6d3cc89393f753254bb9304de299ed1a215320801b2c103c7",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4a6ce7cfe76330ef7dc3cec3",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.28575
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "卵にしっかり火が通ったら、ご飯にのせれば出来上がりです。",
+                "communicative_function": "簡単な調理方法の説明",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.4691875,
+                "audio": {
+                  "key": "3f30d936492db6d6f706910611a305e0c13333111d4edc095c0bb5ba47b5c0dc",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "5ac6f4fc7487ddaf59bc793e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.4691875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、副菜も手間のかからないものがいいな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたい希望に応え、加熱も包丁も不要な副菜と準備方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "それなら、冷蔵庫の豆腐にしょうゆをかけるだけの冷ややっこが合います。",
+                "communicative_function": "手間の少ない副菜の提案",
+                "topic": "冷ややっこの追加",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.714625,
+                "audio": {
+                  "key": "da227d7a11f9929af4f446d3b800fb655d32259b032901361a924dbd24d9cfe3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d60fa063ed0b38086e4af96e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.714625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "パックからスプーンですくって器に盛れば、包丁とまな板を使わずに用意できます。",
+                "communicative_function": "調理と洗い物の手間を減らす方法の説明",
+                "topic": "冷ややっこの準備方法",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.6889375,
+                "audio": {
+                  "key": "0e593dfa7b03a65345d6e330ecef2823ee97f2ab412535c511c2681fa1572f56",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e2d74dee62fb05303f5a1ba6",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.6889375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "project": {
+          "participant_id": "user_yn",
+          "scene_id": "busy_housework",
+          "scene_label": "家事で忙しい夕方",
+          "created_at": "2026-11-26T15:00:07"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "r1",
+            "speaker": "robot",
+            "intention": "家にある食材で作れる、調理の手間が少ない具体的な献立を自発的に提案する",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "発話終了判定は既存の基準値を使用。忙しさを理由とした短縮や追加待ちは設定しない。"
+            },
+            "segments": [
+              {
+                "id": "r1_s1",
+                "type": "sentence",
+                "text": "夕食は、家にある卵と冷凍ほうれん草で、包丁を使わない卵丼にしませんか？",
+                "communicative_function": "調理負担を減らす具体的な献立の提案",
+                "topic": "家にある食材で作る卵丼",
+                "discourse_group": "dg1",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.02,
+                  "emphasis": 1.04,
+                  "joy": 0.2,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 6.5794375,
+                "audio": {
+                  "key": "85b9dd042ae7ebf8241253f202d68e15347b9cffbc6560c61027df2f5e63dcca",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "f2498d16d2892ec7238e81ba",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 6.5794375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u1",
+            "speaker": "user",
+            "text": "お願い。"
+          },
+          {
+            "id": "r2",
+            "speaker": "robot",
+            "intention": "参加者が調理を行い、ロボットは手順の組み立てと進行に合わせた案内を引き受け、最初の調理手順を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用。参加者の台詞が複数文であることによる延長はしない。"
+            },
+            "segments": [
+              {
+                "id": "r2_s1",
+                "type": "sentence",
+                "text": "任せてください。僕が手順を組んで、作るときに進み具合に合わせて一つずつお伝えしますね。",
+                "communicative_function": "調理手順の組み立てと進行案内の引き受け",
+                "topic": "夕食準備の役割分担",
+                "discourse_group": "dg2_support",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.03,
+                  "emphasis": 1.08,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 7.9791875,
+                "audio": {
+                  "key": "baa4434cda175edfc9c882ba6a3201bdf8b1e4800ec1a7736cf4a58d12fce143",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "4c4d182d3c2c22e2f90aa215",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 7.9791875
+                }
+              },
+              {
+                "id": "r2_s1_audio_gap_r2_s2",
+                "type": "pause",
+                "duration_sec": 0.55
+              },
+              {
+                "id": "r2_s2",
+                "type": "sentence",
+                "text": "卵丼は、まずフライパンに水とめんつゆ、冷凍ほうれん草を入れて煮立てるところから始めましょう。",
+                "communicative_function": "最初の調理手順の案内",
+                "topic": "卵丼の作り方",
+                "discourse_group": "dg2",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.01,
+                  "emphasis": 1.02,
+                  "joy": 0.15,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 8.1750625,
+                "audio": {
+                  "key": "8ae287a46564ef2f2f8ed394092b78d91451894887f8a413bfed645de66020ed",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "9d2bbe30128168c4046f15f0",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 8.1750625
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "r2_face_acceptance",
+                "type": "face",
+                "start_sec": 0,
+                "duration_sec": 3.4,
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 2,
+                  "priority": 5
+                },
+                "reason": "r2_s1の「任せてください。僕が手順を組んで」に合わせ、役割を引き受ける承諾をWarmSmile level 2で表す。対象語句の開始・終了は発話内0.0〜2.8秒と推定し、開始が発話冒頭のため前倒しは0秒、余韻は0.6秒とする。単語時刻は未計測で厳密な同期ではない。RewardSmile系や追加笑顔は使わず、保持後はシステムの段階的復帰に任せる。次の調理説明は8.5291875秒からなので、それまでに基本表情へ戻る余地を確保する。"
+              }
+            ]
+          },
+          {
+            "id": "u2",
+            "speaker": "user",
+            "text": "食後は休みたいから、副菜も手間のかからないものがいいな。"
+          },
+          {
+            "id": "r3",
+            "speaker": "robot",
+            "intention": "食後に休みたい希望に応え、加熱も包丁も不要な副菜と準備方法を伝える",
+            "response_timing": {
+              "silence_hold_sec": 0.6,
+              "additional_delay_sec": 0,
+              "reason": "既存の発話終了判定の基準値を使用し、場面だけを理由としたタイミング調整は行わない。"
+            },
+            "segments": [
+              {
+                "id": "r3_s1",
+                "type": "sentence",
+                "text": "それなら、冷蔵庫の豆腐にしょうゆをかけるだけの冷ややっこが合います。",
+                "communicative_function": "手間の少ない副菜の提案",
+                "topic": "冷ややっこの追加",
+                "discourse_group": "dg3",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.02,
+                  "emphasis": 1.04,
+                  "joy": 0.2,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 4.6250625,
+                "audio": {
+                  "key": "f9200f1584fba4c021c069c60e7c011c8db6118ef5008932a6af1b6df0eabb7a",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e4ba49d0cb4b2242bf6a0831",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.6250625
+                }
+              },
+              {
+                "id": "r3_s1_audio_gap_r3_s2",
+                "type": "pause",
+                "duration_sec": 0.6
+              },
+              {
+                "id": "r3_s2",
+                "type": "sentence",
+                "text": "パックからスプーンですくって器に盛れば、包丁とまな板を使わずに用意できます。",
+                "communicative_function": "調理と洗い物の手間を減らす方法の説明",
+                "topic": "冷ややっこの準備方法",
+                "discourse_group": "dg4",
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.01,
+                  "emphasis": 1.02,
+                  "joy": 0.15,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "duration_sec": 5.743625,
+                "audio": {
+                  "key": "adbd9b804ecfd0aadfa7e29564cba689bfbb1cceb32869d50754bde86cff5ee8",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "f1a0060d78b7435b1d32d70d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.743625
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "u3",
+            "speaker": "user",
+            "text": "それなら助かる。先にお米をセットしてくるね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-11-26T16:17:07"
+    }
+  ]
+}

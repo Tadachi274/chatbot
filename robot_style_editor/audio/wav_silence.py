@@ -112,7 +112,8 @@ def trim_silence_to_temp_wav(
     temp.close()
 
     with wave.open(str(temp_path), "wb") as out:
-        out.setparams(params)
+        # Streaming WAV headers may contain an unknown, oversized frame count.
+        out.setparams(params._replace(nframes=len(trimmed_frames) // frame_size))
         out.writeframes(trimmed_frames)
 
     return temp_path

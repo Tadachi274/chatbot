@@ -1,11 +1,315 @@
 {
   "scenario_title": "家事",
-  "utterances": [],
+  "utterances": [
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "お困りですか。",
+          "duration": 1.8,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 2.6,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "すみません、フードコートに行きたいんですけど、場所が分からなくて。",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "フードコートは1階と3階にありますが、どちらに行かれますか。",
+          "duration": 1.8,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 2.6,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "どっちの方がこの時間だと空いてますかね。",
+      "segments": [],
+      "duration": 0.0
+    },
+    {
+      "speaker": "staff",
+      "segments": [
+        {
+          "type": "sentence",
+          "text": "1階の方が空いてますが、あんまりお店は入ってないですね。",
+          "duration": 1.8,
+          "voice": {
+            "controls": {
+              "friendly": 1.0,
+              "reliable": 1.0,
+              "calm": 1.0,
+              "tension": 1.0,
+              "impatience": 1.0,
+              "sorry": 1.0,
+              "energetic": 1.0
+            },
+            "params": {
+              "volume": 1.3,
+              "rate": 1.0,
+              "pitch": 1.0,
+              "emphasis": 1.0,
+              "joy": 0.0,
+              "anger": 0.0,
+              "sadness": 0.0
+            }
+          }
+        },
+        {
+          "type": "pause",
+          "duration": 0.8
+        }
+      ],
+      "duration": 2.6,
+      "events": []
+    },
+    {
+      "speaker": "customer",
+      "text": "じゃあ3階にしようかな。ありがとうございます。",
+      "segments": [],
+      "duration": 0.0
+    }
+  ],
   "user_name": "あ",
   "scenario_id": "housework",
   "scenario_label": "家事",
   "conversation_type_id": "housework_main",
   "conversation_intent": "explanation",
   "active_scene_id": "housework_main",
-  "updated_at": "2026-06-25T18:59:18"
+  "updated_at": "2026-07-01T20:29:15",
+  "scenes": {
+    "housework_main": {
+      "scenario_title": "家事",
+      "conversation_type_id": "housework_main",
+      "conversation_intent": "explanation",
+      "default_face_label": "ニュートラル",
+      "default_face": {
+        "id": "emotion_neutral",
+        "label": "ニュートラル",
+        "groups": [],
+        "axes": {},
+        "command": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime": 3000,
+          "text": "/emotion neutral 1 5 3000"
+        },
+        "smile_overlay": {
+          "enabled": false,
+          "level": 3,
+          "priority": 3,
+          "keeptime": 3000
+        }
+      },
+      "utterances": [
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "お困りですか。",
+              "duration": 1.8,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 2.6,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "すみません、フードコートに行きたいんですけど、場所が分からなくて。",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "フードコートは1階と3階にありますが、どちらに行かれますか。",
+              "duration": 1.8,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 2.6,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "どっちの方がこの時間だと空いてますかね。",
+          "segments": [],
+          "duration": 0.0
+        },
+        {
+          "speaker": "staff",
+          "segments": [
+            {
+              "type": "sentence",
+              "text": "1階の方が空いてますが、あんまりお店は入ってないですね。",
+              "duration": 1.8,
+              "voice": {
+                "controls": {
+                  "friendly": 1.0,
+                  "reliable": 1.0,
+                  "calm": 1.0,
+                  "tension": 1.0,
+                  "impatience": 1.0,
+                  "sorry": 1.0,
+                  "energetic": 1.0
+                },
+                "params": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                }
+              }
+            },
+            {
+              "type": "pause",
+              "duration": 0.8
+            }
+          ],
+          "duration": 2.6,
+          "events": []
+        },
+        {
+          "speaker": "customer",
+          "text": "じゃあ3階にしようかな。ありがとうございます。",
+          "segments": [],
+          "duration": 0.0
+        }
+      ]
+    }
+  },
+  "default_face_label": "ニュートラル",
+  "default_face": {
+    "id": "emotion_neutral",
+    "label": "ニュートラル",
+    "groups": [],
+    "axes": {},
+    "command": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime": 3000,
+      "text": "/emotion neutral 1 5 3000"
+    },
+    "smile_overlay": {
+      "enabled": false,
+      "level": 3,
+      "priority": 3,
+      "keeptime": 3000
+    }
+  }
 }

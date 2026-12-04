@@ -1,0 +1,499 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "staying_up",
+    "scene_label": "夜ふかし注意",
+    "created_at": "2026-12-03T19:12:16"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "user",
+      "text": "最近ずっと夜更かししてて、体調も崩れてきたんだ。本気でやめたいんだけど、今夜も映画の続きが気になって。"
+    },
+    {
+      "id": "turn_002",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "2034d751-fd32-4292-a1c6-bb6d5be78955",
+          "type": "sentence",
+          "text": "それなら、今夜はここで終わりです。体調を崩しているのに見続けるのは、もうやめてください。",
+          "duration_sec": 7.5300625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.94,
+            "pitch": 0.92,
+            "emphasis": 1.5,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "視聴終了の判断と制止",
+          "topic": "今夜の視聴終了",
+          "discourse_group": "turn_002_group_1",
+          "audio": {
+            "key": "089b95689957cbdb694c67ab49c58782a35e163a1dfea9b958aef2704e7225ab",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f7bb66f29e4d4b257d1c4cd8",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 7.5300625
+          }
+        },
+        {
+          "id": "2034d751-fd32-4292-a1c6-bb6d5be78955_audio_gap_9f3faf6e-288d-47cc-99ca-5d0d61690129",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "9f3faf6e-288d-47cc-99ca-5d0d61690129",
+          "type": "sentence",
+          "text": "普段の寝る時間も過ぎていますし、明日の朝には予定もあります。",
+          "duration_sec": 4.4275,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.96,
+            "pitch": 0.94,
+            "emphasis": 1.25,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "就寝を促す理由の説明",
+          "topic": "就寝時刻と翌朝の予定",
+          "discourse_group": "turn_002_group_2",
+          "audio": {
+            "key": "0b0009a891c4c0e595ebd0e7e4b7cb9b6075d9979526d56fd368cbb3be55886d",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "b7ede369e195a604f1a1dd3f",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.4275
+          }
+        },
+        {
+          "id": "9f3faf6e-288d-47cc-99ca-5d0d61690129_audio_gap_41c2f99a-0f1a-402e-a434-797d03b65c33",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "41c2f99a-0f1a-402e-a434-797d03b65c33",
+          "type": "sentence",
+          "text": "今すぐテレビを消して、寝る支度をしてください。",
+          "duration_sec": 3.474375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.94,
+            "pitch": 0.92,
+            "emphasis": 1.5,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "具体的な行動指示",
+          "topic": "就寝準備",
+          "discourse_group": "turn_002_group_3",
+          "audio": {
+            "key": "317400aecfa205f724e05da30acdb8ed230af637ca3675d87bc9ac7eef0f7ce7",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "429196862e065995023c2603",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.474375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "acknowledgment",
+          "reason": "turn_001の終了確定後、体調悪化と本気でやめたいという訴えを受け止める。夜更かしへの同意ではなく、応答開始時には重ねない。",
+          "id": "4700dac0-bd23-421b-ab0b-0f64bd93959f"
+        }
+      ]
+    },
+    {
+      "id": "turn_003",
+      "speaker": "user",
+      "text": "まだ眠くないし、楽しくて区切れないんだよね。いつも「あと少し」で遅くなる。どうしたら止められるかな。"
+    },
+    {
+      "id": "turn_004",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "a7120d14-1003-467c-8ffc-6ed92523fb5c",
+          "type": "sentence",
+          "text": "続きが気になるんですね。",
+          "duration_sec": 1.5955,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.98,
+            "pitch": 0.95,
+            "emphasis": 1.1,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "気持ちの受け止め",
+          "topic": "映画の続きへの関心",
+          "discourse_group": "turn_004_group_1",
+          "audio": {
+            "key": "50a2dc068545a631db934ea6c484d3fb6e848fafa976211892eb5cdf44b5b7a6",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "ca9148fe153168706edd2c2e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.5955
+          }
+        },
+        {
+          "id": "5693c96e-007e-41b2-b586-300300107563",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "62378651-1b32-47ed-b4b2-703d78df9353",
+          "type": "sentence",
+          "text": "でも、眠くないことを理由に延ばしていては、同じことの繰り返しです。",
+          "duration_sec": 5.194375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.94,
+            "pitch": 0.92,
+            "emphasis": 1.5,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "先延ばしへの注意",
+          "topic": "夜更かしの反復",
+          "discourse_group": "turn_004_group_2",
+          "audio": {
+            "key": "5d099c74518eb8d9636856c987695aaf6b65426fc3c109134bad6bd34b87ea3f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "0e60be87f835a12586c373e5",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.194375
+          }
+        },
+        {
+          "id": "56af74a6-01c7-4d72-a2c7-703f9e891e48",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "6287f50a-5683-4e98-89b5-d3dbc903b433",
+          "type": "sentence",
+          "text": "明日からは就寝30分前に終了のアラームを鳴らし、途中でも切ってください。",
+          "duration_sec": 6.8649375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.95,
+            "pitch": 0.93,
+            "emphasis": 1.4,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "終了時刻を守る方法の指示",
+          "topic": "アラームによる視聴終了",
+          "discourse_group": "turn_004_group_3",
+          "audio": {
+            "key": "32b127073901e26fbeb4aaee4c60551a278d7d738ac931bbb1fed85600d4264a",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "0517812a6a332db7cd4614c3",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 6.8649375
+          }
+        },
+        {
+          "id": "bdbe1524-ea4c-4402-b2b7-c8617ded62e8",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "139d93bc-2cce-4f68-9033-575542660ca6",
+          "type": "sentence",
+          "text": "自動再生はオフにして、スマホも寝室の外で充電しましょう。",
+          "duration_sec": 5.9041875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.95,
+            "pitch": 0.93,
+            "emphasis": 1.4,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "視聴継続を防ぐ環境設定の提案",
+          "topic": "視聴再開の防止",
+          "discourse_group": "turn_004_group_4",
+          "audio": {
+            "key": "98fe6b84ea4cb106fcc63f224202ff9b7b347065c6682972352b0963539beef7",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "1360e172884b896e863f4adb",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.9041875
+          }
+        },
+        {
+          "id": "be0a46ea-88df-4f68-a9bb-aa6320817758",
+          "type": "pause",
+          "duration_sec": 0.25
+        },
+        {
+          "id": "342dd832-6bcb-4fa2-812a-67dea35cc47e",
+          "type": "sentence",
+          "text": "布団で続きを見るのもなしです。",
+          "duration_sec": 1.9839375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.95,
+            "pitch": 0.93,
+            "emphasis": 1.4,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "寝床での視聴禁止",
+          "topic": "視聴再開の防止",
+          "discourse_group": "turn_004_group_4",
+          "audio": {
+            "key": "30d2bd132aae326ec189cc5f79bd10243c6b6fffdb978cc5623a3445e5d8d911",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "e756145dbaaf23fe2778176f",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.9839375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "response_onset",
+          "reason": "冒頭の「続きが気になるんですね」に合わせ、映画の続きが気になる気持ちの受容を示す。視聴継続への賛成ではない。",
+          "id": "36e73c78-4934-4c29-9922-f0a894a2f96d"
+        }
+      ]
+    },
+    {
+      "id": "turn_005",
+      "speaker": "user",
+      "text": "うん、終わる時間を先に決めておくよ。スマホはここに置いて、歯を磨いてくる。テレビを消してもらえる？"
+    },
+    {
+      "id": "turn_006",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "15cd05af-fa1d-4c69-9258-e7829bb8f5f2",
+          "type": "sentence",
+          "text": "はい、テレビは私が消します。",
+          "duration_sec": 2.0633125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.98,
+            "pitch": 0.95,
+            "emphasis": 1.1,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "依頼の受諾",
+          "topic": "テレビの電源操作",
+          "discourse_group": "turn_006_group_1",
+          "audio": {
+            "key": "7800c4e5871bd5a49bfdd4c23a02945900ca9529d6bd8d447288d7a24544a210",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "96adcc64cbe0169d2cd8c3bc",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.0633125
+          }
+        },
+        {
+          "id": "15cd05af-fa1d-4c69-9258-e7829bb8f5f2_audio_gap_4b118acd-24be-429f-ac18-8dfd5b0fa152",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "4b118acd-24be-429f-ac18-8dfd5b0fa152",
+          "type": "sentence",
+          "text": "歯磨きが済んだら、そのまま寝床に入ってください。",
+          "duration_sec": 3.675625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.96,
+            "pitch": 0.94,
+            "emphasis": 1.3,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "就寝への行動指示",
+          "topic": "歯磨き後の就寝",
+          "discourse_group": "turn_006_group_2",
+          "audio": {
+            "key": "3ad0fb56793e2e5fc5d7311727ffb60b80af0c6f9a7ff1f6a5cd966af13238c9",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "d7fd12c53fe2c31995c56b0e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.675625
+          }
+        },
+        {
+          "id": "4b118acd-24be-429f-ac18-8dfd5b0fa152_audio_gap_81115a13-9026-47a5-809f-4d841b276f97",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "81115a13-9026-47a5-809f-4d841b276f97",
+          "type": "sentence",
+          "text": "今夜はもう画面を開かず、体を休めることを優先してくださいね。",
+          "duration_sec": 5.3865625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.96,
+            "pitch": 0.94,
+            "emphasis": 1.3,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "視聴再開を避け休息を優先する念押し",
+          "topic": "今夜の休息",
+          "discourse_group": "turn_006_group_3",
+          "audio": {
+            "key": "c14014fdcb5fa51817c198affdf686f68355580a3ac64209e20bed53f31e6ec8",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "79c55bef3e6588300fd8a367",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.3865625
+          }
+        },
+        {
+          "id": "81115a13-9026-47a5-809f-4d841b276f97_audio_gap_9978bdb9-2c9a-4058-84f6-564b1ab77804",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "9978bdb9-2c9a-4058-84f6-564b1ab77804",
+          "type": "sentence",
+          "text": "おやすみなさい。",
+          "duration_sec": 0.9721875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.96,
+            "pitch": 0.95,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "就寝の挨拶",
+          "topic": "会話の終了",
+          "discourse_group": "turn_006_group_4",
+          "audio": {
+            "key": "c14d10fd111a2215c227d61a095aa4a18640fa855af4523778c5b2a1af9561ce",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "4fde2da166be8b0eccb50e4c",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.9721875
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "response_onset",
+          "reason": "冒頭の「はい」に合わせ、テレビを消してほしいという依頼への承諾を示す。ユーザー発話終了直後には別のうなづきを重ねない。",
+          "id": "293ac49b-f5e3-411f-a320-4b6bb2155a38"
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-03T19:14:57"
+}

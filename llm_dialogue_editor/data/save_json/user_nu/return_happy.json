@@ -1,0 +1,222 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0,
+    1,
+    2
+  ],
+  "project": {
+    "participant_id": "user_nu",
+    "scene_id": "return_happy",
+    "scene_label": "楽しい気分で帰宅",
+    "created_at": "2026-11-26T13:10:44"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "t1",
+      "speaker": "robot",
+      "intention": "帰宅した参加者を迎える",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0,
+        "reason": "既存の終了判定基準を使用し、追加の待ち時間は設けない。"
+      },
+      "segments": [
+        {
+          "id": "s1",
+          "type": "sentence",
+          "text": "おかえり。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.06,
+            "emphasis": 1.16,
+            "joy": 0.5,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "帰宅の挨拶",
+          "topic": "帰宅",
+          "discourse_group": "dg1",
+          "duration_sec": 0.5580625,
+          "audio": {
+            "key": "f87957021877c4209830219d0be49007e4d5b06edd5d479e9383b287ffb02188",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "606f5d530831725534b9063e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.5580625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "f1",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 0.45,
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5
+          },
+          "reason": "s1「おかえり」の帰宅挨拶に添える既存の微かな柔らかさを維持する。提供済みTTSの実測長0.5580625秒に照合し、語句区間はターン開始から0.00〜0.40秒と推定。前倒し0.00秒、余韻0.05秒として既存の0.00〜0.45秒を維持する。冒頭語句のため負時刻への前倒しは行わず、末尾0.1080625秒を自動復帰の余地として残す。単語時刻は未計測で、厳密な同期を保証しない。"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "speaker": "user",
+      "text": "ただいま！楽しかった！"
+    },
+    {
+      "id": "t3",
+      "speaker": "robot",
+      "intention": "楽しかった出来事の続きを知りたい気持ちを伝える",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0.45,
+        "reason": "返答が早いという要望に対応し、通常の発話終了判定0.6秒は維持したまま、判定後に0.45秒待ってから「何々？」と返す。相手の言葉を受け止める余裕を追加待ちで設け、複数文の文間許容はmulti_sentence_user_turnに任せる。"
+      },
+      "segments": [
+        {
+          "id": "s2",
+          "type": "sentence",
+          "text": "何々？",
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.12,
+            "emphasis": 1.35,
+            "joy": 0.75,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "関心を示して続きを促す問いかけ",
+          "topic": "外出中の楽しい出来事",
+          "discourse_group": "dg2",
+          "duration_sec": 0.6205625,
+          "audio": {
+            "key": "80d4f8af973d6d0f1c7399e9ea8ebf8cb82fb9b9072df1dd3e3476687ce09b8c",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "0b13eebcb7c8ddf0863ed38b",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.6205625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "f2",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 0.49,
+          "face": {
+            "type": "emotion",
+            "emotion": "PositiveSurprise",
+            "level": 1,
+            "priority": 5
+          },
+          "reason": "s2「何々？」への前向きな関心を表す既存の表情種類・レベルを維持する。提供済みTTSの実測長0.6205625秒に合わせ、対象語句区間をターン開始から0.00〜0.44秒と推定。前倒し0.00秒、余韻0.05秒で0.00〜0.49秒に配置する。冒頭語句のため開始は0秒とし、末尾0.1305625秒を自動復帰の余地として残す。返答前の追加待ちはターン開始前に適用されるため、behaviorの開始には加算しない。単語時刻は未計測で、厳密な同期を保証しない。"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "speaker": "user",
+      "text": "友達とカフェでラテの泡ひげに大笑い！写真も撮ったよ。"
+    },
+    {
+      "id": "t5",
+      "speaker": "robot",
+      "intention": "友達と大笑いした楽しさを受け止め、写真の話につなげる",
+      "response_timing": {
+        "silence_hold_sec": 0.6,
+        "additional_delay_sec": 0.55,
+        "reason": "返答が早いという要望に対応し、通常の発話終了判定0.6秒は維持し、判定後に0.55秒の追加待ちを設ける。出来事と写真の話を受け止めてから応答する余裕とし、続きを促すt3より0.10秒長くする。参加者の複数文の文間許容はmulti_sentence_user_turnで扱い、その目的でsilence_hold_secを延ばさない。"
+      },
+      "segments": [
+        {
+          "id": "s3",
+          "type": "sentence",
+          "text": "友達と大笑いできて、楽しかったね！その写真、見返すたびにまた笑っちゃいそうだね。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.08,
+            "emphasis": 1.24,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "具体的な出来事に即した楽しさの受け止め",
+          "topic": "友達と大笑いした楽しさと写真",
+          "discourse_group": "dg3",
+          "duration_sec": 7.259625,
+          "audio": {
+            "key": "66d49f5e5990ad7195f1d21264681446fa3716a6e7ee69d1e637dbc8f612763b",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "9f8dfaa19377e6c88178d836",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 7.259625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "f3",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 6.85,
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5
+          },
+          "reason": "s3「友達と大笑いできて、楽しかったね！」から「その写真、見返すたびにまた笑っちゃいそう」まで、dg3の一つのまとまりとして楽しさを共有する既存のAffiliativeSmile level 2を維持する。言葉と声質で受け止める意図が十分に示されているため、笑顔の増強や途中の表情切り替えは行わない。現在のTTS実測長7.259625秒に合わせ、対象語句全体の区間をターン開始から0.00〜6.65秒と推定し、前倒し0.00秒、余韻0.20秒で0.00〜6.85秒に配置する。冒頭語句のため負時刻への前倒しは行わない。旧音声長に基づく保持時間3.19秒を更新し、後半の写真への応答にも自然に笑顔をつなげる。発話末尾まで0.409625秒を自動復帰の余地として残し、復帰イベントや末尾pauseは追加しない。単語時刻は未計測であり、語句区間は推定で、厳密な同期を保証しない。"
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "speaker": "user",
+      "text": "うん、最高の一枚！"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-11-26T13:41:29"
+}

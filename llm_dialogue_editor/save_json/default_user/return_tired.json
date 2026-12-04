@@ -1,0 +1,336 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    1,
+    2,
+    3
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "return_tired",
+    "scene_label": "疲れて帰宅",
+    "created_at": "2026-11-17T15:35:02"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_r1",
+      "speaker": "robot",
+      "intention": "帰宅したユーザーを温かく迎え、一日の疲れを労う",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": "通常の発話終了判定と基準の追加待ちを用い、帰宅時の出迎えを不必要に遅らせない。"
+      },
+      "segments": [
+        {
+          "id": "sent_r1_1",
+          "type": "sentence",
+          "text": "おかえりなさい。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.98,
+            "pitch": 1.04,
+            "emphasis": 1.05,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "greeting",
+          "topic": "帰宅",
+          "discourse_group": "dg_r1_greeting",
+          "duration_sec": 0.942875,
+          "audio": {
+            "key": "6ffd8d3567865663cc30f68ed019bc735929a43eee5a0fead16f9e4c584a0961",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "ef381b3ef1191256edbd4b4e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.942875
+          }
+        },
+        {
+          "id": "sent_r1_1_audio_gap_sent_r1_2",
+          "type": "pause",
+          "duration_sec": 0.45
+        },
+        {
+          "id": "sent_r1_2",
+          "type": "sentence",
+          "text": "今日も一日、本当にお疲れさまでした。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.95,
+            "pitch": 1.01,
+            "emphasis": 1.08,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "acknowledgement",
+          "topic": "一日の疲れ",
+          "discourse_group": "dg_r1_acknowledgement",
+          "duration_sec": 3.6648125,
+          "audio": {
+            "key": "ad3096b27622ffad1706d018d76fda1b93a2f5299a56003da8c0ffc82d32066f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "b09906ac36e34a0653ee6ef6",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.6648125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r1_warm_welcome",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 1.15,
+          "reason": "sent_r1_1の「おかえりなさい」の推定区間0.00〜0.94秒に合わせる。発話開始と同時に表出し、推定終了後約0.21秒の余韻を持たせる。語句時刻はsentence全体の実測長に基づく推定であり、厳密な単語同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "priority": 5
+          }
+        },
+        {
+          "id": "face_r1_gentle_acknowledgement",
+          "type": "face",
+          "start_sec": 1.2,
+          "duration_sec": 3.96,
+          "reason": "sent_r1_2の「今日も一日、本当にお疲れさまでした」の推定区間1.39〜5.06秒に合わせる。約0.19秒前倒しし、推定終了後約0.10秒の余韻を確保する。更新後の0.45秒pauseと実測音声長を反映しており、語句時刻は推定である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u1",
+      "speaker": "user",
+      "text": "ただいま。今日は会社で10時間働いたから、もうくたくただよ。それに、お腹も空いた。"
+    },
+    {
+      "id": "turn_r2",
+      "speaker": "robot",
+      "intention": "長時間勤務による疲れを受け止め、空腹に配慮した夕食を提案する",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.25,
+        "reason": "複数文のユーザー発話内の間は専用機構に任せ、通常の終了判定は延長しない。疲労の訴えを受け止めてから返すため、基準より0.05秒だけ追加待ちを長くする。"
+      },
+      "segments": [
+        {
+          "id": "sent_r2_1",
+          "type": "sentence",
+          "text": "会社で10時間も働いたのですね。本当にお疲れさまでした。",
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.92,
+            "pitch": 0.95,
+            "emphasis": 1.08,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "acknowledgement",
+          "topic": "長時間勤務による身体的な疲れ",
+          "discourse_group": "dg_r2_acknowledgement",
+          "duration_sec": 5.229625,
+          "audio": {
+            "key": "1936fae2737fad98736eac57e00ac23e12d2ecb380968e1ceaa32b39d0f009c1",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "bafcf11ae3cdaa17858be7df",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.229625
+          }
+        },
+        {
+          "id": "sent_r2_1_audio_gap_sent_r2_2",
+          "type": "pause",
+          "duration_sec": 0.75
+        },
+        {
+          "id": "sent_r2_2",
+          "type": "sentence",
+          "text": "お腹も空いているなら、着替えたあと、すぐ食べられるものにしましょうね。",
+          "voice": {
+            "volume": 1.28,
+            "rate": 0.96,
+            "pitch": 0.98,
+            "emphasis": 1.02,
+            "joy": 0.15,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "suggestion",
+          "topic": "着替え後の夕食",
+          "discourse_group": "dg_r2_next_actions",
+          "duration_sec": 5.0796875,
+          "audio": {
+            "key": "5994f0d308cdf259262f80b7f3a08f2bf5d7b64405228d2c6db1c01b6a03eb30",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "5bab4a54ed1c1bb56601cef5",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.0796875
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r2_subtle_empathy",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 5.48,
+          "reason": "sent_r2_1の長時間勤務への応答の推定区間0.00〜5.23秒に合わせる。開始時から表出し、推定終了後約0.25秒の余韻を持たせる。sentence全体の実測長を基準にしており、個々の語句の時刻は推定である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 1,
+            "priority": 5
+          }
+        },
+        {
+          "id": "face_r2_food_support",
+          "type": "face",
+          "start_sec": 5.7,
+          "duration_sec": 5.51,
+          "reason": "sent_r2_2の「お腹も空いているなら」から始まる夕食提案の推定区間5.98〜11.06秒に合わせる。疲労への応答から食事へ移る0.75秒pauseを含めて再計算し、約0.28秒前倒し、推定終了後約0.15秒の余韻を設ける。語句時刻は推定で厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "Hope",
+            "level": 1,
+            "priority": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u2",
+      "speaker": "user",
+      "text": "ありがとう。家に着いたら、少しほっとしたよ。先に着替えてくるね。"
+    },
+    {
+      "id": "turn_r3",
+      "speaker": "robot",
+      "intention": "落ち着いた様子を受け止め、空腹に配慮した夕食と沸いているお風呂を穏やかに案内する",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.4,
+        "reason": "相手が「少しほっとした」と示した発話の終了を確認した後、基準より0.20秒長い自然な間を取ってから、落ち着いた応答を始める。複数文の文間判定は専用機構に任せる。"
+      },
+      "segments": [
+        {
+          "id": "sent_r3_1",
+          "type": "sentence",
+          "text": "少しほっとできたようで、よかったです。夕食は、すぐ食べられる温かいうどんにしましょう。それと、お風呂はもう沸いていますよ。食事の前でもあとでも、ゆっくり温まってくださいね。",
+          "voice": {
+            "volume": 1.2,
+            "rate": 0.9,
+            "pitch": 0.94,
+            "emphasis": 0.78,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "communicative_function": "supportive_guidance",
+          "topic": "夕食と入浴の過ごし方",
+          "discourse_group": "dg_r3_evening_care",
+          "duration_sec": 16.714625,
+          "audio": {
+            "key": "c24301cb578fc071254e3f27c1fc0bd6b32bb782951973d99cba9212c3c40830",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "9bf996989bfa23c0deb1422a",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 16.714625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_r3_relief_response",
+          "type": "face",
+          "start_sec": 0.0,
+          "duration_sec": 3.75,
+          "reason": "sent_r3_1冒頭の「少しほっとできたようで、よかったです」の推定区間0.00〜3.55秒に合わせる。発話開始から表出し、推定終了後約0.20秒の余韻を持たせる。語句別時刻は未計測のため推定である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "Releaf",
+            "level": 1,
+            "priority": 5
+          }
+        },
+        {
+          "id": "face_r3_meal_guidance",
+          "type": "face",
+          "start_sec": 3.75,
+          "duration_sec": 4.8,
+          "reason": "sent_r3_1内の夕食案内「夕食は、すぐ食べられる温かいうどんにしましょう」の推定区間3.90〜8.35秒に合わせる。約0.15秒前倒しし、推定終了後約0.20秒保持してから入浴案内の表情へ切り替える。語句時刻は実測音声全体からの推定である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "Hope",
+            "level": 1,
+            "priority": 5
+          }
+        },
+        {
+          "id": "face_r3_gentle_bath_notice",
+          "type": "face",
+          "start_sec": 8.55,
+          "duration_sec": 7.9,
+          "reason": "sent_r3_1内の「それと、お風呂はもう沸いていますよ」から続く穏やかな入浴案内の推定区間8.85〜16.25秒に合わせる。対象表現より約0.30秒前倒しし、案内終了後約0.20秒の余韻を確保する。相手が落ち着いたことへの応答と夕食案内より後に配置しており、語句時刻は未計測のため厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 1,
+            "priority": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn_u3",
+      "speaker": "user",
+      "text": "ありがとう。じゃあ、先にうどんを食べてから、お風呂で温まるよ。"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-11-26T14:50:48"
+}

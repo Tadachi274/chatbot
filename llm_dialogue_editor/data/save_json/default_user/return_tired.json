@@ -1,0 +1,143 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    5,
+    6,
+    7
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "return_tired",
+    "scene_label": "疲れて帰宅",
+    "created_at": "2026-11-27T21:11:35"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_006",
+      "speaker": "user",
+      "text": "まだなんだ。お腹がすいたから、しっかり食べたいな。あと、少し休んでからお風呂に入りたい。"
+    },
+    {
+      "id": "turn_007",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "9c0cd125-e7b4-4cf6-9ddd-7cb251e02b2d",
+          "type": "sentence",
+          "text": "それなら、豚肉と玉ねぎのしょうが焼きをたっぷり作るね。ご飯も多めによそって、作っておいたスープも温めるよ。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "67051b2f-0c53-49d8-a378-9d810c92ac45"
+          ],
+          "communicative_function": "食事準備の申し出",
+          "topic": "夕食の内容と量",
+          "discourse_group": "食事の支援"
+        },
+        {
+          "id": "9c0cd125-e7b4-4cf6-9ddd-7cb251e02b2d_audio_gap_7d1a552b-890f-4ac9-8abe-11b61a029b02",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "7d1a552b-890f-4ac9-8abe-11b61a029b02",
+          "type": "sentence",
+          "text": "お風呂の用意もしておくから、",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "7d1a552b-890f-4ac9-8abe-11b61a029b02"
+          ],
+          "communicative_function": "入浴準備の申し出",
+          "topic": "入浴の準備",
+          "discourse_group": "入浴の支援"
+        },
+        {
+          "id": "7d1a552b-890f-4ac9-8abe-11b61a029b02_audio_gap_2011d3dd-bf5e-4943-9dfd-cdd1b244dcd9",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "2011d3dd-bf5e-4943-9dfd-cdd1b244dcd9",
+          "type": "sentence",
+          "text": "今はゆっくり座っていてね。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "2011d3dd-bf5e-4943-9dfd-cdd1b244dcd9"
+          ],
+          "communicative_function": "休息の促し",
+          "topic": "帰宅後の休息",
+          "discourse_group": "休息への配慮"
+        }
+      ],
+      "behaviors": []
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "research_audio": {
+    "skipped": true,
+    "timing_provisional": true
+  },
+  "updated_at": "2026-12-03T17:08:23"
+}

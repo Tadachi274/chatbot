@@ -15,6 +15,7 @@ COLORS = {
     "muted": "#8a95a5",
     "accent": "#1d73b7",
     "accent_active": "#155a92",
+    "comparison_changed": "#a12630",
     "staff": "#0ea5e9",
     "staff_soft": "#e8f6fd",
     "customer": "#16a34a",
@@ -37,6 +38,8 @@ FONTS = {
     "small": ("Yu Gothic UI", 10),
     "input": ("Yu Gothic UI", 12),
     "button": ("Yu Gothic UI", 10, "bold"),
+    "performance_customer": ("Yu Gothic UI", 20),
+    "performance_customer_current": ("Yu Gothic UI", 28, "bold"),
 }
 
 SPACING = {

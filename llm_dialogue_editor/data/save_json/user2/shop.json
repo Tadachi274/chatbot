@@ -1,0 +1,651 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "project": {
+    "participant_id": "user2",
+    "scene_id": "shop",
+    "scene_label": "対話場面",
+    "created_at": "2026-10-15T17:41:28"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.4
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "robot_turn_1",
+      "speaker": "robot",
+      "intention": "希望する服屋を確認する",
+      "response_timing": {
+        "silence_hold_sec": 0.7,
+        "additional_delay_sec": 0.35,
+        "reason": "高齢の参加者が発話をまとめる途中で終了判定しないよう、無音継続を0.7秒確認し、その後も0.35秒待ってから応答する。質問後に参加者が答える時間はロボット発話末尾のpauseではなく、次の応答時の発話終了判定と追加待ちで確保する。"
+      },
+      "segments": [
+        {
+          "id": "sentence_1_1",
+          "type": "sentence",
+          "text": "こんにちは。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.9,
+            "pitch": 0.97,
+            "emphasis": 1.08,
+            "joy": 0.12,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 0.77225,
+          "audio": {
+            "key": "860f5f845216d4f47949814e63f6ab75722e26f0a65c54739134f0edc5a94d2f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "9f1c4ca9ccb2d82c06a466f2",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.77225
+          }
+        },
+        {
+          "id": "sentence_1_1_audio_gap_sentence_1_2",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "sentence_1_2",
+          "type": "sentence",
+          "text": "服屋をお探しですね。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.88,
+            "pitch": 0.96,
+            "emphasis": 1.1,
+            "joy": 0.08,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 1.5134375,
+          "audio": {
+            "key": "0b896ecbfd1a02d29b6859c8d58b1a17abde35314543a1f02ad494ac5f499036",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "2dad0f164ee098980a8e98bb",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.5134375
+          }
+        },
+        {
+          "id": "sentence_1_2_audio_gap_sentence_1_3",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "sentence_1_3",
+          "type": "sentence",
+          "text": "お店の名前か、お探しの服の種類を教えていただけますか。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.88,
+            "pitch": 0.96,
+            "emphasis": 1.1,
+            "joy": 0.06,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 4.790875,
+          "audio": {
+            "key": "0e8b1429536f81b7a998d96b17c1fb138411b579a912bb5031c79c23edcbb5e5",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "2279089020786dccb55c8631",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.790875
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_turn_1_welcome",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 8.1765625,
+          "reason": "対象はsentence_1_1の「こんにちは」とsentence_1_3の「教えていただけますか」。実測音声と既存pauseから、挨拶は約0.00〜0.77秒、質問は約3.09〜7.88秒と見積もった。挨拶の約0.20秒前からの表出を意図するが開始時刻を0秒に丸め、質問終了後も約0.30秒穏やかな微笑みを保つ。語句単位の時刻は未計測のため推定であり、厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "nod_robot_turn_1_greeting",
+          "type": "nod",
+          "start_sec": 0,
+          "duration_sec": 0.8,
+          "reason": "対象はsentence_1_1の「こんにちは」で、語句区間は約0.00〜0.77秒と推定した。挨拶より約0.15秒前からの開始を意図するが発話開始前には配置できないため0秒に丸め、小さなnodを挨拶中に開始する。単語単位の時刻は未計測であり、nodの実動作時間と回数はstrength対応設定に従う。",
+          "strength": "small"
+        }
+      ]
+    },
+    {
+      "id": "user_turn_1",
+      "speaker": "user",
+      "text": "婦人服を見たいのですが、お店の名前は分かりません。"
+    },
+    {
+      "id": "robot_turn_2",
+      "speaker": "robot",
+      "intention": "婦人服店を提案し、道順を案内してよいか確認する",
+      "response_timing": {
+        "silence_hold_sec": 0.7,
+        "additional_delay_sec": 0.35,
+        "reason": "高齢の参加者が希望を言い終えるまで待てるよう、マイク音量がしきい値を下回った状態を0.7秒確認し、発話終了判定後にも0.35秒の追加待ちを設ける。短い相づちや文中の間を発話終了と誤認して応答を重ねないための設定である。"
+      },
+      "segments": [
+        {
+          "id": "sentence_2_1",
+          "type": "sentence",
+          "text": "婦人服でしたら、二階の「婦人服さくら」が近くて分かりやすいです。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.87,
+            "pitch": 0.96,
+            "emphasis": 1.12,
+            "joy": 0.1,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 5.3259375,
+          "audio": {
+            "key": "2439e8c01900aded6ed709465f426e5255274cb4697448583546ceff3a952b2c",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "2baa16c450d107e084589fa1",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 5.3259375
+          }
+        },
+        {
+          "id": "sentence_2_1_audio_gap_sentence_2_2",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "sentence_2_2",
+          "type": "sentence",
+          "text": "それでは、そちらまでの道順をご案内してもよろしいですか。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.87,
+            "pitch": 0.97,
+            "emphasis": 1.11,
+            "joy": 0.1,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 4.634375,
+          "audio": {
+            "key": "b6187403dd7334268dd3da9371cb93502e65202a157035948f76530840eaa7cc",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f094ad5413f3ce6760e066e7",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.634375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_turn_2_reassuring_confirmation",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 10.6603125,
+          "reason": "対象はsentence_2_1の店舗提案とsentence_2_2の案内確認。実測音声長と0.40秒のpauseから、発話区間は約0.00〜10.36秒である。開始時から表出し、確認文の終了後も約0.30秒保つよう、終了時刻を実音声長に合わせて再配置した。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "nod_robot_turn_2_understanding",
+          "type": "nod",
+          "start_sec": 0,
+          "duration_sec": 0.8,
+          "reason": "対象はsentence_2_1冒頭の「婦人服でしたら」で、語句区間は約0.00〜1.10秒と推定した。理解を示すnodを語句より約0.15秒前から開始する意図だが、発話開始前になるため0秒に丸めた。sentence_2_1の実測音声長は5.3259375秒である。単語単位の時刻は未計測であり厳密な同期ではない。nodの実動作時間と回数はstrength対応設定に従う。",
+          "strength": "small"
+        }
+      ]
+    },
+    {
+      "id": "user_turn_2",
+      "speaker": "user",
+      "text": "はい、そこへお願いします。中央案内所の前にいます。"
+    },
+    {
+      "id": "robot_turn_3",
+      "speaker": "robot",
+      "intention": "赤いエレベーターで二階へ行くところまで案内し、理解を確認する",
+      "response_timing": {
+        "silence_hold_sec": 0.7,
+        "additional_delay_sec": 0.35,
+        "reason": "高齢の参加者が案内先への了承と現在地を最後まで伝えられるよう、0.7秒の無音継続で発話終了を判定し、その後0.35秒待ってから道順説明を始める。参加者の文中の間に割り込まず、落ち着いて聞き始められる間合いを確保する。"
+      },
+      "segments": [
+        {
+          "id": "sentence_3_1",
+          "type": "sentence",
+          "text": "では、中央案内所を背にして、右へお進みください。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.85,
+            "pitch": 0.95,
+            "emphasis": 1.16,
+            "joy": 0.04,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 4.851875,
+          "audio": {
+            "key": "3eab0ab2458b5f4e26e501238bc649c70b2b48307bc196cf20fcd51a63d682a1",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f57d4bd655c3523987a785ca",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.851875
+          }
+        },
+        {
+          "id": "sentence_3_1_audio_gap_sentence_3_2",
+          "type": "pause",
+          "duration_sec": 0.55
+        },
+        {
+          "id": "sentence_3_2",
+          "type": "sentence",
+          "text": "通路の先に、赤いエレベーターが見えます。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.85,
+            "pitch": 0.95,
+            "emphasis": 1.16,
+            "joy": 0.04,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 3.2545625,
+          "audio": {
+            "key": "3566ac04a4f8b4aa5efafa1cb430844540e4eec87969c8f6ab9a3889d7a4a2c9",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "59315e34168ebcf9382c9868",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.2545625
+          }
+        },
+        {
+          "id": "sentence_3_2_audio_gap_sentence_3_3",
+          "type": "pause",
+          "duration_sec": 0.55
+        },
+        {
+          "id": "sentence_3_3",
+          "type": "sentence",
+          "text": "そのエレベーターで、二階へ上がってください。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.85,
+            "pitch": 0.95,
+            "emphasis": 1.16,
+            "joy": 0.04,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 3.448375,
+          "audio": {
+            "key": "89fb6868cf8fd281be4a427cdfa51d9373f88f45d8c2c359a07a635d67f46170",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "e0b09e5572277854aed544ee",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.448375
+          }
+        },
+        {
+          "id": "sentence_3_3_audio_gap_sentence_3_7",
+          "type": "pause",
+          "duration_sec": 0.9
+        },
+        {
+          "id": "sentence_3_7",
+          "type": "sentence",
+          "text": "分かりにくいところはありませんか。",
+          "voice": {
+            "volume": 1.29,
+            "rate": 0.86,
+            "pitch": 0.97,
+            "emphasis": 1.1,
+            "joy": 0.12,
+            "anger": 0.0,
+            "sadness": 0.02
+          },
+          "duration_sec": 2.60175,
+          "audio": {
+            "key": "5923e8b085fa90dff6697c80ea1ab92b00cd1d9733aa005b610406e34e1d1ca6",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "509a4fe7c951e1452528276d",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.60175
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_turn_3_calm_directions",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 13.3048125,
+          "reason": "対象はsentence_3_1からsentence_3_3までの道順説明。実測音声長と0.55秒の通常案内pauseから、説明区間は約0.00〜12.65秒である。続く確認質問sentence_3_7は0.90秒の区切り後、約13.55秒に始まるため、その約0.25秒前となる13.30秒まで落ち着いたneutral表情を維持する。文の区間は実測音声長に基づくが、語句単位の位置は未計測である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_robot_turn_3_gentle_check",
+          "type": "face",
+          "start_sec": 13.3048125,
+          "duration_sec": 3.15175,
+          "reason": "対象はsentence_3_7の「分かりにくいところはありませんか」。先行する実測音声とpauseを含め、文の区間は約13.55〜16.16秒である。質問開始の約0.25秒前からAffiliativeSmileレベル2へ切り替え、終了後も約0.30秒保つ。理解確認への話題転換を0.90秒のpauseと表情切り替えで区別する。語句単位の時刻は未計測であり厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "nod_robot_turn_3_acknowledgement",
+          "type": "nod",
+          "start_sec": 0,
+          "duration_sec": 0.8,
+          "reason": "対象はsentence_3_1冒頭の「では」で、語句区間は約0.00〜0.35秒と推定した。了承を示すnodを約0.15秒前から開始する意図だが発話開始前になるため0秒に丸めた。単語単位の時刻は未計測であり、nodの実動作時間と回数はstrength対応設定に従う。",
+          "strength": "small"
+        },
+        {
+          "id": "head_robot_turn_3_indicate_first_right",
+          "type": "head_motion",
+          "start_sec": 2.7,
+          "duration_sec": 1.5,
+          "reason": "対象はsentence_3_1の「右へ」。語句区間は約3.00〜3.50秒と推定した。約0.30秒前から首を右へ向け、言い終わり後に約0.70秒の余韻を持たせる。sentence_3_1は発話冒頭から始まるため、後続pauseの変更による開始時刻の移動はない。単語単位の時刻は未計測のため推定であり、厳密な同期ではない。",
+          "purpose": "indicate_direction",
+          "axes": {
+            "35": 95
+          },
+          "velocity": 1500,
+          "priority": 3
+        },
+        {
+          "id": "head_robot_turn_3_indicate_upstairs",
+          "type": "head_motion",
+          "start_sec": 10.11,
+          "duration_sec": 2.3,
+          "reason": "対象はsentence_3_3の「二階へ上がって」。先行する実測音声と0.55秒のpauseを含め、sentence_3_3は約9.21秒に始まり、対象語句は約10.36〜11.91秒と推定した。約0.25秒前の10.11秒から首を上へ向け、言い終わり後に約0.50秒の余韻を持たせる。単語単位の時刻は未計測のため推定であり、厳密な同期ではない。",
+          "purpose": "indicate_direction",
+          "axes": {
+            "34": 158
+          },
+          "velocity": 1500,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "user_turn_3",
+      "speaker": "user",
+      "text": "はい、分かりました。赤いエレベーターで二階ですね。"
+    },
+    {
+      "id": "robot_turn_4",
+      "speaker": "robot",
+      "intention": "二階から婦人服さくらまでの道順を短い単位で案内し、聞き直してよいことを伝える",
+      "response_timing": {
+        "silence_hold_sec": 0.7,
+        "additional_delay_sec": 0.35,
+        "reason": "既存の待機方針を引き継ぎ、高齢の参加者による確認の発話が終わったことを0.7秒の無音継続で判定し、その後0.35秒待ってから二階以降の案内を続ける。参加者が確認内容を言い終える途中で割り込まないための設定であり、返答待ち用の末尾pauseは追加しない。"
+      },
+      "segments": [
+        {
+          "id": "sentence_3_4",
+          "type": "sentence",
+          "text": "二階で降りたら、左へ曲がります。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.84,
+            "pitch": 0.95,
+            "emphasis": 1.17,
+            "joy": 0.04,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 2.8170625,
+          "audio": {
+            "key": "a513a08bf3ba80fe6982234124a7c8e440db0ee06c3f57989774f0788ba37699",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "d6f9d9d8268e2d766bb6fbd9",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.8170625
+          }
+        },
+        {
+          "id": "sentence_3_4_audio_gap_sentence_3_5",
+          "type": "pause",
+          "duration_sec": 0.55
+        },
+        {
+          "id": "sentence_3_5",
+          "type": "sentence",
+          "text": "左へ曲がった先に、大きな書店が見えます。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.84,
+            "pitch": 0.95,
+            "emphasis": 1.17,
+            "joy": 0.04,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 3.7144375,
+          "audio": {
+            "key": "ee991e15ae1acaf8999e80b2574b3eb0ffbad8abda70bd38268f851425fdb615",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "541bb039e2e870a601b7bb36",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.7144375
+          }
+        },
+        {
+          "id": "sentence_3_5_audio_gap_sentence_3_6",
+          "type": "pause",
+          "duration_sec": 0.55
+        },
+        {
+          "id": "sentence_3_6",
+          "type": "sentence",
+          "text": "「婦人服さくら」は、その書店の手前、右側です。",
+          "voice": {
+            "volume": 1.3,
+            "rate": 0.84,
+            "pitch": 0.95,
+            "emphasis": 1.17,
+            "joy": 0.05,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "duration_sec": 4.430375,
+          "audio": {
+            "key": "ce12409c329091b121990b10762cd136486d545bae088d3fe1df9d2fc98c241e",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "ee062ae4760a2e0bd02d67ee",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.430375
+          }
+        },
+        {
+          "id": "sentence_3_6_audio_gap_sentence_4_1",
+          "type": "pause",
+          "duration_sec": 1.2
+        },
+        {
+          "id": "sentence_4_1",
+          "type": "sentence",
+          "text": "もし途中で分からなくなったり、忘れてしまったりしたら、何度でも聞いてくださいね。",
+          "voice": {
+            "volume": 1.27,
+            "rate": 0.82,
+            "pitch": 1.0,
+            "emphasis": 1.1,
+            "joy": 0.22,
+            "anger": 0.0,
+            "sadness": 0.03
+          },
+          "duration_sec": 7.3540625,
+          "audio": {
+            "key": "6d48a8c8adbc287224125739797e6e9e4a7b9945bfe95bfa2e04da495330bc19",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "48c2749d36123b4e10e906c3",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 7.3540625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "face_robot_turn_4_calm_directions",
+          "type": "face",
+          "start_sec": 0,
+          "duration_sec": 12.961875,
+          "reason": "対象はsentence_3_4からsentence_3_6までの道順説明。実測音声長と0.55秒の通常案内pauseから、sentence_3_4は約0.00〜2.82秒、sentence_3_5は約3.37〜7.08秒、sentence_3_6は約7.63〜12.06秒である。気遣いのsentence_4_1は1.20秒の話題転換pause後、約13.26秒に始まるため、その約0.30秒前となる12.96秒までneutral表情を維持する。各文の区間は実測音声長に基づくが、語句単位の時刻は未計測である。",
+          "face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "face_robot_turn_4_welcome_reasking",
+          "type": "face",
+          "start_sec": 12.961875,
+          "duration_sec": 7.9540625,
+          "reason": "対象はsentence_4_1の「もし途中で分からなくなったり、忘れてしまったりしたら、何度でも聞いてくださいね」。先行する実測音声とpauseを含め、この文は約13.26〜20.62秒である。文の開始約0.30秒前からAffiliativeSmileレベル3へ切り替え、終了後も約0.30秒保つ。道案内と気遣いの間に設けた1.20秒の明確なpause中に表情を切り替え、話題の変化を視覚的にも先行提示する。語句単位の時刻は未計測であり厳密な同期ではない。",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "priority": 5,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          }
+        },
+        {
+          "id": "head_robot_turn_4_indicate_left",
+          "type": "head_motion",
+          "start_sec": 1.2,
+          "duration_sec": 1.3,
+          "reason": "対象はsentence_3_4の「左へ」。sentence_3_4の実測区間は約0.00〜2.82秒で、対象語句は約1.45〜1.95秒と推定した。約0.25秒前の1.20秒から首を左へ向け、言い終わり後も約0.55秒保持する。sentence_3_4は発話冒頭から始まるため、後続pauseの変更による開始時刻の移動はない。単語単位の時刻は未計測のため推定であり、厳密な同期ではない。",
+          "purpose": "indicate_direction",
+          "axes": {
+            "35": 161
+          },
+          "velocity": 1500,
+          "priority": 3
+        },
+        {
+          "id": "head_robot_turn_4_indicate_shop_right",
+          "type": "head_motion",
+          "start_sec": 10.53,
+          "duration_sec": 1.83,
+          "reason": "対象はsentence_3_6の「右側です」。先行する実測音声と0.55秒のpauseを含め、sentence_3_6は約7.63〜12.06秒で、対象語句は約10.83〜12.06秒と推定した。約0.30秒前の10.53秒から首を右へ向け、言い終わり後も約0.30秒保持する。単語単位の時刻は未計測のため推定であり、厳密な同期ではない。",
+          "purpose": "indicate_direction",
+          "axes": {
+            "35": 95
+          },
+          "velocity": 1500,
+          "priority": 3
+        },
+        {
+          "id": "nod_robot_turn_4_welcome_reasking",
+          "type": "nod",
+          "start_sec": 18.03,
+          "duration_sec": 0.8,
+          "reason": "対象はsentence_4_1の「何度でも聞いてくださいね」。sentence_4_1は1.20秒の話題転換pause後、約13.26〜20.62秒に再配置され、対象語句は約18.28〜20.62秒と推定した。受容と安心を示す小さなnodを、語句の開始見積もりより約0.25秒前の18.03秒から開始する。nodは指定コマンドの時間と回数で実行されるため、語句終了後の余韻を作る目的でduration_secを延長していない。単語単位の時刻は未計測であり厳密な同期ではない。",
+          "strength": "small"
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "高齢者",
+    "state": "",
+    "situation": "大型ショッピングモール",
+    "task": "服屋への道案内",
+    "relationship": "パートナー"
+  },
+  "updated_at": "2026-10-21T12:09:57",
+  "request_history_refs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
