@@ -4,6 +4,7 @@ import copy
 from tkinter import messagebox
 
 from ..conversation_tool.tabs.robot_run_tab import RobotRunTab
+from ..conversation_tool import ui_style as ui
 from ..conversation_tool.config import face_axis_commands
 from ..conversation_tool.config import FACE_AXIS_VELOCITY
 from .config import GAZE_PRIORITY, NOD_BLINK_COMMAND, POST_ROBOT_SPEECH_LISTENING_DELAY_SEC
@@ -41,7 +42,8 @@ class DialogueRobotRunTab(RobotRunTab):
             return "performance_customer_current" if is_current else "performance_customer"
         return super().lyric_text_font(turn, is_current)
 
-    def __init__(self, *args, get_plot=None, on_audio_required=None, on_experience_start=None, **kwargs):
+    def __init__(self, *args, get_plot=None, on_audio_required=None, on_experience_start=None, on_survey=None, **kwargs):
+        self.on_survey = on_survey
         self.get_plot = get_plot
         self.on_audio_required = on_audio_required
         self.on_experience_start = on_experience_start
@@ -59,6 +61,13 @@ class DialogueRobotRunTab(RobotRunTab):
         self.acknowledgment_until = 0.0
         super().__init__(*args, **kwargs)
         self.bind("<Destroy>", self.on_listening_nod_destroy, add="+")
+
+    def build_run_header(self, parent):
+        header = ui.frame(parent, bg="main_card")
+        header.pack(fill="x")
+        if self.on_survey is not None:
+            ui.sub_button(header, text="体験アンケート", command=self.on_survey).pack(side="right", anchor="n")
+        ui.label(header, text="ロボットで試す", font="page_title", bg="main_card").pack(side="left", anchor="n")
 
     def end_listening_nods(self):
         session, self.listening_nods = self.listening_nods, None

@@ -26,3 +26,16 @@ def normalize_context(context):
 def context_display(context):
     context = normalize_context(context)
     return "\n".join(f"{label}: {context[key] or '未指定'}" for key, label in CONTEXT_FIELDS)
+
+
+class InteractionContextState:
+    """Retain saved background without exposing participant-facing edit fields."""
+
+    def __init__(self, context=None):
+        self.set_context(context)
+
+    def set_context(self, context):
+        self.context = normalize_context(context)
+
+    def get_context(self):
+        return dict(self.context)

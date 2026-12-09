@@ -30,9 +30,7 @@ from .ui_notification import UINotification
 from .robot_run_tab import DialogueRobotRunTab
 from .speaker import apply_tts_settings, speaker_description, openai_voice_choices
 from .optional_fields import normalize_optional_plot
-from .context_panel import InteractionContextPanel
-from .interaction_context import context_display
-from .face_adjustment import head_actuator_semantics
+from .interaction_context import context_display, InteractionContextState
 from .dialogue_history import history_restore_targets, make_restore_entry
 from .history_dialog import HistorySelectionDialog
 from .progress_updates import coalesce_progress_events
@@ -42,6 +40,9 @@ from .position_judgment import format_position as format_analysis
 from .position_tasks import format_role_instruction
 from .wrapping_label import bind_stable_wrapping
 from .history_progress import restored_progress_events
+from .timeline_details import timeline_items, hit_items, TimelineDetailsDialog
+from .methods import METHODS, METHOD_LABELS
+from .tts_preflight import check_nikola_connection, needs_nikola_connection
 from .requirements_transfer import transfer_source, summarize_requirements, fresh_transfer_plot, transfer_generation_context, attach_transfer_history
 from .requirements_dialog import RequirementsTransferDialog
 from .dialogue_brief import initial_brief, normalize_brief, context_with_brief
@@ -75,6 +76,8 @@ class LLMDialogueEditorApp(tk.Tk):
         self.scene_id_var = tk.StringVar(value=DEFAULT_SCENE_ID)
         self.scene_label_var = tk.StringVar(value=DEFAULT_SCENE_LABEL)
         self.project_id_var = tk.StringVar(value=DEFAULT_PROJECT_ID)
+        self.method_var = tk.StringVar(value="naive")
+        self.method_sessions = {}
         self.tts_playback_var = tk.StringVar(value=get_tts_playback_target())
         self.tts_engine_var = tk.StringVar(value=DEFAULT_TTS_ENGINE)
         self.mic_activity_var = tk.StringVar(value=get_default_mic_activity_mode())
@@ -85,6 +88,7 @@ class LLMDialogueEditorApp(tk.Tk):
 
         self.pipeline = DialoguePipeline(position_resolver=self.confirm_position_from_worker)
         self.store = self.current_store()
+        self.store.initialize_participant()
         try:
             self.plot = self.store.load_plot() or create_initial_plot(
                 self.participant_var.get(),
@@ -98,6 +102,7 @@ class LLMDialogueEditorApp(tk.Tk):
                 scene_id=self.scene_id_var.get(),
                 scene_label=self.scene_label_var.get(),
             )
+        self.plot["project"]["method"] = self.method_var.get()
         self.plot = self.repair_legacy_data(self.plot, save=True)
         if self.plot is None:
             self.destroy()
@@ -115,7 +120,7 @@ class LLMDialogueEditorApp(tk.Tk):
         self.generation_progress_frame = None
         self.generation_request_var = tk.StringVar(value="")
         self.generation_context_var = tk.StringVar(value="")
-        self.context_panel = None
+        self.context_panel = InteractionContextState(self.plot.get("interaction_context"))
         self.generation_queue = queue.SimpleQueue()
         self.generation_events = []
         self.last_history_entry = None
@@ -134,6 +139,13 @@ class LLMDialogueEditorApp(tk.Tk):
         self.generation_notification = UINotification(self, self.handle_generation_queue_event)
         self.apply_initial_runtime_choices()
         self.build_ui()
+        if not self.plot.get("turns"):
+            try:
+                shared = self.store.load_initial_request()
+                if shared is not None:
+                    self.request_text.insert("1.0", shared["request"])
+            except Exception as exc:
+                self.status_var.set(f"共通初期要望を読み込めません: {exc}")
 
     def initial_geometry(self):
         width = min(1600, self.winfo_screenwidth() - 70)
@@ -152,7 +164,100 @@ class LLMDialogueEditorApp(tk.Tk):
             participant_id=self.participant_var.get(),
             scene_id=self.scene_id_var.get(),
             project_id=self.project_id_var.get(),
+            method=self.method_var.get() if getattr(self, "method_var", None) is not None else None,
         )
+
+    def cache_method_session(self):
+        self.apply_current_tts_settings()
+        draft = self.request_text.get("1.0", "end-1c")
+        if not self.plot.get("turns") and draft.strip():
+            self.store.claim_initial_request(draft)
+        key = (self.store.participant_id, self.store.scene_id, self.store.method)
+        self.method_sessions[key] = {
+            "plot": copy.deepcopy(self.plot), "draft": draft,
+            "events": copy.deepcopy(self.generation_events), "experience": copy.deepcopy(self.latest_experience),
+            "last_history": copy.deepcopy(self.last_history_entry),
+        }
+
+    def workspace_busy(self):
+        return (self.is_generating or (self.run_tab is not None and self.run_tab.run_state in ("running", "preparing"))
+                or (self.survey_dialog is not None and self.survey_dialog.winfo_exists())
+                or any(dialog is not None and not dialog.closed for dialog in (
+                    getattr(self, "other_dialogue_dialog", None), getattr(self, "script_batch_dialog", None))))
+
+    def switch_method(self, method):
+        old = self.store.method
+        if method == old:
+            return
+        if self.workspace_busy():
+            self.method_var.set(old)
+            self.status_var.set("生成・実演を終了し、開いている補助画面を閉じてから方式を切り替えてください")
+            return
+        self.cache_method_session()
+        self.method_var.set(method)
+        if not self.activate_workspace():
+            self.method_var.set(old)
+
+    def open_participant_workspace(self):
+        if self.workspace_busy():
+            self.status_var.set("生成・実演・アンケートを終了してから参加者を変更してください")
+            return
+        self.cache_method_session()
+        self.activate_workspace()
+
+    def activate_workspace(self):
+        previous_store = self.store
+        try:
+            store = self.current_store()
+            store.initialize_participant()
+            key = (store.participant_id, store.scene_id, store.method)
+            cached = self.method_sessions.get(key)
+            history = store.load_history()
+            plot = copy.deepcopy(cached["plot"]) if cached else store.load_plot()
+            if plot is None:
+                plot = create_initial_plot(store.participant_id, store.scene_id, self.scene_label_var.get())
+                plot["project"]["method"] = store.method
+            self.store = store
+            repaired = self.repair_legacy_data(plot, save=False)
+            if repaired is None:
+                self.store = previous_store
+                return False
+            shared = store.load_initial_request() if not repaired.get("turns") else None
+            draft = cached["draft"] if cached else shared["request"] if shared else ""
+        except Exception as exc:
+            self.store = previous_store
+            messagebox.showerror("方式・参加者の読み込み", str(exc), parent=self)
+            return False
+        self.plot = repaired
+        self.participant_var.set(store.participant_id)
+        self.scene_id_var.set(store.scene_id)
+        self.scene_label_var.set(repaired["project"]["scene_label"])
+        self.context_panel.set_context(repaired.get("interaction_context"))
+        self.analysis_enabled_var.set(store.method != "naive")
+        self.restore_tts_selection()
+        self.request_text.delete("1.0", "end")
+        self.request_text.insert("1.0", draft)
+        self.latest_experience = copy.deepcopy(cached["experience"]) if cached else None
+        self.last_history_entry = copy.deepcopy(cached["last_history"]) if cached else None
+        self.generation_events = copy.deepcopy(cached["events"]) if cached else []
+        self.generation_request_var.set("")
+        if not cached:
+            from .history_progress import progress_record_for_snapshot
+            refs = repaired.get("request_history_refs", [])
+            if refs:
+                record = progress_record_for_snapshot(history, refs[-1], "after_snapshot")
+                self.generation_events = restored_progress_events(record, GENERATION_STEPS)
+                self.generation_request_var.set((record or {}).get("user_request", ""))
+        self.render_generation_progress()
+        self.refresh_request_history()
+        self.refresh_scene_picker()
+        self.render_plot_summary()
+        if self.run_tab is not None:
+            self.run_tab.cleanup_generated_wavs()
+            self.run_tab.show_overview(self.current_runtime_turns(), label=METHOD_LABELS[store.method])
+        self.notebook.select(0)
+        self.status_var.set(f"{store.participant_id} / {METHOD_LABELS[store.method]} / {self.scene_label_var.get()}")
+        return True
 
     def build_ui(self):
         root = ui.frame(self, bg="app_bg")
@@ -168,6 +273,15 @@ class LLMDialogueEditorApp(tk.Tk):
         ui.sub_button(header, text="台本のみ一括生成", command=self.open_script_batch).pack(side="right", padx=ui.SPACING["small_gap"])
         ui.action_button(header, text="実演へ", command=self.show_run_tab).pack(side="right", padx=(0, ui.SPACING["small_gap"]))
 
+        participant_row = ui.frame(main, bg="main_card")
+        participant_row.pack(fill="x", padx=ui.SPACING["page_x"], pady=(0, ui.SPACING["small_gap"]))
+        self.meta_entry(participant_row, "参加者", self.participant_var, width=20).pack(side="left")
+        ui.sub_button(participant_row, text="参加者を開く", command=self.open_participant_workspace).pack(side="left", padx=ui.SPACING["small_gap"])
+
+        for method, label in METHOD_LABELS.items():
+            ui.radio(participant_row, text=label, variable=self.method_var, value=method,
+                     command=lambda selected=method: self.switch_method(selected), bg="main_card").pack(
+                         side="left", padx=(0, ui.SPACING["small_gap"]))
         self.notebook = ttk.Notebook(main, style="Research.TNotebook")
         self.notebook.pack(fill="both", expand=True, padx=ui.SPACING["page_x"], pady=(0, ui.SPACING["gap"]))
 
@@ -183,9 +297,6 @@ class LLMDialogueEditorApp(tk.Tk):
         self.build_create_tab(create_tab)
         self.build_progress_tab(progress_tab)
         self.build_dialogue_tab(dialogue_tab)
-        survey_row = ui.frame(run_tab_container, bg="main_card")
-        survey_row.pack(fill="x", pady=(0, 6))
-        ui.sub_button(survey_row, text="体験アンケート", command=self.open_experience_survey).pack(side="right")
         self.run_tab = DialogueRobotRunTab(
             run_tab_container,
             get_turns=self.current_runtime_turns,
@@ -195,6 +306,7 @@ class LLMDialogueEditorApp(tk.Tk):
             get_plot=self.current_audio_plot,
             on_audio_required=self.request_audio_preparation,
             on_experience_start=self.record_experience_start,
+            on_survey=self.open_experience_survey,
         )
         self.run_tab.pack(fill="both", expand=True)
 
@@ -209,20 +321,49 @@ class LLMDialogueEditorApp(tk.Tk):
         if self.survey_dialog is not None and self.survey_dialog.winfo_exists():
             raise ValueError("開いているアンケートを保存するか閉じてから実演してください")
         project = plot["project"]
-        store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id)
+        store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id, method=getattr(self.store, "method", None))
         self.latest_experience = new_experience(plot, store.load_history(), store.project_id)
 
     def open_experience_survey(self):
+        if self.is_generating:
+            self.status_var.set("生成が終わってからアンケートを開いてください")
+            return
         if self.run_tab is not None and self.run_tab.run_state in ("running", "preparing"):
             messagebox.showinfo("体験アンケート", "実演を終了または停止してから回答してください")
-            return
-        if self.latest_experience is None:
-            messagebox.showinfo("体験アンケート", "先に会話を実演してください")
             return
         if self.survey_dialog is not None and self.survey_dialog.winfo_exists():
             self.survey_dialog.lift()
             return
-        self.survey_dialog = SurveyDialog(self, copy.deepcopy(self.latest_experience), self.run_tab.run_state)
+        if self.latest_experience is not None:
+            self.survey_dialog = SurveyDialog(self, copy.deepcopy(self.latest_experience), self.run_tab.run_state,
+                                              on_saved=self.on_experience_survey_saved)
+            return
+        try:
+            project = self.plot["project"]
+            store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id, method=getattr(self.store, "method", None))
+            preview = new_experience(self.plot, store.load_history(), store.project_id, researcher_preview=True)
+        except Exception as exc:
+            messagebox.showerror("アンケート確認", str(exc), parent=self)
+            return
+        self.survey_dialog = SurveyDialog(self, preview, "not_performed", on_saved=self.on_experience_survey_saved)
+
+    def on_experience_survey_saved(self, reason):
+        self.notebook.select(0)
+        existing = self.request_text.get("1.0", "end-1c")
+        replace = not existing.strip()
+        if existing.strip() and existing != reason:
+            choice = messagebox.askyesnocancel(
+                "次の要望への転記", "要望欄に入力があります。\nはい: 評価理由で置き換える\nいいえ: 末尾に追記する\nキャンセル: 現在の入力を残す", parent=self)
+            if choice is None:
+                self.request_text.focus_set()
+                return
+            replace = choice
+            if choice is False:
+                self.request_text.insert("end-1c", "\n\n" + reason)
+        if replace:
+            self.request_text.delete("1.0", "end")
+            self.request_text.insert("1.0", reason)
+        self.request_text.focus_set()
 
     def build_create_tab(self, parent):
         content = ui.scrollable_frame(parent, pady=(ui.SPACING["section_y"], 0))
@@ -253,9 +394,6 @@ class LLMDialogueEditorApp(tk.Tk):
         ui.sub_button(button_row, text="履歴から戻す", command=self.undo_dialogue).pack(side="left", padx=(ui.SPACING["small_gap"], 0))
         analysis_row = ui.frame(button_row, bg="card")
         analysis_row.pack(side="left", padx=(ui.SPACING["gap"], 0))
-        ui.label(analysis_row, text="立場判断", font="body_bold", bg="card").pack(side="left")
-        ui.radio(analysis_row, text="あり", variable=self.analysis_enabled_var, value=True).pack(side="left")
-        ui.radio(analysis_row, text="なし", variable=self.analysis_enabled_var, value=False).pack(side="left")
         ttk.Checkbutton(analysis_row, text="TTS生成を省略（研究者用）", variable=self.skip_tts_var).pack(side="left", padx=(ui.SPACING["small_gap"], 0))
         ui.label(request_card, text="参加者の要望", font="section_title", bg="card").pack(
             anchor="w", padx=ui.SPACING["card_x"], pady=(ui.SPACING["card_y"], ui.SPACING["small_gap"])
@@ -276,11 +414,6 @@ class LLMDialogueEditorApp(tk.Tk):
         self.request_history_frame.pack(fill="x", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["small_gap"]))
         self.refresh_request_history()
 
-        context_section = ui.bordered_frame(content, bg="card", border="border")
-        context_section.pack(fill="x", pady=(0, ui.SPACING["gap"]))
-        ui.label(context_section, text="Person × State × Situation × Task × Relationship", font="section_title", bg="card", wraplength=900, justify="left").pack(anchor="w", padx=ui.SPACING["card_x"], pady=(ui.SPACING["card_y"], 0))
-        self.context_panel = InteractionContextPanel(context_section)
-        self.context_panel.pack(fill="x", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["card_y"]))
 
     def refresh_request_history(self):
         for child in self.request_history_frame.winfo_children():
@@ -289,7 +422,7 @@ class LLMDialogueEditorApp(tk.Tk):
             project = self.plot["project"]
             if project["scene_id"] != self.scene_id_var.get() or project["participant_id"] != self.participant_var.get():
                 return
-            store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id)
+            store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id, method=getattr(self.store, "method", None))
             requests = displayed_requests(self.plot, store.load_history())
         except Exception as exc:
             ui.label(self.request_history_frame, text=f"要望履歴を読み込めません: {exc}",
@@ -590,7 +723,6 @@ class LLMDialogueEditorApp(tk.Tk):
         )
         row = ui.frame(parent, bg="card")
         row.pack(fill="x", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["card_y"]))
-        self.meta_entry(row, "参加者", self.participant_var, width=16).pack(side="left", padx=(0, ui.SPACING["gap"]))
         picker = ui.frame(row, bg="card")
         picker.pack(side="left", padx=(0, ui.SPACING["gap"]))
         ui.label(picker, text="シーン", font="small", bg="card", fg="muted").pack(anchor="w")
@@ -613,16 +745,15 @@ class LLMDialogueEditorApp(tk.Tk):
             self.custom_scene_row.pack_forget()
 
     def select_scene(self, _event=None):
-        if self.is_generating or (self.run_tab is not None and self.run_tab.run_state in ("running", "preparing")):
+        if self.workspace_busy():
             self.refresh_scene_picker()
             return
         key = self.scene_options.get(self.scene_choice.get(), DEFAULT_SCENE_ID)
         if key != self.scene_id_var.get():
+            self.cache_method_session()
             self.scene_id_var.set(key)
             self.scene_label_var.set(SCENES[key]["label"] if key in SCENES else DEFAULT_SCENE_LABEL)
-            self.context_panel.set_context(None)
-            self.request_text.delete("1.0", "end")
-            self.refresh_request_history()
+            self.activate_workspace()
             self.status_var.set(f"シーン: {self.scene_label_var.get()}")
         self.refresh_scene_picker()
 
@@ -695,10 +826,11 @@ class LLMDialogueEditorApp(tk.Tk):
                 else:
                     card = self.render_turn_card(table, index + 1, turn, highlights=highlights[col],
                                                  other=other, duration=duration,
+                                                 side="生成前" if col == 0 else "生成後",
                                                  status=("削除" if col == 0 else "追加") if other is None else "")
                 card.grid(row=row, column=col, sticky="nsew", padx=3, pady=(0, 6))
 
-    def render_turn_card(self, parent, index, turn, *, highlights=None, other=None, duration=None, status=""):
+    def render_turn_card(self, parent, index, turn, *, highlights=None, other=None, duration=None, status="", side="現在"):
         card = ui.bordered_frame(parent, bg="card", border="border")
         inner = ui.frame(card, bg="card")
         inner.pack(fill="x", padx=ui.SPACING["card_x"], pady=ui.SPACING["card_y"])
@@ -717,7 +849,7 @@ class LLMDialogueEditorApp(tk.Tk):
             timing = self.timing_values(turn)
             timing_changed = highlights is not None and (other is None or timing != self.timing_values(other))
             self.comparison_label(inner, f"終了判定 {timing[0]:.2f}s / 追加待ち {timing[1]:.2f}s", changed=timing_changed)
-            self.render_robot_timeline(inner, turn, duration=duration, highlights=highlights)
+            self.render_robot_timeline(inner, turn, duration=duration, highlights=highlights, side=side)
         return card
 
     def timing_values(self, turn):
@@ -733,7 +865,7 @@ class LLMDialogueEditorApp(tk.Tk):
             if segment.get("type") == "sentence"
         )
 
-    def render_robot_timeline(self, parent, turn, *, duration=None, highlights=None):
+    def render_robot_timeline(self, parent, turn, *, duration=None, highlights=None, side="現在"):
         timeline = ui.frame(parent, bg="card")
         timeline.pack(fill="x", pady=(ui.SPACING["small_gap"], 0))
 
@@ -761,6 +893,7 @@ class LLMDialogueEditorApp(tk.Tk):
             bd=0,
         )
         canvas.pack(fill="x", expand=True)
+        details = timeline_items(turn)
         def redraw(event):
             width = max(left + 24, event.width)
             scale = (width - left - 22) / duration
@@ -781,32 +914,15 @@ class LLMDialogueEditorApp(tk.Tk):
                 self.draw_behavior_lane(canvas, turn, kind, left, top + lane_h * index, scale, highlights.get("behaviors", ()))
 
         canvas.bind("<Configure>", redraw)
-        for index, behavior in enumerate(turn.get("behaviors", [])):
-            changed = index in highlights.get("behaviors", ())
-            if behavior.get("type") != "head_motion":
-                if changed or behavior.get("face_return") == "intermediate":
-                    start = float(behavior.get("start_sec", 0))
-                    end = start + float(behavior.get("duration_sec", 0))
-                    self.comparison_label(timeline, f"{start:.2f}〜{end:.2f}s: {self.behavior_label(behavior)}", changed=changed)
-                continue
-            start = float(behavior.get("start_sec", 0))
-            end = start + float(behavior.get("duration_sec", 0))
-            names = {axis: data["name"] for axis, data in head_actuator_semantics().items()}
-            axes = ", ".join(f"AU{axis}（{names.get(str(axis), '')}）={value}" for axis, value in (behavior.get("axes") or {}).items())
-            velocity, priority = behavior.get("velocity"), behavior.get("priority")
-            self.comparison_label(timeline, f"頭 {start:.2f}〜{end:.2f}s: {axes} / 速度 {velocity} / 優先度 {priority}", changed=changed)
-        for index in sorted(highlights.get("voice", ())):
-            segment = turn["segments"][index]
-            voice = segment["voice"]
-            labels = (("volume", "音量"), ("rate", "速さ"), ("pitch", "高さ"), ("emphasis", "抑揚"),
-                      ("joy", "喜び"), ("sadness", "悲しみ"), ("anger", "怒り"))
-            values = " / ".join(f"{label} {voice[key]:.2f}" for key, label in labels if key in voice)
-            self.comparison_label(timeline, f"声質「{segment.get('text', '')}」: {values}", changed=True)
-        for index in sorted(highlights.get("segments", ())):
-            segment = turn["segments"][index]
-            label = "間" if segment["type"] == "pause" else segment.get("text", "")
-            start = sum(float(item.get("duration_sec", 0.8)) for item in turn["segments"][:index])
-            self.comparison_label(timeline, f"{start:.2f}s {label}（{float(segment.get('duration_sec', 0.8)):.2f}s）", changed=True)
+
+        def inspect(event):
+            width = max(left + 24, canvas.winfo_width())
+            scale = (width - left - 22) / duration
+            selected = hit_items(details, canvas.canvasx(event.x), canvas.canvasy(event.y), scale, left, top, lane_h)
+            if selected:
+                TimelineDetailsDialog(self, selected, side)
+
+        canvas.bind("<Button-1>", inspect)
 
     def draw_segment_lane(self, canvas, turn, left, y, pixels_per_second=TIMELINE_PIXELS_PER_SECOND, highlighted=()):
         start = 0.0
@@ -954,11 +1070,14 @@ class LLMDialogueEditorApp(tk.Tk):
     def create_dialogue(self):
         if self.is_generating:
             return
-        request = self.request_text.get("1.0", "end").strip()
-        if not request and scene_preset(self.scene_id_var.get()) is not None:
+        request = self.request_text.get("1.0", "end-1c")
+        if not request.strip() and scene_preset(self.scene_id_var.get()) is not None:
             if not messagebox.askyesno("要望なしの基準会話", "参加者の要望を入れず、研究者用の基準会話を作成しますか？", parent=self):
                 return
         store = self.current_store()
+        if getattr(store, "method", None) in METHODS and store.plot_path != self.store.plot_path:
+            messagebox.showinfo("参加者の選択", "先に「参加者を開く」で保存先を切り替えてください", parent=self)
+            return
         if store.plot_path == self.store.plot_path and store.project_id == self.store.project_id:
             candidate = self.plot
         else:
@@ -971,6 +1090,14 @@ class LLMDialogueEditorApp(tk.Tk):
         if repaired is None:
             return
         self.plot = repaired
+        if getattr(store, "method", None) in METHODS and not repaired.get("turns"):
+            shared = store.load_initial_request()
+            if shared is not None and request != shared["request"]:
+                if not messagebox.askyesno("共通初期要望", "他方式と初期要望が異なります。保存済みの共通初期要望を使用しますか？", parent=self):
+                    return
+                request = shared["request"]
+                self.request_text.delete("1.0", "end")
+                self.request_text.insert("1.0", request)
         interaction_context = self.context_panel.get_context()
         self.apply_current_tts_settings()
         self.store = store
@@ -1044,7 +1171,7 @@ class LLMDialogueEditorApp(tk.Tk):
         try:
             store = self.current_store()
             project = self.plot["project"]
-            source_store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id)
+            source_store = DialogueProjectStore(project["participant_id"], project["scene_id"], self.store.project_id, method=getattr(self.store, "method", None))
             if store.plot_path != source_store.plot_path or store.project_id != self.store.project_id:
                 raise ValueError("表示中の対話と保存先が異なります。保存設定を戻すか、対象の対話を読み込んでください")
             source_plot = copy.deepcopy(self.plot)
@@ -1064,7 +1191,8 @@ class LLMDialogueEditorApp(tk.Tk):
             dialog.set_busy()
             threading.Thread(target=self.summarize_requirements_worker, args=(dialog.token, source, context), daemon=True).start()
 
-        dialog = RequirementsTransferDialog(self, project["scene_label"], self.analysis_enabled_var.get(), generate, retry, brief=brief_defaults)
+        dialog = RequirementsTransferDialog(self, project["scene_label"], self.analysis_enabled_var.get(), generate, retry,
+                                            brief=brief_defaults, method_label=METHOD_LABELS.get(getattr(store, "method", None)))
         self.other_dialogue_dialog = dialog
         retry(dialog)
 
@@ -1115,6 +1243,24 @@ class LLMDialogueEditorApp(tk.Tk):
 
     def create_dialogue_worker(self, request, participant_id, scene_id, scene_label, current_plot, store, interaction_context, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, transfer=None, generate_audio=True):
         try:
+            if generate_audio and needs_nikola_connection(current_plot):
+                self.queue_generation_progress({"stage": "TTS接続確認", "message": "ニコラPCの音声サーバーへの接続を確認しています"})
+                play_url = get_robot_tts_play_url()
+                try:
+                    check_nikola_connection(play_url)
+                except Exception as exc:
+                    reply = queue.Queue(maxsize=1)
+                    self.generation_queue.put({"type": "tts_connection_confirmation", "url": play_url,
+                                               "message": str(exc), "reply": reply})
+                    self.wake_generation_queue()
+                    if reply.get() is not True:
+                        self.generation_queue.put({"type": "generation_cancelled"})
+                        self.wake_generation_queue()
+                        return
+                    generate_audio = False
+            shared = None
+            if getattr(store, "method", None) is not None and not current_plot.get("turns"):
+                shared = store.claim_initial_request(request)
             generation_plot = fresh_transfer_plot(current_plot, participant_id, scene_id, scene_label, interaction_context) if transfer is not None else current_plot
             if transfer is not None and "settings" in transfer:
                 generation_plot["dialogue_brief"] = normalize_brief(transfer["settings"])
@@ -1129,8 +1275,12 @@ class LLMDialogueEditorApp(tk.Tk):
                 request_history=store.load_history(),
                 analysis_enabled=analysis_enabled,
                 generate_audio=generate_audio,
+                method=getattr(store, "method", None),
                 new_dialogue_context=transfer_generation_context(transfer["source"], transfer.get("settings")) if transfer is not None else None,
             )
+            if shared is not None:
+                history_entry["initial_request"] = copy.deepcopy(shared)
+                history_entry["submitted_request"] = request
             if transfer is not None:
                 attach_transfer_history(history_entry, current_plot, transfer["source"], transfer["draft"], request, transfer["model"])
                 if "settings" in transfer:
@@ -1183,17 +1333,39 @@ class LLMDialogueEditorApp(tk.Tk):
             except queue.Empty:
                 break
             try:
-                if item.get("type") == "position_confirmation":
+                if item.get("type") == "tts_connection_confirmation":
+                    display_progress()
+                    answer = False
+                    try:
+                        answer = messagebox.askyesno(
+                            "TTS接続確認",
+                            "ニコラPCの音声サーバーに接続できませんでした。\n"
+                            f"接続先: {item['url']}\n原因: {item['message']}\n\n"
+                            "今回だけTTS生成を省略して、対話を作成しますか？\n"
+                            "はい: 音声なしで生成\nいいえ: 生成せず要望画面に戻る",
+                            parent=self)
+                    finally:
+                        item["reply"].put(answer)
+                elif item.get("type") == "generation_cancelled":
+                    display_progress()
+                    self.is_generating = False
+                    self.update_generation_busy_state()
+                    self.generation_stage_var.set("接続確認後に生成を中止しました（LLMは呼び出していません）")
+                    self.status_var.set("対話生成を中止しました。要望はそのまま残しています")
+                    self.notebook.select(0)
+                elif item.get("type") == "position_confirmation":
                     display_progress()
                     question = item["question"]
                     choice = None
                     try:
-                        label = "人間らしい要素の好み" if question["axis"] == "human_likeness" else "望む関係性"
+                        label = ("人間らしい要素の好み" if question["axis"] == "human_likeness" else
+                                 "自由推論による全体方針" if question["axis"] == "free_profile" else "望む関係性")
                         answer = messagebox.askyesnocancel(
                             "立場変更の確認",
                             f"{label}: {question['previous']} → {question['candidate']['value']}\n"
                             f"根拠: {question['candidate']['reason']}\n\n"
-                            "はい: 立場を変更し、定型ルールで全体調整する（未確定項目を除く）\n"
+                            + ("はい: 方針を変更し、自由推論の調整指示で全体調整する\n" if question["axis"] == "free_profile" else
+                               "はい: 立場を変更し、定型ルールで全体調整する（未確定項目を除く）\n") +
                             "いいえ: 立場を維持し、今回の個別要望だけ変更する\n"
                             "キャンセル: 今回の生成を中止する", parent=self)
                         choice = "change_position" if answer is True else "individual_only" if answer is False else None
@@ -1258,7 +1430,7 @@ class LLMDialogueEditorApp(tk.Tk):
         self.update_generation_busy_state()
         self.generation_stage_var.set("全要素の生成・保存・UI反映が完了しました")
         self.status_var.set(f"対話を保存しました: {plot_path}")
-        self.notebook.select(2)
+        self.show_run_tab()
         self.pipeline.print_llm_log("UI", "完了後のUI反映完了")
 
     def load_current_plot(self):
@@ -1424,6 +1596,8 @@ class LLMDialogueEditorApp(tk.Tk):
             scene_label=self.scene_label_var.get(),
         )
         self.store = self.current_store()
+        if getattr(self.store, "method", None) is not None:
+            self.plot["project"]["method"] = self.store.method
         self.apply_current_tts_settings()
         self.context_panel.set_context(None)
         self.plot["interaction_context"] = self.context_panel.get_context()

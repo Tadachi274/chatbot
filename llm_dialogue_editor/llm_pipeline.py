@@ -29,6 +29,8 @@ from .element_inputs import element_inputs, CONVERSATION_CAPABILITIES
 from .element_prompts import build_prompt
 from .element_merge import merge_language, merge_segmentation, merge_element
 from .position_tasks import select_position_tasks, merge_task_decisions, format_role_instruction
+from .free_inference import infer_preferences, previous_free_state
+from .methods import validate_method
 
 
 ELEMENTS = (
@@ -59,6 +61,7 @@ class DialoguePipeline:
         self.model = model or os.environ.get(OPENAI_MODEL_ENV, OPENAI_MODEL_DEFAULT)
         self.audio_preparer = audio_preparer or DialogueAudioPreparer()
         self.position_resolver = position_resolver
+        self.api_calls = []
 
     def prepare_audio_and_retime(self, before, progress_callback=None):
         """Prepare existing speech, then re-place existing actions using real lengths."""
@@ -126,7 +129,9 @@ class DialoguePipeline:
         self.emit_element_status(progress_callback, statuses)
         return updated, {**result, "retimed": True, "model": self.model, "instruction": instruction}
 
-    def create_dialogue(self, request_text, participant_id, scene_id, scene_label, current_plot=None, progress_callback=None, interaction_context=None, request_history=None, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, new_dialogue_context=None, generate_audio=True):
+    def create_dialogue(self, request_text, participant_id, scene_id, scene_label, current_plot=None, progress_callback=None, interaction_context=None, request_history=None, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, new_dialogue_context=None, generate_audio=True, method=None):
+        started_at = time.monotonic()
+        self.api_calls = []
         request_text = (request_text or "").strip()
         baseline = not request_text and scene_preset(scene_id) is not None
         if not request_text and not baseline:
@@ -147,13 +152,23 @@ class DialoguePipeline:
             analysis_enabled=analysis_enabled,
             new_dialogue_context=new_dialogue_context,
             generate_audio=generate_audio,
+            method=method,
         )
 
         if isinstance(before_plot, dict) and not baseline:
             before_plot[REQUEST_REFS_KEY] = list(history_entry["prior_request_refs"])
+            if method is not None:
+                before_plot["project"]["method"] = method
         history_entry.setdefault("before_snapshot", before_plot)
         history_entry.setdefault("after_snapshot", copy.deepcopy(plot))
         history_entry.setdefault("created_at", datetime.now().isoformat(timespec="seconds"))
+        history_entry["generation_metrics"] = {
+            "duration_sec": round(time.monotonic() - started_at, 3),
+            "api_call_count": len(self.api_calls),
+            "calls": copy.deepcopy(self.api_calls),
+            "total_tokens": sum(call.get("usage", {}).get("total_tokens", 0) for call in self.api_calls),
+        }
+        history_entry["orchestration_version"] = "comparison_methods.v1"
         self.emit_progress(
             progress_callback,
             "作成完了",
@@ -169,7 +184,7 @@ class DialoguePipeline:
         if callback is not None:
             callback({"stage": stage, "message": message, "data": data or {}})
 
-    def create_with_openai(self, request_text, participant_id, scene_id, scene_label, current_plot=None, progress_callback=None, interaction_context=None, request_history=None, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, new_dialogue_context=None, generate_audio=True):
+    def create_with_openai(self, request_text, participant_id, scene_id, scene_label, current_plot=None, progress_callback=None, interaction_context=None, request_history=None, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, new_dialogue_context=None, generate_audio=True, method=None):
         if type(generate_audio) is not bool:
             raise DialogueGenerationError("音声生成の条件は真偽値で指定してください")
         if not os.environ.get("OPENAI_API_KEY"):
@@ -186,6 +201,16 @@ class DialoguePipeline:
                 if key in defaults:
                     plot["runtime_defaults"][key] = defaults[key]
         request_history = request_history or {"entries": []}
+        if method is not None:
+            validate_method(method)
+            if plot["project"].get("method", method) != method or request_history.get("method", method) != method:
+                raise DialogueGenerationError("別方式の会話・履歴は引き継げません")
+            if request_history["entries"] and request_history.get("method") != method:
+                raise DialogueGenerationError("方式が記録されていない履歴を自動で引き継ぐことはできません")
+            if any(entry.get("method", method) != method for entry in request_history["entries"]):
+                raise DialogueGenerationError("履歴に別方式の結果が混在しています")
+            plot["project"]["method"] = method
+            analysis_enabled = method != "naive"
         prior_refs, continuing = resolve_continuing_requests(plot, request_history)
         context = normalize_context(interaction_context if interaction_context is not None else plot.get("interaction_context"))
         plot["interaction_context"] = copy.deepcopy(context)
@@ -202,9 +227,15 @@ class DialoguePipeline:
             raise DialogueGenerationError("立場判断の条件は真偽値で指定してください")
         use_analysis = analysis_enabled and not baseline
         analysis = {"enabled": use_analysis, "status": "未使用" if not baseline else "要望未指定"}
-        self.emit_progress(progress_callback, "立場判断LLM", "要望から立場を判断しています" if use_analysis else "立場判断は未使用です",
+        self.emit_progress(progress_callback, "自由推論LLM" if method == "free" else "立場判断LLM", "要望から方針を判断しています" if use_analysis else "立場判断は未使用です",
                            {"request_analysis": analysis})
-        if use_analysis:
+        if use_analysis and method == "free":
+            try:
+                analysis = infer_preferences(self.call_openai_json, self.model, request_text, effective, summary,
+                    previous_free_state(request_history, prior_refs), self.position_resolver)
+            except (ValueError, TypeError, KeyError) as exc:
+                raise DialogueGenerationError(f"自由推論に失敗しました（代替生成は行いません）: {exc}") from exc
+        elif use_analysis:
             try:
                 analysis = analyze_request(self.call_openai_json, self.model, request_text, effective, summary, continuing,
                                            scenario_premise=CONVERSATION_CAPABILITIES,
@@ -216,7 +247,7 @@ class DialoguePipeline:
                 raise DialogueGenerationError(f"立場判断に失敗しました（代替生成は行いません）: {exc}") from exc
         if not use_analysis:
             analysis["state"] = state_from_history(request_history, prior_refs)
-        position_plan = select_position_tasks(analysis)
+        position_plan = analysis["task_plan"] if method == "free" and use_analysis else select_position_tasks(analysis)
         analysis["task_plan"] = copy.deepcopy(position_plan)
         for transition in analysis.get("transitions", []):
             if transition["action"] in ("new_position", "change_position"):
@@ -231,6 +262,7 @@ class DialoguePipeline:
             "generation_mode": mode, "request_analysis": analysis_context(analysis),
             "position_tasks": position_plan["tasks"],
             "new_dialogue_context": new_dialogue_context,
+            "method": method,
         }
         raw = self.call_openai_json(routing_prompt(route_inputs), timeout=LLM_TIMEOUT_SEC, label="要望分解LLM")
         try:
@@ -282,7 +314,9 @@ class DialoguePipeline:
             analysis["routing_reason"] = decomposition["reason"]
             self.emit_progress(progress_callback, "立場と個別要望の分析結果", "立場の定型指示と個別の希望・禁止の照合が完了しました",
                                {"request_analysis": copy.deepcopy(analysis)})
-        self.emit_progress(progress_callback, "分解された要望", "要望分解が完了しました", decomposition)
+        # The router context omits inference details; keep the full record for display.
+        self.emit_progress(progress_callback, "分解された要望", "要望分解が完了しました",
+                           {**decomposition, "request_analysis": copy.deepcopy(analysis)})
         statuses = self.initial_element_statuses(requests)
         self.emit_element_status(progress_callback, statuses)
         results, changes = [], []
@@ -356,6 +390,8 @@ class DialoguePipeline:
             "generate_audio": generate_audio,
             "user_request": request_text, "request_analysis": copy.deepcopy(analysis),
             "position_judgment": copy.deepcopy(analysis),
+            **({"method": method} if method is not None else {}),
+            **({"free_inference": copy.deepcopy(analysis)} if method == "free" else {}),
             "interaction_context": context, "prior_request_refs": list(prior_refs),
             "resolved_scope": decomposition["scope"], "decomposition": decomposition,
             "element_results": results, "changes": changes, "used_for_robot_demo": False,
@@ -415,6 +451,11 @@ class DialoguePipeline:
                 response_body = response.read().decode("utf-8")
                 self.print_llm_log(label, f"返信本文の受信完了 (経過={time.monotonic() - started_at:.2f}s)", response_body)
                 raw = json.loads(response_body)
+            self.api_calls.append({
+                "label": label, "model": raw.get("model", self.model),
+                "duration_sec": round(time.monotonic() - started_at, 3),
+                "usage": raw.get("usage") or {},
+            })
             text = self.extract_response_text(raw)
             result = json.loads(text)
             self.print_llm_log(label, "返ってきた返信要素 (JSON解析完了)", result)

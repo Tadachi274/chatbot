@@ -7,7 +7,7 @@ from .dialogue_brief import BRIEF_FIELDS, normalize_brief
 
 
 class RequirementsTransferDialog(tk.Toplevel):
-    def __init__(self, parent, scene_label, analysis_enabled, on_generate, on_retry, brief=None):
+    def __init__(self, parent, scene_label, analysis_enabled, on_generate, on_retry, brief=None, method_label=None):
         super().__init__(parent)
         self.token = uuid4().hex
         self.closed = False
@@ -24,9 +24,12 @@ class RequirementsTransferDialog(tk.Toplevel):
         footer = ui.frame(page, bg="main_card")
         footer.pack(side="bottom", fill="x", pady=(ui.SPACING["gap"], 0))
         self.analysis_var = tk.BooleanVar(value=analysis_enabled)
-        ui.label(footer, text="立場判断", font="small", bg="main_card").pack(side="left")
-        ui.radio(footer, text="あり", variable=self.analysis_var, value=True, bg="main_card").pack(side="left")
-        ui.radio(footer, text="なし", variable=self.analysis_var, value=False, bg="main_card").pack(side="left")
+        if method_label is not None:
+            ui.label(footer, text=method_label, font="small", bg="main_card").pack(side="left")
+        else:
+            ui.label(footer, text="立場判断", font="small", bg="main_card").pack(side="left")
+            ui.radio(footer, text="あり", variable=self.analysis_var, value=True, bg="main_card").pack(side="left")
+            ui.radio(footer, text="なし", variable=self.analysis_var, value=False, bg="main_card").pack(side="left")
         self.generate_button = ui.action_button(footer, text="この要望で生成", command=self.submit)
         self.generate_button.pack(side="right")
         ui.sub_button(footer, text="戻る", command=self.destroy).pack(side="right", padx=ui.SPACING["small_gap"])

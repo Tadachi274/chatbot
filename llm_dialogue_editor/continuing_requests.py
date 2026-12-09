@@ -89,7 +89,7 @@ def resolve_continuing_requests(plot, history):
     for request, ref in zip(requests, refs):
         analysis = entries[ref].get("request_analysis")
         if isinstance(analysis, dict) and analysis.get("enabled") and analysis.get("status") == "完了":
-            if analysis.get("kind") == "position-judgment.v1":
+            if analysis.get("kind") in ("position-judgment.v1", "free-inference.v1"):
                 request["individual_conditions"] = copy.deepcopy(analysis.get("state", {}).get("conditions", []))
             else:
                 request["analysis_additions"] = copy.deepcopy(analysis.get("result") or {})

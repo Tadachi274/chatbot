@@ -66,7 +66,7 @@ class RobotRunTab(tk.Frame):
         page = ui.frame(self, bg="main_card")
         page.pack(fill="both", expand=True, padx=ui.SPACING["page_x"], pady=ui.SPACING["page_y"])
 
-        ui.label(page, text="ロボットで試す", font="page_title", bg="main_card").pack(anchor="w")
+        self.build_run_header(page)
         ui.label(
             page,
             text="自分の発話終了をマイクで検出し、ロボ発話の音声と表情・視線・頷きをタイムライン通りに再生します。",
@@ -104,6 +104,9 @@ class RobotRunTab(tk.Frame):
                 show_controls=False,
             )
             self.mic_panel.pack(fill="x")
+
+    def build_run_header(self, parent):
+        ui.label(parent, text="ロボットで試す", font="page_title", bg="main_card").pack(anchor="w")
 
     def current_mic_silence_hold_sec(self):
         if self.get_mic_silence_hold_sec is None:
@@ -246,6 +249,8 @@ class RobotRunTab(tk.Frame):
                 fg="text",
                 wraplength=980,
                 justify="left",
+                anchor="w",
+                width=1,
             )
             text_label.pack(anchor="w", fill="x", padx=ui.SPACING["card_x"], pady=(0, ui.SPACING["small_gap"]))
             card.bind(

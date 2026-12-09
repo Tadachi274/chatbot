@@ -136,7 +136,16 @@ def merge_task_decisions(route, plan, role_map, individual_conditions=()):
     return copy.deepcopy(decisions)
 
 
-def task_routing_rule(include_voice=True):
+def task_routing_rule(include_voice=True, free_inference=False):
+    if free_inference:
+        return """position_tasksは前段の専用LLMが今回作成した全体調整方針を、システムがそのまま渡したものである。
+この方針とrequest_analysis.individual_conditionsの個別希望・禁止・限定・例外を合成して、担当別の最終instructionとscopeを決める。
+各タスクを全件一度ずつposition_task_decisionsに返す。形式は[{"task_id":"入力ID","action":"apply または exclude","reason":"合成の理由","condition_ids":[]}]。
+採用担当はenabled=true。直接言及されない要素への調整も、前段が要望に基づいて提案したものなら対象になる。
+除外は個別の禁止・限定と衝突する場合に限り、根拠の個別条件IDをcondition_idsへ記す。一部だけ衝突するなら採用したままinstructionに例外を明示する。
+最終パラメータは生成しない。前段の解釈枠組みを作り直さず、担当間の整合・対象範囲・個別条件を整理する。
+採用したタスク本文はシステムが該当担当へ付加するため、要約や全文の重複転記は不要。
+入力にないタスクを生成しない。タスクなしならposition_task_decisions=[]とし、新しい個別要望だけを調整する。"""
     voice_rule = """
 YES-VOICE-01はYes判明時の全体調整に含まれる基本タスクであり、表情の要望から判明した場合でもvoiceを使って渡す。
 「笑顔が欲しい」は「表情だけ変更」の限定ではない。笑顔への言及だけを理由に声質を対象外・変更不要としてexcludeにしない。

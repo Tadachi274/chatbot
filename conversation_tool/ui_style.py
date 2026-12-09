@@ -38,8 +38,8 @@ FONTS = {
     "small": ("Yu Gothic UI", 10),
     "input": ("Yu Gothic UI", 12),
     "button": ("Yu Gothic UI", 10, "bold"),
-    "performance_customer": ("Yu Gothic UI", 20),
-    "performance_customer_current": ("Yu Gothic UI", 28, "bold"),
+    "performance_customer": ("Yu Gothic UI", 24),
+    "performance_customer_current": ("Yu Gothic UI", 36, "bold"),
 }
 
 SPACING = {

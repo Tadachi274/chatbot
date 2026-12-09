@@ -17,8 +17,9 @@ assumptions in these fields. Use only the role's output fields described below;
 do not echo the input or return a complete dialogue document.
 
 Start from supplied current values. Preserve unrelated or nonconflicting settings.
-request.position_tasks contains the exact approved position-task bodies selected
-by code for YOUR ROLE ONLY. Apply their concrete values, examples, and conditions;
+request.position_tasks contains the exact upstream adjustment tasks delivered
+by code for YOUR ROLE ONLY. They may be selected references or generated plans.
+Apply their concrete values, examples, and conditions;
 do not reduce them to generic warmth/naturalness. Examples are optional contextual
 candidates, not mandatory phrases. The router's instruction specifies the scope
 and explicit participant exceptions overriding these task defaults. Honor those

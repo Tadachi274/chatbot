@@ -183,6 +183,9 @@ kindはwish/prohibition/limitation。該当する条件がなければconditions
 
 
 def position_context(record):
+    if record.get("kind") == "free-inference.v1":
+        return {"enabled": True, "status": record["status"],
+                "individual_conditions": copy.deepcopy(record["state"]["conditions"])}
     if record.get("kind") != POLICY_VERSION:
         return {"enabled": False, "status": record.get("status", "未使用"),
                 "individual_conditions": copy.deepcopy(record.get("state", {}).get("conditions", [])),
@@ -194,6 +197,9 @@ def position_context(record):
 
 
 def format_position(record):
+    if record and record.get("kind") == "free-inference.v1":
+        from .free_inference import format_free
+        return format_free(record)
     if record and record.get("enabled") and record.get("kind") != POLICY_VERSION and record.get("result"):
         return format_legacy(record)
     if not record or not record.get("result"):

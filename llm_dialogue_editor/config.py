@@ -3,6 +3,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+PARTICIPANTS_DIR = DATA_DIR / "participants"
 SAVE_DIR = DATA_DIR / "save_json"
 SURVEY_RESPONSES_DIR = DATA_DIR / "survey_responses"
 PROJECTS_DIR = BASE_DIR / "projects"

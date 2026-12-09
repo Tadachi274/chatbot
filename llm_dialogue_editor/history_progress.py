@@ -6,7 +6,7 @@ from .continuing_requests import resolve_continuing_requests
 from .position_tasks import format_role_instruction
 
 
-PROGRESS_KEYS = ("user_request", "request_analysis", "position_judgment", "decomposition",
+PROGRESS_KEYS = ("user_request", "request_analysis", "position_judgment", "free_inference", "method", "decomposition",
                  "element_results", "interaction_context", "generate_audio", "model")
 
 
