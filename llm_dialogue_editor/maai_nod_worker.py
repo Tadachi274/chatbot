@@ -41,6 +41,9 @@ def main():
     try:
         import numpy as np
         from maai import MaaiInput, MaaiMultiple
+        from silero_speech import SileroSpeech
+
+        speech = SileroSpeech()
 
         model = MaaiMultiple(
             configs=[{"mode": mode, "lang": "jp"} for mode in ("nod", "nod_para")],
@@ -60,8 +63,11 @@ def main():
                 break
             if reset == b"1":
                 model.reset_runtime_state()
-            result = predict(model, np.frombuffer(frame, dtype="<f4"), silence)
-            reply({"prediction": result})
+                speech.reset()
+            samples = np.frombuffer(frame, dtype="<f4")
+            recent_speech, rms, windows = speech.observe(samples)
+            result = predict(model, samples, silence)
+            reply({"prediction": result, "recent_speech": recent_speech, "rms": rms, "vad_windows": windows})
     except Exception as exc:
         reply({"error": str(exc)})
         return 1

@@ -1,0 +1,9 @@
+{
+  "id": "8be1213e3afa4342ba825cc9bdb357dc",
+  "participant_id": "default_user",
+  "scene_id": "morning_weather",
+  "source_method": "proposed",
+  "request": "最初「おはよう」と笑顔で言って欲しい",
+  "created_at": "2026-12-09T18:42:27",
+  "replaces_id": "bc717d5663d24f9b8490bcac35a980b8"
+}

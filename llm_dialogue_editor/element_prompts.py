@@ -101,11 +101,18 @@ and asking permission before giving urgently needed useful information. Suggeste
 collaboration phrases or explanations are optional context-sensitive candidates,
 not a checklist; do not add repetitive phrases or turns merely to include them.
 
-By default an initial dialogue has three exchanges: three robot turns and three
-user turns, alternating, six turns total. One exchange is one turn from each
-speaker, not one sentence. Explicit length instructions win; use more exchanges
-if necessary to avoid overloading turns. In refinement preserve unrelated turn
-structure. Use a question mark when the intended question or gentle questioning
+For an initial or newly created dialogue, use about six turns total (three
+exchanges) as a guideline, not a quota, upper bound, or lower bound. One exchange
+is one turn from each speaker, not one sentence. Increase or decrease the number
+of turns as needed for the purpose, necessary information, and participant's
+preferences. More than six turns or a single exchange are both valid. This length
+policy is identical across all three methods. Do not add questions, small talk, acknowledgments, or redundant
+closing lines just to fill six turns. Keep necessary information without packing
+it into an unnaturally long turn. In refinement preserve unrelated turn structure;
+when a supplied request or assigned adjustment calls for less conversation, remove
+unnecessary turns only with request.allow_structure_change=true and explicit
+deleted_turn_ids. Never delete turns merely by omitting them from the result.
+Use a question mark when the intended question or gentle questioning
 ending calls for it, not mechanically on every interrogative.
 """.strip(),
     "segmentation": """

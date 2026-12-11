@@ -43,6 +43,7 @@ from .history_progress import restored_progress_events
 from .timeline_details import timeline_items, hit_items, TimelineDetailsDialog
 from .methods import METHODS, METHOD_LABELS
 from .tts_preflight import check_nikola_connection, needs_nikola_connection
+from .generation_session import GenerationSession, GenerationCancelled
 from .requirements_transfer import transfer_source, summarize_requirements, fresh_transfer_plot, transfer_generation_context, attach_transfer_history
 from .requirements_dialog import RequirementsTransferDialog
 from .dialogue_brief import initial_brief, normalize_brief, context_with_brief
@@ -89,13 +90,16 @@ class LLMDialogueEditorApp(tk.Tk):
         self.pipeline = DialoguePipeline(position_resolver=self.confirm_position_from_worker)
         self.store = self.current_store()
         self.store.initialize_participant()
+        storage_problem = False
         try:
+            self.store.load_history()
             self.plot = self.store.load_plot() or create_initial_plot(
                 self.participant_var.get(),
                 scene_id=self.scene_id_var.get(),
                 scene_label=self.scene_label_var.get(),
             )
         except DialogueStorageError as exc:
+            storage_problem = True
             messagebox.showerror("読み込みエラー", str(exc))
             self.plot = create_initial_plot(
                 self.participant_var.get(),
@@ -127,6 +131,9 @@ class LLMDialogueEditorApp(tk.Tk):
         self.latest_experience = None
         self.survey_dialog = None
         self.is_generating = False
+        self.active_generation = None
+        self.storage_blocked = storage_problem
+        self.bind("<Destroy>", self.on_generation_destroy, add="+")
         self.generation_busy_label = None
         self.generation_spinner = None
         self.generation_element_widgets = {}
@@ -170,8 +177,6 @@ class LLMDialogueEditorApp(tk.Tk):
     def cache_method_session(self):
         self.apply_current_tts_settings()
         draft = self.request_text.get("1.0", "end-1c")
-        if not self.plot.get("turns") and draft.strip():
-            self.store.claim_initial_request(draft)
         key = (self.store.participant_id, self.store.scene_id, self.store.method)
         self.method_sessions[key] = {
             "plot": copy.deepcopy(self.plot), "draft": draft,
@@ -230,6 +235,7 @@ class LLMDialogueEditorApp(tk.Tk):
             return False
         self.plot = repaired
         self.participant_var.set(store.participant_id)
+        self.storage_blocked = False
         self.scene_id_var.set(store.scene_id)
         self.scene_label_var.set(repaired["project"]["scene_label"])
         self.context_panel.set_context(repaired.get("interaction_context"))
@@ -318,6 +324,10 @@ class LLMDialogueEditorApp(tk.Tk):
         self.build_runtime_controls(footer)
 
     def record_experience_start(self, plot):
+        if self.is_generating:
+            raise ValueError("生成をキャンセルするか、保存完了後に実演してください")
+        if getattr(self, "storage_blocked", False):
+            raise ValueError("保存状態を確認するため、会話を再読込してください")
         if self.survey_dialog is not None and self.survey_dialog.winfo_exists():
             raise ValueError("開いているアンケートを保存するか閉じてから実演してください")
         project = plot["project"]
@@ -500,6 +510,8 @@ class LLMDialogueEditorApp(tk.Tk):
         self.generation_busy_label.pack(side="left")
         self.generation_spinner = ttk.Progressbar(busy_row, mode="indeterminate", length=180)
         self.generation_spinner.pack(side="left", padx=(ui.SPACING["gap"], 0))
+        self.cancel_generation_button = ui.sub_button(busy_row, text="キャンセル", command=self.cancel_generation, state="disabled")
+        self.cancel_generation_button.pack(side="right")
         self.update_generation_busy_state()
 
         self.generation_progress_frame = ui.frame(content, bg="main_card")
@@ -521,10 +533,14 @@ class LLMDialogueEditorApp(tk.Tk):
         self.render_generation_progress()
 
     def update_generation_busy_state(self):
+        session = getattr(self, "active_generation", None)
+        button = getattr(self, "cancel_generation_button", None)
+        if button is not None:
+            button.configure(state="normal" if self.is_generating and session is not None and session.state == "generating" else "disabled")
         if self.generation_spinner is None or self.generation_busy_label is None:
             return
         if self.is_generating:
-            self.generation_busy_label.configure(text="生成中です", fg=ui.COLORS["accent"])
+            self.generation_busy_label.configure(text="保存中（キャンセル不可）" if session is not None and session.state == "saving" else "生成中です", fg=ui.COLORS["accent"])
             self.generation_spinner.start(12)
             return
         self.generation_spinner.stop()
@@ -726,7 +742,8 @@ class LLMDialogueEditorApp(tk.Tk):
         picker = ui.frame(row, bg="card")
         picker.pack(side="left", padx=(0, ui.SPACING["gap"]))
         ui.label(picker, text="シーン", font="small", bg="card", fg="muted").pack(anchor="w")
-        self.scene_options = {f"{i}. {preset['label']}": key for i, (key, preset) in enumerate(SCENES.items(), 1)}
+        self.scene_options = {(f"{i}. {preset['label']}" if i else preset["label"]): key
+                              for i, (key, preset) in enumerate(SCENES.items())}
         self.scene_choice = ttk.Combobox(picker, state="readonly", values=(*self.scene_options, "自由入力"), width=34)
         self.scene_choice.pack(anchor="w")
         self.scene_choice.bind("<<ComboboxSelected>>", self.select_scene)
@@ -1070,6 +1087,13 @@ class LLMDialogueEditorApp(tk.Tk):
     def create_dialogue(self):
         if self.is_generating:
             return
+        run_tab = getattr(self, "run_tab", None)
+        if run_tab is not None and run_tab.run_state in ("running", "preparing"):
+            self.status_var.set("実演を停止してから対話を生成してください")
+            return
+        if getattr(self, "storage_blocked", False):
+            messagebox.showerror("保存状態の確認", "保存済み会話を再読込してから生成してください", parent=self)
+            return
         request = self.request_text.get("1.0", "end-1c")
         if not request.strip() and scene_preset(self.scene_id_var.get()) is not None:
             if not messagebox.askyesno("要望なしの基準会話", "参加者の要望を入れず、研究者用の基準会話を作成しますか？", parent=self):
@@ -1090,17 +1114,29 @@ class LLMDialogueEditorApp(tk.Tk):
         if repaired is None:
             return
         self.plot = repaired
+        replace_initial_request = False
         if getattr(store, "method", None) in METHODS and not repaired.get("turns"):
             shared = store.load_initial_request()
-            if shared is not None and request != shared["request"]:
-                if not messagebox.askyesno("共通初期要望", "他方式と初期要望が異なります。保存済みの共通初期要望を使用しますか？", parent=self):
+            if shared is not None and request.strip() and request != shared["request"]:
+                choice = messagebox.askyesnocancel(
+                    "共通初期要望",
+                    "保存済みの共通初期要望と入力が異なります。\n\n"
+                    "はい: 保存済みの要望を使用\n"
+                    "いいえ: 今回の入力を新しい共通初期要望にする\n"
+                    "キャンセル: 生成しない\n\n"
+                    "置き換えても、他方式の生成済み会話・履歴は変更しません。", parent=self)
+                if choice is None:
                     return
-                request = shared["request"]
-                self.request_text.delete("1.0", "end")
-                self.request_text.insert("1.0", request)
+                if choice:
+                    request = shared["request"]
+                    self.request_text.delete("1.0", "end")
+                    self.request_text.insert("1.0", request)
+                else:
+                    replace_initial_request = True
         interaction_context = self.context_panel.get_context()
         self.apply_current_tts_settings()
         self.store = store
+        session = LLMDialogueEditorApp.begin_generation(self)
         self.generation_events = []
         self.last_history_entry = None
         self.is_generating = True
@@ -1113,7 +1149,8 @@ class LLMDialogueEditorApp(tk.Tk):
         threading.Thread(
             target=self.create_dialogue_worker,
             args=(request, self.participant_var.get(), self.scene_id_var.get(), self.scene_label_var.get(), copy.deepcopy(self.plot), self.store, interaction_context, self.analysis_enabled_var.get()),
-            kwargs={"generate_audio": not (self.skip_tts_var.get() if getattr(self, "skip_tts_var", None) is not None else False)},
+            kwargs={"generate_audio": not (self.skip_tts_var.get() if getattr(self, "skip_tts_var", None) is not None else False),
+                    "replace_initial_request": replace_initial_request, "session": session},
             daemon=True,
         ).start()
 
@@ -1208,6 +1245,9 @@ class LLMDialogueEditorApp(tk.Tk):
     def start_other_dialogue(self, source_plot, source, store, context, edited, analysis_enabled, draft, model, brief=None):
         if self.is_generating or (self.run_tab is not None and self.run_tab.run_state in ("running", "preparing")):
             return False
+        if getattr(self, "storage_blocked", False):
+            messagebox.showerror("保存状態の確認", "会話を再読込してください", parent=self)
+            return False
         edited = edited.strip()
         if not edited:
             return False
@@ -1218,6 +1258,7 @@ class LLMDialogueEditorApp(tk.Tk):
             context = context_with_brief(context, brief)
             scene_label = brief["scene"] or DEFAULT_SCENE_LABEL
         self.store = store
+        session = LLMDialogueEditorApp.begin_generation(self)
         self.generation_events = []
         self.last_history_entry = None
         self.is_generating = True
@@ -1236,48 +1277,136 @@ class LLMDialogueEditorApp(tk.Tk):
         threading.Thread(
             target=self.create_dialogue_worker,
             args=(edited, project["participant_id"], project["scene_id"], scene_label, source_plot, store, context, analysis_enabled, transfer),
-            kwargs={"generate_audio": not (self.skip_tts_var.get() if getattr(self, "skip_tts_var", None) is not None else False)},
+            kwargs={"generate_audio": not (self.skip_tts_var.get() if getattr(self, "skip_tts_var", None) is not None else False), "session": session},
             daemon=True,
         ).start()
         return True
 
-    def create_dialogue_worker(self, request, participant_id, scene_id, scene_label, current_plot, store, interaction_context, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, transfer=None, generate_audio=True):
+    def begin_generation(self):
+        previous = {"plot": copy.deepcopy(self.plot), "store": self.store,
+                    "events": copy.deepcopy(getattr(self, "generation_events", [])),
+                    "last_history": copy.deepcopy(getattr(self, "last_history_entry", None)),
+                    "request": self.generation_request_var.get(), "context": self.generation_context_var.get()}
+        session = GenerationSession(previous)
+        session.pipeline = DialoguePipeline(model=getattr(getattr(self, "pipeline", None), "model", None),
+            cancellation_check=session.check,
+            position_resolver=lambda question: LLMDialogueEditorApp.confirm_generation_question(self, session, question))
+        self.active_generation = session
+        return session
+
+    def cancel_generation(self):
+        session = getattr(self, "active_generation", None)
+        if session is None or not session.cancel():
+            return
+        LLMDialogueEditorApp.restore_generation(self, session)
+        self.notebook.select(0)
+        self.status_var.set("生成をキャンセルしました。会話は変更していません。要望はそのまま残しています")
+
+    def on_generation_destroy(self, event):
+        if event.widget is self:
+            session = getattr(self, "active_generation", None)
+            if session is not None:
+                session.cancel()
+
+    def restore_generation(self, session):
+        self.active_generation = None
+        self.plot = session.previous["plot"]
+        self.store = session.previous["store"]
+        self.generation_events = session.previous["events"]
+        self.last_history_entry = session.previous["last_history"]
+        self.generation_request_var.set(session.previous["request"])
+        self.generation_context_var.set(session.previous["context"])
+        self.is_generating = False
+        self.render_generation_progress()
+        self.update_generation_busy_state()
+
+    def adopt_generation(self, item, session):
+        if not session.begin_commit():
+            return
+        self.update_generation_busy_state()
+        self.generation_stage_var.set("保存中（キャンセル不可）")
         try:
+            item["store"].commit_generation(item["plot"], item["history_entry"], session.expected_history)
+        except Exception:
+            session.finish(False)
+            LLMDialogueEditorApp.restore_generation(self, session)
+            try:
+                item["store"].recover_generation()
+                self.storage_blocked = item["store"].load_history() != session.expected_history
+            except Exception:
+                self.storage_blocked = True
+            raise
+        session.finish(True)
+        # Storage is committed even if the following UI rendering fails.
+        self.active_generation = None
+        try:
+            self.on_dialogue_generation_done(item["plot"], item["history_entry"], item["runtime_turns"], str(item["store"].plot_path))
+        except Exception as exc:
+            raise RuntimeError(f"保存は完了していますが画面表示に失敗しました。保存済み対話を再読込してください: {exc}") from exc
+
+    def confirm_generation_question(self, session, question):
+        session.check()
+        reply = queue.Queue(maxsize=1)
+        self.generation_queue.put({"type": "position_confirmation", "generation_id": session.id,
+                                   "question": question, "reply": reply})
+        self.wake_generation_queue()
+        answer = session.wait_for_reply(reply)
+        if answer is None:
+            raise GenerationCancelled("立場変更の確認で生成を中止しました")
+        return answer
+
+    def create_dialogue_worker(self, request, participant_id, scene_id, scene_label, current_plot, store, interaction_context, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, transfer=None, generate_audio=True, replace_initial_request=False, session=None):
+        session = session or GenerationSession(pipeline=self.pipeline)
+        pipeline = session.pipeline
+
+        def notify(kind, **data):
+            session.check()
+            self.generation_queue.put({"type": kind, "generation_id": session.id, **data})
+            self.wake_generation_queue()
+
+        def progress(event):
+            notify("progress", event=event)
+
+        try:
+            session.check()
             if generate_audio and needs_nikola_connection(current_plot):
-                self.queue_generation_progress({"stage": "TTS接続確認", "message": "ニコラPCの音声サーバーへの接続を確認しています"})
+                progress({"stage": "TTS接続確認", "message": "ニコラPCの音声サーバーへの接続を確認しています"})
                 play_url = get_robot_tts_play_url()
                 try:
                     check_nikola_connection(play_url)
                 except Exception as exc:
+                    session.check()
                     reply = queue.Queue(maxsize=1)
-                    self.generation_queue.put({"type": "tts_connection_confirmation", "url": play_url,
-                                               "message": str(exc), "reply": reply})
-                    self.wake_generation_queue()
-                    if reply.get() is not True:
-                        self.generation_queue.put({"type": "generation_cancelled"})
-                        self.wake_generation_queue()
+                    notify("tts_connection_confirmation", url=play_url, message=str(exc), reply=reply)
+                    if session.wait_for_reply(reply) is not True:
+                        notify("generation_cancelled")
                         return
                     generate_audio = False
+            session.check()
             shared = None
             if getattr(store, "method", None) is not None and not current_plot.get("turns"):
-                shared = store.claim_initial_request(request)
+                shared = session.while_generating(lambda: store.claim_initial_request(request, replace_existing=replace_initial_request))
             generation_plot = fresh_transfer_plot(current_plot, participant_id, scene_id, scene_label, interaction_context) if transfer is not None else current_plot
             if transfer is not None and "settings" in transfer:
                 generation_plot["dialogue_brief"] = normalize_brief(transfer["settings"])
-            plot, history_entry = self.pipeline.create_dialogue(
+            session.expected_history = store.load_history()
+            session.check()
+            plot, history_entry = pipeline.create_dialogue(
                 request_text=request,
                 participant_id=participant_id,
                 scene_id=scene_id,
                 scene_label=scene_label,
                 current_plot=generation_plot,
-                progress_callback=self.queue_generation_progress,
+                progress_callback=progress,
                 interaction_context=interaction_context,
-                request_history=store.load_history(),
+                request_history=session.expected_history,
                 analysis_enabled=analysis_enabled,
                 generate_audio=generate_audio,
                 method=getattr(store, "method", None),
                 new_dialogue_context=transfer_generation_context(transfer["source"], transfer.get("settings")) if transfer is not None else None,
             )
+            session.check()
+            history_entry["generation_id"] = session.id
             if shared is not None:
                 history_entry["initial_request"] = copy.deepcopy(shared)
                 history_entry["submitted_request"] = request
@@ -1288,19 +1417,17 @@ class LLMDialogueEditorApp(tk.Tk):
             # Playback configuration belongs to the UI, not to the style LLMs.
             plot["runtime_defaults"]["tts"] = copy.deepcopy(current_plot["runtime_defaults"]["tts"])
             history_entry["after_snapshot"] = copy.deepcopy(plot)
-            self.queue_generation_progress({"stage": "保存・実演準備", "message": "会話と履歴を保存し、実演用データに変換しています"})
-            self.pipeline.print_llm_log("生成後処理", "実演用データ変換開始")
+            progress({"stage": "実演準備・検証", "message": "候補の実演用データを検証しています（まだ保存していません）"})
             runtime_turns = plot_to_runtime_turns(plot)
-            self.pipeline.print_llm_log("生成後処理", "実演用データ変換完了・保存開始")
-            store.save_plot(plot)
-            store.append_history(history_entry)
-            self.pipeline.print_llm_log("生成後処理", "保存完了・UIへ完了通知")
-            self.generation_queue.put({"type": "done", "plot": plot, "history_entry": history_entry, "runtime_turns": runtime_turns, "plot_path": str(store.plot_path)})
-            self.wake_generation_queue()
+            notify("candidate_ready", plot=plot, history_entry=history_entry, runtime_turns=runtime_turns, store=store)
+        except GenerationCancelled:
+            if session.state != "cancelled":
+                notify("generation_cancelled")
         except Exception as exc:
+            if session.state == "cancelled":
+                return
             traceback.print_exc()
-            self.generation_queue.put({"type": "error", "message": str(exc)})
-            self.wake_generation_queue()
+            notify("error", message=str(exc))
 
     def confirm_position_from_worker(self, question):
         reply = queue.Queue(maxsize=1)
@@ -1333,6 +1460,15 @@ class LLMDialogueEditorApp(tk.Tk):
             except queue.Empty:
                 break
             try:
+                if "generation_id" in item:
+                    session = getattr(self, "active_generation", None)
+                    if session is None or session.id != item["generation_id"] or session.state != "generating":
+                        if "reply" in item:
+                            try:
+                                item["reply"].put_nowait(None)
+                            except queue.Full:
+                                pass
+                        continue
                 if item.get("type") == "tts_connection_confirmation":
                     display_progress()
                     answer = False
@@ -1345,9 +1481,15 @@ class LLMDialogueEditorApp(tk.Tk):
                             "はい: 音声なしで生成\nいいえ: 生成せず要望画面に戻る",
                             parent=self)
                     finally:
-                        item["reply"].put(answer)
+                        item["reply"].put_nowait(answer)
+                elif item.get("type") == "candidate_ready":
+                    display_progress()
+                    LLMDialogueEditorApp.adopt_generation(self, item, session)
                 elif item.get("type") == "generation_cancelled":
                     display_progress()
+                    if getattr(self, "active_generation", None) is not None:
+                        LLMDialogueEditorApp.cancel_generation(self)
+                        continue
                     self.is_generating = False
                     self.update_generation_busy_state()
                     self.generation_stage_var.set("接続確認後に生成を中止しました（LLMは呼び出していません）")
@@ -1370,7 +1512,9 @@ class LLMDialogueEditorApp(tk.Tk):
                             "キャンセル: 今回の生成を中止する", parent=self)
                         choice = "change_position" if answer is True else "individual_only" if answer is False else None
                     finally:
-                        item["reply"].put(choice)
+                        item["reply"].put_nowait(choice)
+                    if choice is None and getattr(self, "active_generation", None) is not None:
+                        LLMDialogueEditorApp.cancel_generation(self)
                 elif item.get("type") == "script_batch":
                     dialog = getattr(self, "script_batch_dialog", None)
                     if dialog is not None and not dialog.closed and dialog.token == item["token"]:
@@ -1403,6 +1547,9 @@ class LLMDialogueEditorApp(tk.Tk):
             self.on_generation_error(f"UI反映に失敗しました: {exc}")
 
     def on_generation_error(self, message):
+        session = getattr(self, "active_generation", None)
+        if session is not None and session.cancel():
+            LLMDialogueEditorApp.restore_generation(self, session)
         self.is_generating = False
         self.update_generation_busy_state()
         self.generation_busy_label.configure(text="エラー")
@@ -1434,14 +1581,20 @@ class LLMDialogueEditorApp(tk.Tk):
         self.pipeline.print_llm_log("UI", "完了後のUI反映完了")
 
     def load_current_plot(self):
+        if self.is_generating:
+            self.status_var.set("生成をキャンセルするか、保存完了後に読み込んでください")
+            return
         store = self.current_store()
         try:
             loaded = store.load_plot()
+            store.load_history()
         except DialogueStorageError as exc:
+            self.storage_blocked = True
             messagebox.showerror("読み込みエラー", str(exc))
             self.status_var.set(f"読み込みエラー: {exc}")
             return
         if loaded is None:
+            self.storage_blocked = False
             messagebox.showinfo("読み込み", "保存済みの対話がありません")
             return
         previous_store = self.store
@@ -1451,6 +1604,7 @@ class LLMDialogueEditorApp(tk.Tk):
             self.store = previous_store
             return
         self.plot = repaired
+        self.storage_blocked = False
         self.request_text.delete("1.0", "end")
         self.refresh_request_history()
         self.context_panel.set_context(repaired.get("interaction_context"))
@@ -1590,6 +1744,9 @@ class LLMDialogueEditorApp(tk.Tk):
             self.wake_generation_queue()
 
     def reset_plot(self):
+        if self.is_generating:
+            self.status_var.set("生成をキャンセルするか、保存完了後に初期化してください")
+            return
         self.plot = create_initial_plot(
             self.participant_var.get(),
             scene_id=self.scene_id_var.get(),
@@ -1610,14 +1767,24 @@ class LLMDialogueEditorApp(tk.Tk):
         self.status_var.set("初期対話に戻しました")
 
     def current_runtime_turns(self):
+        if getattr(self, "storage_blocked", False):
+            return []
         self.apply_current_tts_settings()
         return plot_to_runtime_turns(self.plot)
 
     def current_audio_plot(self):
+        if getattr(self, "storage_blocked", False):
+            raise ValueError("保存状態を確認するため、会話を再読込してください")
         self.apply_current_tts_settings()
         return copy.deepcopy(self.plot)
 
     def show_run_tab(self):
+        if self.is_generating:
+            self.status_var.set("生成をキャンセルするか、保存完了後に実演してください")
+            return
+        if getattr(self, "storage_blocked", False):
+            messagebox.showerror("保存状態の確認", "会話を再読込してから実演してください", parent=self)
+            return
         if self.run_tab is not None:
             self.run_tab.show_overview(self.current_runtime_turns(), label="LLM生成対話")
         self.notebook.select(3)

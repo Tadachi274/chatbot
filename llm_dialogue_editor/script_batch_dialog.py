@@ -79,9 +79,9 @@ class ScriptBatchDialog(tk.Toplevel):
         self.edit_controls.append(review_toggle)
         preset_row = ui.frame(case_page, bg="main_card")
         preset_row.pack(fill="x", pady=6)
-        self.case_preset = tk.StringVar(value="9シーン × 各2件")
+        self.case_preset = tk.StringVar(value="5シーン × 各2件")
         preset = ttk.Combobox(preset_row, state="readonly", textvariable=self.case_preset,
-                              values=("9シーン × 各2件", "従来の案内・家事8件"))
+                              values=("5シーン × 各2件", "従来の案内・家事8件"))
         preset.pack(side="left")
         preset.bind("<<ComboboxSelected>>", self.change_cases)
         self.preset_picker = preset
@@ -140,7 +140,7 @@ class ScriptBatchDialog(tk.Toplevel):
         if self.busy:
             return
         self.selected_id = None
-        self.cases = research_script_cases() if self.case_preset.get() == "9シーン × 各2件" else default_script_cases()
+        self.cases = research_script_cases() if self.case_preset.get() == "5シーン × 各2件" else default_script_cases()
         self.table.delete(*self.table.get_children())
         for case in self.cases:
             self.table.insert("", "end", iid=case["id"], values=(case["title"], "待機"))

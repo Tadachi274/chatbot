@@ -52,6 +52,38 @@ API認証の確認だけなら、起動コマンドの代わりに `python -m ch
 - AITalkで音声を生成するには別途AITalkのTTSサーバーが、ニコラで再生・動作させるには既存のロボット側サービスとネットワーク接続が必要です。接続先が元の環境と違う場合は `chatbot/robot_style_editor/config.py` の `RUNTIME_ENV_PRESETS` を確認してください。このZIPには外部サービスの実行環境は同梱していません。
 - 保存データ・音声キャッシュ・台本の出力先は、使い始めてから作られます。展開先は書き込み可能な場所にしてください。
 
+## 傾聴うなづき
+
+MaAI をアプリと同じ仮想環境にインストールするには、仮想環境を有効にした PowerShell で次を実行してください。
+
+```powershell
+python -m pip install "maai==0.2.28" "silero-vad==6.2.0"
+```
+
+Silero VAD は直近の音声に人の声があったかを確認し、MaAI の傾聴うなづき候補の送信に使います。MaAI 用に別の Python 環境を指定している場合は、その環境に両方をインストールしてください。
+
+### Windows で shm.dll のエラーが出る場合
+
+次のようなエラーが出る場合は、Visual C++ ランタイムの不足が考えられます。PyTorch の公式 GitHub でも同じ `shm.dll` のエラーが報告されています。[PyTorch のエラー報告](https://github.com/pytorch/pytorch/issues/156620)
+
+```text
+[WinError 126] 指定されたモジュールが見つかりません。
+Error loading "...\site-packages\torch\lib\shm.dll" or one of its dependencies.
+```
+
+**1. Visual C++ Redistributable をインストールする**
+
+一般的な 64bit の Intel・AMD 搭載 Windows PC では、以下から x64 版をダウンロードしてください。
+
+[Microsoft Visual C++ Redistributable（x64）ダウンロード](https://aka.ms/vc14/vc_redist.x64.exe)
+
+[Microsoft 公式説明ページ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist/)
+
+1. ダウンロードした `vc_redist.x64.exe` を実行する。
+2. インストールする（既に入っている場合は「修復」を選択）。
+3. Windows を再起動する。
+4. PowerShell を開いて、アプリを使う仮想環境を有効化する。
+
 ## 会話とアンケートの持ち出し
 
 `chatbot/llm_dialogue_editor/data/` 内に `save_json/`（会話・要望履歴）と `survey_responses/`（アンケート回答）をまとめて保存します。データ送信時は `data` フォルダ全体をZIPにしてください。参加者情報や要望原文が含まれるので取り扱いに注意してください。

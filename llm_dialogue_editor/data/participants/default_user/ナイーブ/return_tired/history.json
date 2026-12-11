@@ -774,6 +774,630 @@
         "created_at": "2026-12-08T19:18:44"
       },
       "submitted_request": "笑顔が欲しい"
+    },
+    {
+      "id": "repair_354b9949fdf04ef1ad2cfaeeb44de005",
+      "operation": "audio_prepare",
+      "user_request": "",
+      "summary": "保存済みの音声準備・実測長に合わせた時間配置調整",
+      "changes": [
+        "turn_001は実測0.9321875秒で、再配置する既存動作はありません。動作や末尾の間は追加しません。",
+        "turn_003の意味境界は「ねぎらい→休息の勧め」「休息の勧め→飲み物の申し出」と解釈しました。各境界の間は変更前0.4秒→変更後0.4秒を維持します。実測長を加算した各音声の開始は0秒、1.2379375秒、3.166秒です。間の変更は不要なのでpausesは省略します。",
+        "7d6ea226-2a9c-4322-b468-62e9eff1f8a7は、相手の疲れへの受け止めを示す冒頭の動作として、d11ff78f-5369-4bad-b07d-47cb3f94fb04「お疲れさま。」の開始に対応させます。対象音声区間は0〜0.8379375秒、開始0秒・指定時間0.6秒を維持します。発話冒頭のため前倒しは0秒とし、語句全体を覆うように動作時間を引き延ばしません。動作の実時間・回数は既存プリセットに従い、重複配置しません。",
+        "turn_005では954a4664-8911-4f63-b48d-0ddb58cab99dの実測長1.49725秒を基準に確認しました。95cf2606-e18b-4715-b062-9cc3cc1634e7は受諾を示す「今、」を対象とし、語句区間を約0〜0.3秒と推定します。開始0秒・保持0.4秒を維持し、前倒しは冒頭のため0秒、語句後の余韻は約0.1秒とします。通常の承諾なので強い笑顔を約1秒へ延長しません。",
+        "a1e93ac8-5762-48d2-8769-a771c17a9c97は、同じ音声の「持ってくるね」を対象とし、語句区間を約0.5〜1.3秒と推定します。開始0.4秒・保持1秒を維持し、約0.1秒の前倒しと約0.1秒の余韻を確保します。先行する短い笑顔から落ち着いた笑顔へ切り替える順序を保ち、終了1.4秒は実測音声内に収まります。",
+        "56098a37-2b9f-4bc5-a08b-e087f6068067は、同じ音声の冒頭「今、」による承諾に対応させ、開始0秒・指定時間0.6秒を維持します。対象語句は約0〜0.3秒との推定で、前倒しは0秒です。指定時間の後半には語句後の余裕がありますが、うなずき自体の速度・回数を変える指定ではありません。",
+        "語句区間は音声全体の実測長からの推定であり、単語単位の厳密同期ではありません。全ターンのsilence_hold_sec=0.4、additional_delay_sec=0.2およびその他の現行応答設定を保持し、複数文のユーザー発話を理由に終了判定を延ばしません。"
+      ],
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-12-09T16:31:44",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "edb61281-8922-4c11-a02b-0c7c255f2831",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "帰宅の挨拶"
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_002",
+            "speaker": "user",
+            "text": "ただいま。今日はずいぶん歩いて、足が疲れた。"
+          },
+          {
+            "id": "turn_003",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "d11ff78f-5369-4bad-b07d-47cb3f94fb04",
+                "type": "sentence",
+                "text": "お疲れさま。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "ねぎらい",
+                "topic": "外出による疲れ",
+                "discourse_group": "疲れへのねぎらい"
+              },
+              {
+                "id": "08d7ea18-8074-4f0a-8e7a-7539d8116bd6",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "f30c930d-708e-416c-99d0-2bed73c91069",
+                "type": "sentence",
+                "text": "座ってひと息ついてね。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "休息の勧め",
+                "topic": "帰宅後の休息",
+                "discourse_group": "休息の提案"
+              },
+              {
+                "id": "011191bc-0614-4be3-8574-d4bf54f294da",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "6bb35a8a-e73d-481a-8d4e-c06ab251d5ee",
+                "type": "sentence",
+                "text": "何か飲む？",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "飲み物の申し出",
+                "topic": "飲み物",
+                "discourse_group": "飲み物の希望確認"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "acknowledgment",
+                "reason": "turn_002の「ずいぶん歩いて、足が疲れた」の終了確定直後に、疲れを受け止めたことを穏やかに示す。応答冒頭との二重配置はしない。",
+                "id": "7d6ea226-2a9c-4322-b468-62e9eff1f8a7"
+              }
+            ]
+          },
+          {
+            "id": "turn_004",
+            "speaker": "user",
+            "text": "うん、水をもらえると助かる。"
+          },
+          {
+            "id": "turn_005",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "954a4664-8911-4f63-b48d-0ddb58cab99d",
+                "type": "sentence",
+                "text": "今、持ってくるね。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "依頼の受諾と支援行動の予告",
+                "topic": "水の用意",
+                "discourse_group": "水を用意する応答"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 2,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 0.4,
+                "reason": "水を用意する依頼の受諾に、参照指定の笑顔を用いる。通常の承諾なので約1秒の保持はせず、仮尺内で短く表出する。",
+                "id": "95cf2606-e18b-4715-b062-9cc3cc1634e7"
+              },
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0.4,
+                "duration_sec": 1,
+                "reason": "開口した笑顔を発話全体に保持せず、閉口した落ち着いた笑顔へ移行する必須の後続表情。基本表情への復帰を重複指定するものではなく、配置は仮のものとする。",
+                "id": "a1e93ac8-5762-48d2-8769-a771c17a9c97"
+              },
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "response_onset",
+                "reason": "「今、持ってくるね。」の冒頭に合わせ、水の依頼への承諾を示す。語句との配置は暫定とし、同じ切り替えで発話前のうなづきは追加しない。",
+                "id": "56098a37-2b9f-4bc5-a08b-e087f6068067"
+              }
+            ]
+          },
+          {
+            "id": "turn_006",
+            "speaker": "user",
+            "text": "ありがとう。しばらくここで休もうかな。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "research_audio": {
+          "skipped": true,
+          "timing_provisional": true
+        },
+        "updated_at": "2026-12-09T16:33:51"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "return_tired",
+          "scene_label": "疲れて帰宅",
+          "created_at": "2026-12-09T16:31:44",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "edb61281-8922-4c11-a02b-0c7c255f2831",
+                "type": "sentence",
+                "text": "おかえりなさい。",
+                "duration_sec": 0.9321875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "帰宅の挨拶",
+                "audio": {
+                  "key": "245e58f52a41b4a6ff926eba0201f2f705828cacc9bca19be841124c4599748b",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "170455a7236808e8a0a082c4",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9321875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_002",
+            "speaker": "user",
+            "text": "ただいま。今日はずいぶん歩いて、足が疲れた。"
+          },
+          {
+            "id": "turn_003",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "d11ff78f-5369-4bad-b07d-47cb3f94fb04",
+                "type": "sentence",
+                "text": "お疲れさま。",
+                "duration_sec": 0.8379375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "ねぎらい",
+                "topic": "外出による疲れ",
+                "discourse_group": "疲れへのねぎらい",
+                "audio": {
+                  "key": "782d2b98d2ca6e7348e3ef143ade5e30ede4c84167be268fd42207fbffca4a63",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b00869b01f486497b1b0a3da",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.8379375
+                }
+              },
+              {
+                "id": "08d7ea18-8074-4f0a-8e7a-7539d8116bd6",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "f30c930d-708e-416c-99d0-2bed73c91069",
+                "type": "sentence",
+                "text": "座ってひと息ついてね。",
+                "duration_sec": 1.5280625,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "休息の勧め",
+                "topic": "帰宅後の休息",
+                "discourse_group": "休息の提案",
+                "audio": {
+                  "key": "603bcd6cca17d0621914231a8dfadd35b1bc8a6307ed8dd7cbd4440a6695e6c9",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "37f55f7e2855c52844909e23",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.5280625
+                }
+              },
+              {
+                "id": "011191bc-0614-4be3-8574-d4bf54f294da",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "6bb35a8a-e73d-481a-8d4e-c06ab251d5ee",
+                "type": "sentence",
+                "text": "何か飲む？",
+                "duration_sec": 0.8364375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "飲み物の申し出",
+                "topic": "飲み物",
+                "discourse_group": "飲み物の希望確認",
+                "audio": {
+                  "key": "e845a1bbff1e342a5286ba9f1a031ff9cb52177e30686a47072c95d1f17b2654",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "43516b64fedff68c1b1aaf8a",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.8364375
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "acknowledgment",
+                "reason": "turn_002の「ずいぶん歩いて、足が疲れた」の終了確定直後に、疲れを受け止めたことを穏やかに示す。応答冒頭との二重配置はしない。",
+                "id": "7d6ea226-2a9c-4322-b468-62e9eff1f8a7"
+              }
+            ]
+          },
+          {
+            "id": "turn_004",
+            "speaker": "user",
+            "text": "うん、水をもらえると助かる。"
+          },
+          {
+            "id": "turn_005",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "954a4664-8911-4f63-b48d-0ddb58cab99d",
+                "type": "sentence",
+                "text": "今、持ってくるね。",
+                "duration_sec": 1.49725,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "依頼の受諾と支援行動の予告",
+                "topic": "水の用意",
+                "discourse_group": "水を用意する応答",
+                "audio": {
+                  "key": "5aa39a48945488b1053b70c41079f12a4d3bf9577a18bb68f6c971187d2ec49d",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "f114bbed3a675c76d587885f",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.49725
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 2,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 0.4,
+                "reason": "水を用意する依頼の受諾に、参照指定の笑顔を用いる。通常の承諾なので約1秒の保持はせず、仮尺内で短く表出する。",
+                "id": "95cf2606-e18b-4715-b062-9cc3cc1634e7"
+              },
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0.4,
+                "duration_sec": 1,
+                "reason": "開口した笑顔を発話全体に保持せず、閉口した落ち着いた笑顔へ移行する必須の後続表情。基本表情への復帰を重複指定するものではなく、配置は仮のものとする。",
+                "id": "a1e93ac8-5762-48d2-8769-a771c17a9c97"
+              },
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "response_onset",
+                "reason": "「今、持ってくるね。」の冒頭に合わせ、水の依頼への承諾を示す。語句との配置は暫定とし、同じ切り替えで発話前のうなづきは追加しない。",
+                "id": "56098a37-2b9f-4bc5-a08b-e087f6068067"
+              }
+            ]
+          },
+          {
+            "id": "turn_006",
+            "speaker": "user",
+            "text": "ありがとう。しばらくここで休もうかな。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-09T16:33:51"
+      },
+      "created_at": "2026-12-10T12:22:35",
+      "audio_retiming": {
+        "summary": "実測音声長に照らして全既存動作を確認しました。いずれも従来の対象語句に対応し、実測尺内に収まるため、機械的な縮尺変更はせず配置・保持時間を維持します。文間の間と返答条件も変更しません。",
+        "changes": [
+          "turn_001は実測0.9321875秒で、再配置する既存動作はありません。動作や末尾の間は追加しません。",
+          "turn_003の意味境界は「ねぎらい→休息の勧め」「休息の勧め→飲み物の申し出」と解釈しました。各境界の間は変更前0.4秒→変更後0.4秒を維持します。実測長を加算した各音声の開始は0秒、1.2379375秒、3.166秒です。間の変更は不要なのでpausesは省略します。",
+          "7d6ea226-2a9c-4322-b468-62e9eff1f8a7は、相手の疲れへの受け止めを示す冒頭の動作として、d11ff78f-5369-4bad-b07d-47cb3f94fb04「お疲れさま。」の開始に対応させます。対象音声区間は0〜0.8379375秒、開始0秒・指定時間0.6秒を維持します。発話冒頭のため前倒しは0秒とし、語句全体を覆うように動作時間を引き延ばしません。動作の実時間・回数は既存プリセットに従い、重複配置しません。",
+          "turn_005では954a4664-8911-4f63-b48d-0ddb58cab99dの実測長1.49725秒を基準に確認しました。95cf2606-e18b-4715-b062-9cc3cc1634e7は受諾を示す「今、」を対象とし、語句区間を約0〜0.3秒と推定します。開始0秒・保持0.4秒を維持し、前倒しは冒頭のため0秒、語句後の余韻は約0.1秒とします。通常の承諾なので強い笑顔を約1秒へ延長しません。",
+          "a1e93ac8-5762-48d2-8769-a771c17a9c97は、同じ音声の「持ってくるね」を対象とし、語句区間を約0.5〜1.3秒と推定します。開始0.4秒・保持1秒を維持し、約0.1秒の前倒しと約0.1秒の余韻を確保します。先行する短い笑顔から落ち着いた笑顔へ切り替える順序を保ち、終了1.4秒は実測音声内に収まります。",
+          "56098a37-2b9f-4bc5-a08b-e087f6068067は、同じ音声の冒頭「今、」による承諾に対応させ、開始0秒・指定時間0.6秒を維持します。対象語句は約0〜0.3秒との推定で、前倒しは0秒です。指定時間の後半には語句後の余裕がありますが、うなずき自体の速度・回数を変える指定ではありません。",
+          "語句区間は音声全体の実測長からの推定であり、単語単位の厳密同期ではありません。全ターンのsilence_hold_sec=0.4、additional_delay_sec=0.2およびその他の現行応答設定を保持し、複数文のユーザー発話を理由に終了判定を延ばしません。"
+        ],
+        "turns": [
+          {
+            "turn_id": "turn_001",
+            "behaviors": []
+          },
+          {
+            "turn_id": "turn_003",
+            "behaviors": [
+              {
+                "id": "7d6ea226-2a9c-4322-b468-62e9eff1f8a7",
+                "start_sec": 0,
+                "duration_sec": 0.6
+              }
+            ]
+          },
+          {
+            "turn_id": "turn_005",
+            "behaviors": [
+              {
+                "id": "95cf2606-e18b-4715-b062-9cc3cc1634e7",
+                "start_sec": 0,
+                "duration_sec": 0.4
+              },
+              {
+                "id": "a1e93ac8-5762-48d2-8769-a771c17a9c97",
+                "start_sec": 0.4,
+                "duration_sec": 1
+              },
+              {
+                "id": "56098a37-2b9f-4bc5-a08b-e087f6068067",
+                "start_sec": 0,
+                "duration_sec": 0.6
+              }
+            ]
+          }
+        ],
+        "retimed": true,
+        "model": "gpt-6.1-sol",
+        "instruction": "後から準備した実音声長に合わせ、既存の間と表情・動作の開始位置・保持時間を再配置する。previous_audio_timelineは準備前の仮時間と配置。現在のturnsのduration_secは実測値である。以前の配置がどの語句・意味のまとまりを対象にしていたかを読み取り、実測長で同じ対象に合わせ直す。単純な全体一律倍率ではなく音声単位ごとの長さと目的を使う。動作は対象語句の少し前から始め、後にも余裕を残す既存方針を守る。言葉・声質・音声単位・表情の種類・強さ・動作内容・ID・基本表情は変更しない。既存の明示的な間の好み・返答条件は維持し、音声長が変わっただけで発話終了判定や追加待ちを作り直さない。再配置が必要な既存動作は全件返し、不要な省略で旧時刻を残さない。間を変更する必要がなければpausesは省略し、末尾に間を追加しない。"
+      },
+      "method": "naive"
     }
   ],
   "method": "naive"

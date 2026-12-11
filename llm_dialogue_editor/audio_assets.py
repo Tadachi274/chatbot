@@ -73,10 +73,12 @@ def restore_measured_audio(plot, measured_plot):
 
 
 class DialogueAudioPreparer:
-    def __init__(self, client=None):
+    def __init__(self, client=None, cancellation_check=None):
         self.client = client
+        self.cancellation_check = cancellation_check or (lambda: None)
 
     def prepare(self, plot, progress=None):
+        self.cancellation_check()
         plot = copy.deepcopy(plot)
         settings = plot["runtime_defaults"]["tts"]
         client = self.client or TTSClient()
@@ -92,6 +94,7 @@ class DialogueAudioPreparer:
         if not units:
             raise ValueError("TTSを生成するロボ発話がありません")
         for index, (turn, segment) in enumerate(units, start=1):
+            self.cancellation_check()
             if progress:
                 progress(index - 1, len(units), "音声を生成・計測しています")
             key = audio_key(segment, settings)
@@ -113,11 +116,13 @@ class DialogueAudioPreparer:
             instructions = segment["voice"]["tts_instructions"]
             if client.is_robot_playback() and client.tts_engine == "aitalk":
                 remote = client.prepare_remote_audio(text=segment["text"], instructions=instructions)
+                self.cancellation_check()
             else:
                 AUDIO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
                 target = AUDIO_CACHE_DIR / f"{key}.wav"
                 if not target.exists():
                     raw = client.synthesize_to_wav(text=segment["text"], instructions=instructions, output_dir=AUDIO_CACHE_DIR)
+                    self.cancellation_check()
                     if raw is None:
                         raise ValueError("TTSから音声が返りませんでした")
                     trimmed = AUDIO_CACHE_DIR / f"{key}_{uuid4().hex}.wav"
@@ -130,7 +135,9 @@ class DialogueAudioPreparer:
                             Path(raw).unlink(missing_ok=True)
                 audio["wav_path"] = str(target.relative_to(BASE_DIR))
                 if client.is_robot_playback():
+                    self.cancellation_check()
                     remote = client.upload_remote_audio(target, segment["text"], instructions, instructions.get("tts_speaker_change"))
+                    self.cancellation_check()
                 else:
                     remote = None
                     audio["duration_sec"] = measured_duration(client.get_wav_duration_sec(target))
@@ -144,6 +151,7 @@ class DialogueAudioPreparer:
             original["audio"] = audio
             if progress:
                 progress(index, len(units), f"音声の長さ: {audio['duration_sec']:.2f}秒")
+        self.cancellation_check()
         if plot.get("research_audio"):
             plot["research_audio"]["skipped"] = False
         return plot

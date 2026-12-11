@@ -57,11 +57,14 @@ def validate_element_result(result):
 
 
 class DialoguePipeline:
-    def __init__(self, model=None, audio_preparer=None, position_resolver=None):
+    def __init__(self, model=None, audio_preparer=None, position_resolver=None, cancellation_check=None):
         self.model = model or os.environ.get(OPENAI_MODEL_ENV, OPENAI_MODEL_DEFAULT)
         self.audio_preparer = audio_preparer or DialogueAudioPreparer()
         self.position_resolver = position_resolver
         self.api_calls = []
+        self.cancellation_check = cancellation_check or (lambda: None)
+        if isinstance(self.audio_preparer, DialogueAudioPreparer):
+            self.audio_preparer.cancellation_check = self.cancellation_check
 
     def prepare_audio_and_retime(self, before, progress_callback=None):
         """Prepare existing speech, then re-place existing actions using real lengths."""
@@ -181,8 +184,10 @@ class DialoguePipeline:
         return plot, history_entry
 
     def emit_progress(self, callback, stage, message, data=None):
+        self.cancellation_check()
         if callback is not None:
             callback({"stage": stage, "message": message, "data": data or {}})
+        self.cancellation_check()
 
     def create_with_openai(self, request_text, participant_id, scene_id, scene_label, current_plot=None, progress_callback=None, interaction_context=None, request_history=None, analysis_enabled=REQUEST_ANALYSIS_DEFAULT, new_dialogue_context=None, generate_audio=True, method=None):
         if type(generate_audio) is not bool:
@@ -419,6 +424,7 @@ class DialoguePipeline:
         print(message, flush=True)
 
     def call_openai_json(self, prompt, timeout=LLM_TIMEOUT_SEC, label="LLM"):
+        self.cancellation_check()
         api_key = os.environ.get("OPENAI_API_KEY")
         if not api_key:
             raise DialogueGenerationError("OPENAI_API_KEY が設定されていません")
@@ -457,6 +463,7 @@ class DialoguePipeline:
                 "usage": raw.get("usage") or {},
             })
             text = self.extract_response_text(raw)
+            self.cancellation_check()
             result = json.loads(text)
             self.print_llm_log(label, "返ってきた返信要素 (JSON解析完了)", result)
             return result

@@ -56,6 +56,10 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         self.on_end = on_end
         self.end_policy = end_policy
         self.on_waveform = None
+        self.vad_end_policy = None
+        self.vad_max_age_sec = 0.35
+        self._vad_observed_at = None
+        self._vad_last_active_at = None
 
         self._state = VoiceActivityState()
         self._lock = threading.Lock()
@@ -75,6 +79,7 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
 
         if self.end_policy is not None:
             self.end_policy.reset()
+        self._vad_observed_at = None
         self._stream = sd.InputStream(
             channels=1,
             samplerate=self.samplerate,
@@ -134,6 +139,9 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                         self._above_start_since = None
                         if self.end_policy is not None:
                             self.end_policy.reset()
+                        if self.vad_end_policy is not None:
+                            self.vad_end_policy.reset()
+                            self._vad_last_active_at = now
 
                         callback = self.on_start
                         callback_t = now
@@ -152,7 +160,9 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                 )
                 if active:
                     self._last_above_end_t = now
-                if should_end:
+                vad_fresh = (self._vad_observed_at is not None
+                             and now - self._vad_observed_at <= self.vad_max_age_sec)
+                if should_end and not vad_fresh:
                     self._state.speaking = False
                     self._state.ended_at = now
 
@@ -170,6 +180,41 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                 callback(callback_t)
             except Exception as e:
                 print(f"[MIC_SOURCE] callback error: {e}", flush=True)
+
+    def observe_vad(self, windows, discontinuity=False):
+        """Apply timestamped VAD frames from the inference thread."""
+        now = time.monotonic()
+        newest_at = windows[-1][0]
+        if not 0 <= now - newest_at <= self.vad_max_age_sec:
+            return
+
+        ended_at = None
+        with self._lock:
+            if not self._running or self.vad_end_policy is None:
+                return
+            previous_at = self._vad_observed_at
+            if previous_at is not None and newest_at <= previous_at:
+                return
+            self._vad_observed_at = newest_at
+            if not self._state.speaking:
+                return
+            if (discontinuity or previous_at is None
+                    or now - previous_at > self.vad_max_age_sec):
+                self.vad_end_policy.reset()
+                # Start counting only once there is continuous evidence again.
+                self._vad_last_active_at = max(self._state.started_at, windows[0][0])
+            for at, active in windows:
+                if at < self._state.started_at or (previous_at is not None and at <= previous_at):
+                    continue
+                if self.vad_end_policy.observe(active, at, self._vad_last_active_at):
+                    self._state.speaking = False
+                    self._state.ended_at = ended_at = at
+                    break
+                if active:
+                    self._vad_last_active_at = at
+
+        if ended_at is not None and self.on_end is not None:
+            self.on_end(ended_at)
 
 
 class RobotActActivitySource(BaseVoiceActivitySource):

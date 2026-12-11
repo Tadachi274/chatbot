@@ -52,7 +52,7 @@ def load_codebook(path=CODEBOOK_PATH):
             if label == "除いて良いリスト":
                 excluded = True
                 continue
-            if excluded and label:
+            if excluded and label and label != "優しく":
                 exclusions.append({"text": label, "reason": values.get("D", ""), "cell": f"C{row.get('r')}:D{row.get('r')}"})
             match = re.fullmatch(r"(\d{3})\s+(.+)", label)
             if match and not excluded:
@@ -129,6 +129,8 @@ human_likenessはYes/No/Unknown、relationshipはPartner/Tool/Unknown。Neutral�
 根拠不足・同程度の肯定否定はUnknown、codes=[]。quotesは今回の原文からの正確な引用、reasonは短い理由。
 コードは複数選べる。「その他」は上位カテゴリへの肯定否定または関係性が明示された場合のみ。
 除外リストの要望も個別条件として残すが、単独では立場の根拠にしない。
+「優しく」と肯定的に求める要望は、単独でもhuman_likeness=Yes（104）とrelationship=Partner（205）の根拠にする。「その他」の明示条件に対する例外とし、今回の原文を引用する。
+「優しく」が否定されている場合はこの規則を適用しない。軸ごとに相反する明示的な要望があればそちらを優先する。「優しく」だけから声色・話速など具体的な話し方の好みは抽出しない。
 「情報が欲しい・メニューの提案」と「情報だけが欲しい」、「丁寧に」と「丁寧語など硬い表現のみ」を区別する。
 新しい個別の希望・禁止・限定をconditionsへ記載する。scopeは今回だけ・特定発話・今後継続など原文に沿う適用範囲。
 過去条件と矛盾する新しい明示条件だけsuperseded_condition_idsに既存IDを指定する。省略した過去条件は維持される。

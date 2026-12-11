@@ -15,6 +15,7 @@ from .maai_nod_worker import FRAME_BYTES
 
 
 PROBABILITY_THRESHOLD = 0.5
+AUDIO_BYTES_PER_SECOND = 16000 * 4
 MAX_CANDIDATE_AGE_SEC = 0.35
 COOLDOWN_SEC = 1.5
 STARTUP_TIMEOUT_SEC = 180
@@ -28,6 +29,7 @@ class ListeningNodSession:
         self.turn_lock = threading.Lock()
         self.turn = None
         self.speaking_turn = None
+        self.vad_receiver = None
         self.ready = threading.Event()
         self.stopped = threading.Event()
         self.audio = queue.Queue(maxsize=4)
@@ -46,11 +48,17 @@ class ListeningNodSession:
             self.speaking_turn = None
             self.turn = turn
 
+    def set_vad_receiver(self, turn, receiver):
+        with self.turn_lock:
+            if self.turn == turn:
+                self.vad_receiver = receiver
+
     def close_turn(self, turn=None):
         with self.turn_lock:
             if turn is None or self.turn == turn:
                 self.turn = None
                 self.speaking_turn = None
+                self.vad_receiver = None
 
     def capture(self, turn, samples, captured_at, speaking):
         with self.turn_lock:
@@ -170,16 +178,25 @@ class ListeningNodSession:
             last_turn, last_sequence = turn, sequence
             pending.extend(samples)
             while len(pending) >= FRAME_BYTES and turn == self.turn and not self.stopped.is_set():
+                frame_end = captured_at - (len(pending) - FRAME_BYTES) / AUDIO_BYTES_PER_SECOND
+                discontinuity = reset
                 process.stdin.write((b"1" if reset else b"0") + pending[:FRAME_BYTES])
                 process.stdin.flush()
                 del pending[:FRAME_BYTES]
                 reset = False
                 reply = self.receive(replies, INFERENCE_TIMEOUT_SEC)
+                with self.turn_lock:
+                    receiver = self.vad_receiver if turn == self.turn else None
+                if receiver is not None and reply and reply.get("vad_windows"):
+                    windows = [(frame_end - samples_ago / 16000, active)
+                               for samples_ago, active in reply["vad_windows"]]
+                    receiver(windows, discontinuity)
                 prediction = reply and reply.get("prediction")
                 if prediction is None:
                     continue
                 probability = prediction.get("probability", 0)
-                high = math.isfinite(probability) and probability >= PROBABILITY_THRESHOLD
+                high = (reply.get("recent_speech") is True
+                        and math.isfinite(probability) and probability >= PROBABILITY_THRESHOLD)
                 now = time.monotonic()
                 if high and not above_threshold and now >= next_nod_at and self.can_send(turn, captured_at, now):
                     kind = prediction.get("kind")
@@ -188,5 +205,6 @@ class ListeningNodSession:
                         params = {**NOD_PRESETS[PRESET_BY_KIND[kind]], "times": count}
                         if self.send_nod(self, turn, captured_at, params):
                             next_nod_at = now + COOLDOWN_SEC
-                            print(f"[MaAI] nod={kind} p={probability:.2f} times={count} speed={prediction.get('speed')}", flush=True)
+                            print(f"[MaAI] nod={kind} p={probability:.2f} times={count} "
+                                  f"speed={prediction.get('speed')} rms={reply.get('rms')}", flush=True)
                 above_threshold = high

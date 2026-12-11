@@ -47,7 +47,7 @@
           "id": "edb61281-8922-4c11-a02b-0c7c255f2831",
           "type": "sentence",
           "text": "おかえりなさい。",
-          "duration_sec": 1.8,
+          "duration_sec": 0.9321875,
           "voice": {
             "volume": 1.3,
             "rate": 1.0,
@@ -60,7 +60,15 @@
           "source_segment_ids": [],
           "communicative_function": "帰宅の挨拶",
           "topic": "帰宅",
-          "discourse_group": "帰宅の挨拶"
+          "discourse_group": "帰宅の挨拶",
+          "audio": {
+            "key": "245e58f52a41b4a6ff926eba0201f2f705828cacc9bca19be841124c4599748b",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "170455a7236808e8a0a082c4",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.9321875
+          }
         }
       ],
       "behaviors": []
@@ -84,7 +92,7 @@
           "id": "d11ff78f-5369-4bad-b07d-47cb3f94fb04",
           "type": "sentence",
           "text": "お疲れさま。",
-          "duration_sec": 1.8,
+          "duration_sec": 0.8379375,
           "voice": {
             "volume": 1.3,
             "rate": 1.0,
@@ -97,7 +105,15 @@
           "source_segment_ids": [],
           "communicative_function": "ねぎらい",
           "topic": "外出による疲れ",
-          "discourse_group": "疲れへのねぎらい"
+          "discourse_group": "疲れへのねぎらい",
+          "audio": {
+            "key": "782d2b98d2ca6e7348e3ef143ade5e30ede4c84167be268fd42207fbffca4a63",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "b00869b01f486497b1b0a3da",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.8379375
+          }
         },
         {
           "id": "08d7ea18-8074-4f0a-8e7a-7539d8116bd6",
@@ -108,7 +124,7 @@
           "id": "f30c930d-708e-416c-99d0-2bed73c91069",
           "type": "sentence",
           "text": "座ってひと息ついてね。",
-          "duration_sec": 1.8,
+          "duration_sec": 1.5280625,
           "voice": {
             "volume": 1.3,
             "rate": 1.0,
@@ -121,7 +137,15 @@
           "source_segment_ids": [],
           "communicative_function": "休息の勧め",
           "topic": "帰宅後の休息",
-          "discourse_group": "休息の提案"
+          "discourse_group": "休息の提案",
+          "audio": {
+            "key": "603bcd6cca17d0621914231a8dfadd35b1bc8a6307ed8dd7cbd4440a6695e6c9",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "37f55f7e2855c52844909e23",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.5280625
+          }
         },
         {
           "id": "011191bc-0614-4be3-8574-d4bf54f294da",
@@ -132,7 +156,7 @@
           "id": "6bb35a8a-e73d-481a-8d4e-c06ab251d5ee",
           "type": "sentence",
           "text": "何か飲む？",
-          "duration_sec": 1.8,
+          "duration_sec": 0.8364375,
           "voice": {
             "volume": 1.3,
             "rate": 1.0,
@@ -145,7 +169,15 @@
           "source_segment_ids": [],
           "communicative_function": "飲み物の申し出",
           "topic": "飲み物",
-          "discourse_group": "飲み物の希望確認"
+          "discourse_group": "飲み物の希望確認",
+          "audio": {
+            "key": "e845a1bbff1e342a5286ba9f1a031ff9cb52177e30686a47072c95d1f17b2654",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "43516b64fedff68c1b1aaf8a",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.8364375
+          }
         }
       ],
       "behaviors": [
@@ -179,7 +211,7 @@
           "id": "954a4664-8911-4f63-b48d-0ddb58cab99d",
           "type": "sentence",
           "text": "今、持ってくるね。",
-          "duration_sec": 1.8,
+          "duration_sec": 1.49725,
           "voice": {
             "volume": 1.3,
             "rate": 1.0,
@@ -192,7 +224,15 @@
           "source_segment_ids": [],
           "communicative_function": "依頼の受諾と支援行動の予告",
           "topic": "水の用意",
-          "discourse_group": "水を用意する応答"
+          "discourse_group": "水を用意する応答",
+          "audio": {
+            "key": "5aa39a48945488b1053b70c41079f12a4d3bf9577a18bb68f6c971187d2ec49d",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f114bbed3a675c76d587885f",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.49725
+          }
         }
       ],
       "behaviors": [
@@ -252,9 +292,5 @@
     "task": "",
     "relationship": ""
   },
-  "research_audio": {
-    "skipped": true,
-    "timing_provisional": true
-  },
-  "updated_at": "2026-12-09T16:33:51"
+  "updated_at": "2026-12-10T12:22:35"
 }

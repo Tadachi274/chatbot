@@ -1,0 +1,148 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    2,
+    3
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "medication_reminder",
+    "scene_label": "夜、薬のリマインドをするとき",
+    "created_at": "2026-12-09T19:14:16",
+    "method": "proposed"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 3,
+      "smile_overlay": {
+        "enabled": true,
+        "level": 1
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "cfb98c7b-9291-4b2b-8631-cc1c729e2687",
+          "type": "sentence",
+          "text": "ねえ、お薬がちょっと置いてけぼりだよ。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 0.85,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [
+            "66383726-7c17-4100-8d21-992b704ddfe7"
+          ],
+          "communicative_function": "服薬忘れへの注意喚起",
+          "topic": "薬の飲み忘れ",
+          "discourse_group": "注意喚起"
+        },
+        {
+          "id": "9bc6e288-553a-4f15-a74b-10e053fa68a7",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "001bc00c-fecd-4454-9f24-6fd51634eb5b",
+          "type": "sentence",
+          "text": "いつもの時間を過ぎてるけど、まだ飲んでないみたいだね。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 0.85,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.4
+          },
+          "source_segment_ids": [
+            "66383726-7c17-4100-8d21-992b704ddfe7"
+          ],
+          "communicative_function": "服薬予定時刻の超過と未服薬状況の確認",
+          "topic": "薬の飲み忘れ",
+          "discourse_group": "服薬状況の確認"
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 0.35,
+          "reason": "呼びかけに短い温かな笑顔を添え、軽いいじりを責めではなく親しみとして伝える。大きな感情変化ではないため、開口笑顔を約1秒保持せず短くする。時刻は仮尺に基づく暫定配置。",
+          "id": "c64c2136-879a-40df-988d-20f7055c969f"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.35,
+          "duration_sec": 1.45,
+          "reason": "開口笑顔の後続として、口を開けない穏やかな笑顔へ明示的に移行する。飲み忘れを面白がる演出を避け、優しい注意喚起につなげる。以後は同じ基本表情の重複イベントや復帰専用イベントを追加しない。時刻は暫定値。",
+          "id": "c57e13ae-4cb1-4512-85fc-675e60f5ff0a"
+        }
+      ]
+    },
+    {
+      "id": "turn_002",
+      "speaker": "user",
+      "text": "あ、うっかり忘れてた。教えてくれてありがとう。"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "research_audio": {
+    "skipped": true,
+    "timing_provisional": true
+  },
+  "updated_at": "2026-12-09T19:18:43"
+}

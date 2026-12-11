@@ -11,6 +11,7 @@ sample_audio/
 venv/
 nikolaデータ/
 資料/
+test/
 
 # ローカルテストと診断用コード
 /llm_dialogue_editor/test_*.py

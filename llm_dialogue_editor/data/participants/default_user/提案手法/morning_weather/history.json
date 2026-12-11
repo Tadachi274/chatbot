@@ -1,0 +1,2883 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "default_user",
+  "scene_id": "morning_weather",
+  "entries": [
+    {
+      "id": "revision_20261209_183119",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": false,
+      "user_request": "最初「」",
+      "request_analysis": {
+        "kind": "position-judgment.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "source": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1"
+        },
+        "codebook_snapshot": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1",
+          "rules": [
+            {
+              "code": "101",
+              "category": "Yes",
+              "label": "笑顔を好む",
+              "description": "笑顔についての好意的な意見を述べている、笑顔が欲しい、もっと笑ってほしい",
+              "examples": "",
+              "cell": "C4:E4"
+            },
+            {
+              "code": "102",
+              "category": "Yes",
+              "label": "人間らしい表情や動きを好む",
+              "description": "人間らしい表情や顔の動きについての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C5:E5"
+            },
+            {
+              "code": "103",
+              "category": "Yes",
+              "label": "人間らしい声を好む",
+              "description": "人間らしい声やトーン、ロボットの感情に合わせた声色についての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている、明るい声が欲しい、",
+              "examples": "１、感情に合わせた声色(嬉しい時に声高くするなど)\n２、柔らかい声で話してほしい\n３、機械的な音声や声質を好まない",
+              "cell": "C6:E6"
+            },
+            {
+              "code": "104",
+              "category": "Yes",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について好意的な意見を述べている",
+              "examples": "",
+              "cell": "C7:E7"
+            },
+            {
+              "code": "111",
+              "category": "No",
+              "label": "笑顔を好まない",
+              "description": "笑顔について否定的な意見を述べている、笑顔が怖い、",
+              "examples": "",
+              "cell": "C8:E8"
+            },
+            {
+              "code": "112",
+              "category": "No",
+              "label": "人間らしい表情を好まない",
+              "description": "右の例などこのサブカテゴリについて否定的な意見を述べている、人間らしい外見が怖い、ロボットらしい方が安心する",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C9:E9"
+            },
+            {
+              "code": "113",
+              "category": "No",
+              "label": "人間らしい声を好まない",
+              "description": "機械的な音声が良い、声に感情を乗せないでほしい、一定のトーンを好む",
+              "examples": "１、感情に合わせた声色を使わないでほしい\n２、人間らしい声である必要がない",
+              "cell": "C10:E10"
+            },
+            {
+              "code": "114",
+              "category": "No",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について否定的な意見を述べている",
+              "examples": "",
+              "cell": "C11:E11"
+            },
+            {
+              "code": "201",
+              "category": "Partner",
+              "label": "距離感が近いことを望む",
+              "description": "人間と同じくらいの距離感を望む。\nフランクさやフレンドリーさを望む。",
+              "examples": "１、フレンドリーな会話、親しみの湧く会話（情報のやり取り以外の雑談を望む、話し相手になってほしい\n２、砕けた言葉を利用してほしい、フランクな会話\n３、家族（妻・夫、親、子供、孫）と話す感じで話したい、",
+              "cell": "C14:E14"
+            },
+            {
+              "code": "202",
+              "category": "Partner",
+              "label": "発話重視",
+              "description": "相手を思った言葉を言ってくれると嬉しい。",
+              "examples": "１、労い・感謝の言葉（ありがとう、お疲れ様、ゆっくりしいや）\n２、気遣いの言葉（足元お気をつけて）\n３、共感する言葉（そうね、そうやね、それいいね）\n４、会話量少し長くしてほしい、質問の答えや返事だけで終わらない\n５、たまに注意や叱ることを望む（食べ過ぎじゃない？段差危ないよ）",
+              "cell": "C15:E15"
+            },
+            {
+              "code": "203",
+              "category": "Partner",
+              "label": "協働することを望む",
+              "description": "一緒にお手伝いをしたり、一緒に考えたり、共通の目標に向かって共に行動することを望む。\n指示したことを行うだけ、質問に答えてくれるだけでなく、一緒に何かすることを望む",
+              "examples": "",
+              "cell": "C16:E16"
+            },
+            {
+              "code": "204",
+              "category": "Partner",
+              "label": "気持ちの理解を望む",
+              "description": "こちら側の気持ちを受けた返事や声色を望む",
+              "examples": "",
+              "cell": "C17:E17"
+            },
+            {
+              "code": "205",
+              "category": "Partner",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがPartnerとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C18:E18"
+            },
+            {
+              "code": "211",
+              "category": "Tool",
+              "label": "一定の距離感を保つことを望む",
+              "description": "ロボットと人間に一定の距離感がほしい。ロボットはロボットであってほしい。\nフレンドリーさやフランクさを望まない。",
+              "examples": "１、距離感がほしい（淡白な方がありがたい、あんまり話さないで欲しい）\n２、丁寧語など硬い表現のみ",
+              "cell": "C19:E19"
+            },
+            {
+              "code": "212",
+              "category": "Tool",
+              "label": "性能重視",
+              "description": "必要な情報だけ返して欲しい、機能面についての言及が多い",
+              "examples": "１、人間が能動的に関わって使用する機能（音楽を流す、芸能人の声にするなど）がほしい。\n２、正しい読み方など不具合が気になる。",
+              "cell": "C20:E20"
+            },
+            {
+              "code": "213",
+              "category": "Tool",
+              "label": "気持ちを察しないでほしい",
+              "description": "こちら側の気持ちを理解しないでほしい",
+              "examples": "",
+              "cell": "C21:E21"
+            },
+            {
+              "code": "214",
+              "category": "Tool",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがToolとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C22:E22"
+            }
+          ],
+          "exclusions": [
+            {
+              "text": "間",
+              "reason": "会話の最低条件(例え高齢者であっても慌てや先を急ぐようになって間を詰めてほしい人もいれば、判断が鈍ってきたり行動やゆっくりになってきたからそれに合わせて欲しい人もいる)",
+              "cell": "C26:D26"
+            },
+            {
+              "text": "ゆっくり（聞きやすい速度）",
+              "reason": "会話の最低条件",
+              "cell": "C27:D27"
+            },
+            {
+              "text": "挨拶",
+              "reason": "会話の最低条件",
+              "cell": "C28:D28"
+            },
+            {
+              "text": "腕や手のジェスチャ",
+              "reason": "人間もロボットも使う",
+              "cell": "C29:D29"
+            },
+            {
+              "text": "情報が欲しい、メニューの提案など",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C30:D30"
+            },
+            {
+              "text": "過去の会話を覚えている",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C31:D31"
+            },
+            {
+              "text": "健康管理(薬の管理等機能面)",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C32:D32"
+            },
+            {
+              "text": "好みの学習",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C33:D33"
+            },
+            {
+              "text": "簡潔に・端的に",
+              "reason": "話し方の好み（情報量が多いのを好む人も少ないのを好む人もいる）",
+              "cell": "C34:D34"
+            },
+            {
+              "text": "反復確認",
+              "reason": "話し方の好み（反復確認が欲しい人も欲しくない人もいる）",
+              "cell": "C35:D35"
+            },
+            {
+              "text": "ロボ・自分から話しかける",
+              "reason": "話し方の好み（ロボから話しかけてほしい人も、自分から話しかけたい人もいる）",
+              "cell": "C36:D36"
+            },
+            {
+              "text": "選択肢の提示",
+              "reason": "話し方の好み（選択肢を提示して欲しい人も決めて欲しい人もいる）",
+              "cell": "C37:D37"
+            },
+            {
+              "text": "優しく",
+              "reason": "抽象的で判断できない",
+              "cell": "C38:D38"
+            },
+            {
+              "text": "丁寧に",
+              "reason": "抽象的で判断できない",
+              "cell": "C39:D39"
+            },
+            {
+              "text": "ロボットの限界を教えてほしい",
+              "reason": "嘘をつかれたら困るという最低限の望み",
+              "cell": "C40:D40"
+            }
+          ]
+        },
+        "result": {
+          "classifications": {
+            "human_likeness": {
+              "value": "Unknown",
+              "codes": [],
+              "quotes": [],
+              "reason": "今回の原文に人間らしさへの希望や評価がないため。"
+            },
+            "relationship": {
+              "value": "Unknown",
+              "codes": [],
+              "quotes": [],
+              "reason": "今回の原文に関係性への希望や評価がないため。"
+            }
+          },
+          "conditions": [],
+          "superseded_condition_ids": []
+        },
+        "previous_state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "transitions": [
+          {
+            "axis": "human_likeness",
+            "before": "Unknown",
+            "after": "Unknown",
+            "action": "no_evidence",
+            "global_adjustment": "not_requested"
+          },
+          {
+            "axis": "relationship",
+            "before": "Unknown",
+            "after": "Unknown",
+            "action": "no_evidence",
+            "global_adjustment": "not_requested"
+          }
+        ],
+        "global_adjustment_applied": false,
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "task_status": "適用対象なし",
+        "routing_reason": "初期生成であり、具体的な個別条件は指定されていないため、場面に沿った会話生成のみを依頼する。"
+      },
+      "position_judgment": {
+        "kind": "position-judgment.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "source": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1"
+        },
+        "codebook_snapshot": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1",
+          "rules": [
+            {
+              "code": "101",
+              "category": "Yes",
+              "label": "笑顔を好む",
+              "description": "笑顔についての好意的な意見を述べている、笑顔が欲しい、もっと笑ってほしい",
+              "examples": "",
+              "cell": "C4:E4"
+            },
+            {
+              "code": "102",
+              "category": "Yes",
+              "label": "人間らしい表情や動きを好む",
+              "description": "人間らしい表情や顔の動きについての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C5:E5"
+            },
+            {
+              "code": "103",
+              "category": "Yes",
+              "label": "人間らしい声を好む",
+              "description": "人間らしい声やトーン、ロボットの感情に合わせた声色についての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている、明るい声が欲しい、",
+              "examples": "１、感情に合わせた声色(嬉しい時に声高くするなど)\n２、柔らかい声で話してほしい\n３、機械的な音声や声質を好まない",
+              "cell": "C6:E6"
+            },
+            {
+              "code": "104",
+              "category": "Yes",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について好意的な意見を述べている",
+              "examples": "",
+              "cell": "C7:E7"
+            },
+            {
+              "code": "111",
+              "category": "No",
+              "label": "笑顔を好まない",
+              "description": "笑顔について否定的な意見を述べている、笑顔が怖い、",
+              "examples": "",
+              "cell": "C8:E8"
+            },
+            {
+              "code": "112",
+              "category": "No",
+              "label": "人間らしい表情を好まない",
+              "description": "右の例などこのサブカテゴリについて否定的な意見を述べている、人間らしい外見が怖い、ロボットらしい方が安心する",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C9:E9"
+            },
+            {
+              "code": "113",
+              "category": "No",
+              "label": "人間らしい声を好まない",
+              "description": "機械的な音声が良い、声に感情を乗せないでほしい、一定のトーンを好む",
+              "examples": "１、感情に合わせた声色を使わないでほしい\n２、人間らしい声である必要がない",
+              "cell": "C10:E10"
+            },
+            {
+              "code": "114",
+              "category": "No",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について否定的な意見を述べている",
+              "examples": "",
+              "cell": "C11:E11"
+            },
+            {
+              "code": "201",
+              "category": "Partner",
+              "label": "距離感が近いことを望む",
+              "description": "人間と同じくらいの距離感を望む。\nフランクさやフレンドリーさを望む。",
+              "examples": "１、フレンドリーな会話、親しみの湧く会話（情報のやり取り以外の雑談を望む、話し相手になってほしい\n２、砕けた言葉を利用してほしい、フランクな会話\n３、家族（妻・夫、親、子供、孫）と話す感じで話したい、",
+              "cell": "C14:E14"
+            },
+            {
+              "code": "202",
+              "category": "Partner",
+              "label": "発話重視",
+              "description": "相手を思った言葉を言ってくれると嬉しい。",
+              "examples": "１、労い・感謝の言葉（ありがとう、お疲れ様、ゆっくりしいや）\n２、気遣いの言葉（足元お気をつけて）\n３、共感する言葉（そうね、そうやね、それいいね）\n４、会話量少し長くしてほしい、質問の答えや返事だけで終わらない\n５、たまに注意や叱ることを望む（食べ過ぎじゃない？段差危ないよ）",
+              "cell": "C15:E15"
+            },
+            {
+              "code": "203",
+              "category": "Partner",
+              "label": "協働することを望む",
+              "description": "一緒にお手伝いをしたり、一緒に考えたり、共通の目標に向かって共に行動することを望む。\n指示したことを行うだけ、質問に答えてくれるだけでなく、一緒に何かすることを望む",
+              "examples": "",
+              "cell": "C16:E16"
+            },
+            {
+              "code": "204",
+              "category": "Partner",
+              "label": "気持ちの理解を望む",
+              "description": "こちら側の気持ちを受けた返事や声色を望む",
+              "examples": "",
+              "cell": "C17:E17"
+            },
+            {
+              "code": "205",
+              "category": "Partner",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがPartnerとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C18:E18"
+            },
+            {
+              "code": "211",
+              "category": "Tool",
+              "label": "一定の距離感を保つことを望む",
+              "description": "ロボットと人間に一定の距離感がほしい。ロボットはロボットであってほしい。\nフレンドリーさやフランクさを望まない。",
+              "examples": "１、距離感がほしい（淡白な方がありがたい、あんまり話さないで欲しい）\n２、丁寧語など硬い表現のみ",
+              "cell": "C19:E19"
+            },
+            {
+              "code": "212",
+              "category": "Tool",
+              "label": "性能重視",
+              "description": "必要な情報だけ返して欲しい、機能面についての言及が多い",
+              "examples": "１、人間が能動的に関わって使用する機能（音楽を流す、芸能人の声にするなど）がほしい。\n２、正しい読み方など不具合が気になる。",
+              "cell": "C20:E20"
+            },
+            {
+              "code": "213",
+              "category": "Tool",
+              "label": "気持ちを察しないでほしい",
+              "description": "こちら側の気持ちを理解しないでほしい",
+              "examples": "",
+              "cell": "C21:E21"
+            },
+            {
+              "code": "214",
+              "category": "Tool",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがToolとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C22:E22"
+            }
+          ],
+          "exclusions": [
+            {
+              "text": "間",
+              "reason": "会話の最低条件(例え高齢者であっても慌てや先を急ぐようになって間を詰めてほしい人もいれば、判断が鈍ってきたり行動やゆっくりになってきたからそれに合わせて欲しい人もいる)",
+              "cell": "C26:D26"
+            },
+            {
+              "text": "ゆっくり（聞きやすい速度）",
+              "reason": "会話の最低条件",
+              "cell": "C27:D27"
+            },
+            {
+              "text": "挨拶",
+              "reason": "会話の最低条件",
+              "cell": "C28:D28"
+            },
+            {
+              "text": "腕や手のジェスチャ",
+              "reason": "人間もロボットも使う",
+              "cell": "C29:D29"
+            },
+            {
+              "text": "情報が欲しい、メニューの提案など",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C30:D30"
+            },
+            {
+              "text": "過去の会話を覚えている",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C31:D31"
+            },
+            {
+              "text": "健康管理(薬の管理等機能面)",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C32:D32"
+            },
+            {
+              "text": "好みの学習",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C33:D33"
+            },
+            {
+              "text": "簡潔に・端的に",
+              "reason": "話し方の好み（情報量が多いのを好む人も少ないのを好む人もいる）",
+              "cell": "C34:D34"
+            },
+            {
+              "text": "反復確認",
+              "reason": "話し方の好み（反復確認が欲しい人も欲しくない人もいる）",
+              "cell": "C35:D35"
+            },
+            {
+              "text": "ロボ・自分から話しかける",
+              "reason": "話し方の好み（ロボから話しかけてほしい人も、自分から話しかけたい人もいる）",
+              "cell": "C36:D36"
+            },
+            {
+              "text": "選択肢の提示",
+              "reason": "話し方の好み（選択肢を提示して欲しい人も決めて欲しい人もいる）",
+              "cell": "C37:D37"
+            },
+            {
+              "text": "優しく",
+              "reason": "抽象的で判断できない",
+              "cell": "C38:D38"
+            },
+            {
+              "text": "丁寧に",
+              "reason": "抽象的で判断できない",
+              "cell": "C39:D39"
+            },
+            {
+              "text": "ロボットの限界を教えてほしい",
+              "reason": "嘘をつかれたら困るという最低限の望み",
+              "cell": "C40:D40"
+            }
+          ]
+        },
+        "result": {
+          "classifications": {
+            "human_likeness": {
+              "value": "Unknown",
+              "codes": [],
+              "quotes": [],
+              "reason": "今回の原文に人間らしさへの希望や評価がないため。"
+            },
+            "relationship": {
+              "value": "Unknown",
+              "codes": [],
+              "quotes": [],
+              "reason": "今回の原文に関係性への希望や評価がないため。"
+            }
+          },
+          "conditions": [],
+          "superseded_condition_ids": []
+        },
+        "previous_state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "transitions": [
+          {
+            "axis": "human_likeness",
+            "before": "Unknown",
+            "after": "Unknown",
+            "action": "no_evidence",
+            "global_adjustment": "not_requested"
+          },
+          {
+            "axis": "relationship",
+            "before": "Unknown",
+            "after": "Unknown",
+            "action": "no_evidence",
+            "global_adjustment": "not_requested"
+          }
+        ],
+        "global_adjustment_applied": false,
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "task_status": "適用対象なし",
+        "routing_reason": "初期生成であり、具体的な個別条件は指定されていないため、場面に沿った会話生成のみを依頼する。"
+      },
+      "method": "proposed",
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "初期生成であり、具体的な個別条件は指定されていないため、場面に沿った会話生成のみを依頼する。",
+        "position_task_decisions": [],
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "朝、ユーザーが起きてリビングに来て、同じ場所にいるロボットと朝の挨拶を交わし、今日の天気や気温について短く話す自然な会話を初期生成する。基本はロボット3発話とユーザー3発話の6ターンとし、情報を詰め込まない。天気や予想気温は会話用に仮定してよい。外出予定や天気の好みを既知として扱わない。今回の「最初『』」には具体的な開始セリフの指定がないため、空の発話や特定の言い回しを強制しない。試し用であることや起床後という場面から、特定の話し方・関係性・演出を追加しない。",
+          "allow_structure_change": false,
+          "continuing_conditions": []
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "expression": {
+          "enabled": false,
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "朝、ユーザーが起きてリビングに来て、同じ場所にいるロボットと朝の挨拶を交わし、今日の天気や気温について短く話す自然な会話を初期生成する。基本はロボット3発話とユーザー3発話の6ターンとし、情報を詰め込まない。天気や予想気温は会話用に仮定してよい。外出予定や天気の好みを既知として扱わない。今回の「最初『』」には具体的な開始セリフの指定がないため、空の発話や特定の言い回しを強制しない。試し用であることや起床後という場面から、特定の話し方・関係性・演出を追加しない。",
+            "allow_structure_change": false,
+            "continuing_conditions": []
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "morning_weather",
+          "label": "試し用：朝起きて天気の話をする",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+          "example_user_lines": [
+            "おはよう。今日の天気どう？"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": true,
+          "status": "完了",
+          "individual_conditions": [],
+          "conditions_authoritative": "この一覧は更新後の継続条件。過去履歴の矛盾する条件より優先する。",
+          "global_adjustment": "定型タスクはシステムで選択し、採否を要望分解担当が決める"
+        },
+        "new_dialogue_context": null,
+        "generate_audio": false,
+        "position_task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "朝のリビングで挨拶し、今日の天気と気温を短く話す6ターンの会話を生成しました。天気は晴れ、現在の気温は15度、予想最高気温は22度と仮定しています。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "ロボットの全3ターンを、原文を一切変えず、意味と伝達目的に沿って5つの音声単位に分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "声質への新規要望がないため、全5発話区間の現在値をそのまま引き継ぎます。分割・結合による複数の元声質の選択は不要であり、抽象参照に基づく追加調整や感情付与は行いません。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "朝の挨拶の完結を示す小さなうなづきを1回だけ追加します。時刻は supplied の仮の発話長に基づく暫定配置であり、音声との同期は未確認です。視線・首の向き・自動追従設定は変更しません。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "音声合成・計測は行われていないため、供給された暫定音声長を基準に確認しました。再配置が必要な変更はなく、既存の間・応答待ち・動作時刻を維持します。実音声との同期を確認したものではありません。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "ロボット3発話とユーザー3発話を交互に配置し、質問に応じて天気と気温を分けて伝える流れにしました。",
+        "具体的な開始セリフの指定はないため、通常の朝の挨拶から始めました。外出予定や天気の好み、特別な感情状態・関係性は設定していません。",
+        "天気と気温は会話用の仮定であり、ロボットが把握している情報として扱いました。不要な助言や家事の提案は加えていません。",
+        "turn_001は朝の挨拶として1単位を維持しました。",
+        "turn_003は天気予報と日中の予想気温を別の単位に分け、話題の違いに応じてdiscourse_groupを分けました。",
+        "turn_005は現在の気温の提示と朝の体感についての共感的な所感を別の単位に分けました。",
+        "各ターンの文字列、句読点、順序を保持しました。source_turnsが空のため、source_segment_idsはすべて空のリストとしました。",
+        "全5発話区間で変更前後の値を維持しました。rate・pitch・emphasisは各1.0、volumeは1.3、joy・anger・sadnessは各0.0です。現在値維持の指示を優先し、朝の挨拶や話題の境界を理由とした声質変更は加えていません。",
+        {
+          "turn_id": "turn_001",
+          "description": "「おはようございます」の終わり付近に、挨拶を締めくくる目的で小さくゆっくりした1回のうなづきを追加します。特別な感情状態は仮定しません。"
+        },
+        {
+          "turn_id": "turn_003",
+          "description": "天気と予想気温の情報提供であり、同意や特別な強調は必要ないため、うなづきは追加しません。"
+        },
+        {
+          "turn_id": "turn_005",
+          "description": "現在の気温への回答と体感の共有には、独立した受容・同意動作を必要とする明確な理由がないため、うなづきは追加しません。"
+        },
+        "turn_001：segment 6b0d9694-1a09-432c-a2d5-e228d5d64a4a の「おはようございます」の終わり付近を推定1.2〜1.8秒とし、behavior 26eb90c0-5e75-42f2-bd76-84ebcb02ea4c は開始1.2秒、duration_sec 0.6秒のまま維持します。追加の前倒し・余韻はともに0秒です。暫定発話長1.8秒内に収まり、挨拶の完結を示す既存の配置に矛盾がないためです。動作の実際の長さ・回数は既存プリセットに従い、引き延ばしません。",
+        "turn_003：a53dc9bf-b52a-4f9c-8f72-659b056cb88f から ec223494-0747-4553-9849-2c4bc09a6a2c への境界は、天気予報の提示から日中の予想気温への補足というまとまりの切り替えです。短く関連した情報のため、既存の文間0.4秒を維持します（変更前0.4秒→変更後0.4秒）。後半の暫定開始時刻は2.2秒のままです。",
+        "turn_005：dd30ea39-df2c-4870-8cb4-17d5608a1325 から f604a3ac-2607-44f6-9308-b0770ebf5ffe への境界は、現在気温の回答から朝の体感の共有への切り替えです。回答に密接な短い所感なので、既存の文間0.4秒を維持します（変更前0.4秒→変更後0.4秒）。後半の暫定開始時刻は2.2秒のままです。",
+        "全対象ターンで、発話終了判定の silence_hold_sec 0.4秒と、判定後の additional_delay_sec 0.2秒を維持します。文間は既存の明示的な間をそのまま使用するため pauses は出力せず、末尾の間や新規動作も追加しません。"
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "morning_weather",
+        "label": "試し用：朝起きて天気の話をする",
+        "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+        "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+        "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+        "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+        "example_user_lines": [
+          "おはよう。今日の天気どう？"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-09T18:29:28",
+          "method": "proposed"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-09T18:29:28",
+          "method": "proposed"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "6b0d9694-1a09-432c-a2d5-e228d5d64a4a",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "朝の挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "朝の挨拶"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 1.2,
+                "duration_sec": 0.6,
+                "reason": "「おはようございます」の終わり付近で、朝の挨拶の完結を示す。仮の発話長に基づく暫定配置。",
+                "id": "26eb90c0-5e75-42f2-bd76-84ebcb02ea4c"
+              }
+            ]
+          },
+          {
+            "id": "turn_002",
+            "speaker": "user",
+            "text": "おはよう。今日はどんな天気？"
+          },
+          {
+            "id": "turn_003",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "a53dc9bf-b52a-4f9c-8f72-659b056cb88f",
+                "type": "sentence",
+                "text": "今日は晴れの予報です。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "天気予報の提示",
+                "topic": "今日の天気",
+                "discourse_group": "今日の天気予報"
+              },
+              {
+                "id": "a53dc9bf-b52a-4f9c-8f72-659b056cb88f_audio_gap_ec223494-0747-4553-9849-2c4bc09a6a2c",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "ec223494-0747-4553-9849-2c4bc09a6a2c",
+                "type": "sentence",
+                "text": "日中は22度くらいまで上がりそうですよ。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "予想気温の補足",
+                "topic": "日中の気温",
+                "discourse_group": "日中の予想気温"
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_004",
+            "speaker": "user",
+            "text": "今は何度くらい？"
+          },
+          {
+            "id": "turn_005",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "dd30ea39-df2c-4870-8cb4-17d5608a1325",
+                "type": "sentence",
+                "text": "今は15度です。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "現在の気温への回答",
+                "topic": "現在の気温",
+                "discourse_group": "現在の気温の提示"
+              },
+              {
+                "id": "dd30ea39-df2c-4870-8cb4-17d5608a1325_audio_gap_f604a3ac-2607-44f6-9308-b0770ebf5ffe",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "f604a3ac-2607-44f6-9308-b0770ebf5ffe",
+                "type": "sentence",
+                "text": "朝はまだ少しひんやりしていますね。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "体感についての所感の共有",
+                "topic": "朝の涼しさ",
+                "discourse_group": "朝の体感の共有"
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_006",
+            "speaker": "user",
+            "text": "なるほど、昼間とはけっこう違うんだね。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "research_audio": {
+          "skipped": true,
+          "timing_provisional": true
+        }
+      },
+      "created_at": "2026-12-09T18:31:19",
+      "generation_metrics": {
+        "duration_sec": 77.816,
+        "api_call_count": 7,
+        "calls": [
+          {
+            "label": "立場判断LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 3.505,
+            "usage": {
+              "prompt_tokens": 3539,
+              "completion_tokens": 89,
+              "total_tokens": 3628,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3536,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 10.203,
+            "usage": {
+              "prompt_tokens": 2637,
+              "completion_tokens": 395,
+              "total_tokens": 3032,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 2634,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 10.15,
+            "usage": {
+              "prompt_tokens": 7417,
+              "completion_tokens": 467,
+              "total_tokens": 7884,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7414,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 11.442,
+            "usage": {
+              "prompt_tokens": 2012,
+              "completion_tokens": 662,
+              "total_tokens": 2674,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 2009,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 55,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 13.12,
+            "usage": {
+              "prompt_tokens": 4821,
+              "completion_tokens": 772,
+              "total_tokens": 5593,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4818,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 14.078,
+            "usage": {
+              "prompt_tokens": 5996,
+              "completion_tokens": 612,
+              "total_tokens": 6608,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5993,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 160,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 15.289,
+            "usage": {
+              "prompt_tokens": 4819,
+              "completion_tokens": 856,
+              "total_tokens": 5675,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4816,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 86,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 35094
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "initial_request": {
+        "id": "bc717d5663d24f9b8490bcac35a980b8",
+        "participant_id": "default_user",
+        "scene_id": "morning_weather",
+        "source_method": "free",
+        "request": "最初「」",
+        "created_at": "2026-12-09T18:29:43"
+      },
+      "submitted_request": "最初「」"
+    },
+    {
+      "id": "revision_20261209_184458",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": false,
+      "user_request": "最初「おはよう」と笑顔で言って欲しい",
+      "request_analysis": {
+        "kind": "position-judgment.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "source": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1"
+        },
+        "codebook_snapshot": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1",
+          "rules": [
+            {
+              "code": "101",
+              "category": "Yes",
+              "label": "笑顔を好む",
+              "description": "笑顔についての好意的な意見を述べている、笑顔が欲しい、もっと笑ってほしい",
+              "examples": "",
+              "cell": "C4:E4"
+            },
+            {
+              "code": "102",
+              "category": "Yes",
+              "label": "人間らしい表情や動きを好む",
+              "description": "人間らしい表情や顔の動きについての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C5:E5"
+            },
+            {
+              "code": "103",
+              "category": "Yes",
+              "label": "人間らしい声を好む",
+              "description": "人間らしい声やトーン、ロボットの感情に合わせた声色についての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている、明るい声が欲しい、",
+              "examples": "１、感情に合わせた声色(嬉しい時に声高くするなど)\n２、柔らかい声で話してほしい\n３、機械的な音声や声質を好まない",
+              "cell": "C6:E6"
+            },
+            {
+              "code": "104",
+              "category": "Yes",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について好意的な意見を述べている",
+              "examples": "",
+              "cell": "C7:E7"
+            },
+            {
+              "code": "111",
+              "category": "No",
+              "label": "笑顔を好まない",
+              "description": "笑顔について否定的な意見を述べている、笑顔が怖い、",
+              "examples": "",
+              "cell": "C8:E8"
+            },
+            {
+              "code": "112",
+              "category": "No",
+              "label": "人間らしい表情を好まない",
+              "description": "右の例などこのサブカテゴリについて否定的な意見を述べている、人間らしい外見が怖い、ロボットらしい方が安心する",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C9:E9"
+            },
+            {
+              "code": "113",
+              "category": "No",
+              "label": "人間らしい声を好まない",
+              "description": "機械的な音声が良い、声に感情を乗せないでほしい、一定のトーンを好む",
+              "examples": "１、感情に合わせた声色を使わないでほしい\n２、人間らしい声である必要がない",
+              "cell": "C10:E10"
+            },
+            {
+              "code": "114",
+              "category": "No",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について否定的な意見を述べている",
+              "examples": "",
+              "cell": "C11:E11"
+            },
+            {
+              "code": "201",
+              "category": "Partner",
+              "label": "距離感が近いことを望む",
+              "description": "人間と同じくらいの距離感を望む。\nフランクさやフレンドリーさを望む。",
+              "examples": "１、フレンドリーな会話、親しみの湧く会話（情報のやり取り以外の雑談を望む、話し相手になってほしい\n２、砕けた言葉を利用してほしい、フランクな会話\n３、家族（妻・夫、親、子供、孫）と話す感じで話したい、",
+              "cell": "C14:E14"
+            },
+            {
+              "code": "202",
+              "category": "Partner",
+              "label": "発話重視",
+              "description": "相手を思った言葉を言ってくれると嬉しい。",
+              "examples": "１、労い・感謝の言葉（ありがとう、お疲れ様、ゆっくりしいや）\n２、気遣いの言葉（足元お気をつけて）\n３、共感する言葉（そうね、そうやね、それいいね）\n４、会話量少し長くしてほしい、質問の答えや返事だけで終わらない\n５、たまに注意や叱ることを望む（食べ過ぎじゃない？段差危ないよ）",
+              "cell": "C15:E15"
+            },
+            {
+              "code": "203",
+              "category": "Partner",
+              "label": "協働することを望む",
+              "description": "一緒にお手伝いをしたり、一緒に考えたり、共通の目標に向かって共に行動することを望む。\n指示したことを行うだけ、質問に答えてくれるだけでなく、一緒に何かすることを望む",
+              "examples": "",
+              "cell": "C16:E16"
+            },
+            {
+              "code": "204",
+              "category": "Partner",
+              "label": "気持ちの理解を望む",
+              "description": "こちら側の気持ちを受けた返事や声色を望む",
+              "examples": "",
+              "cell": "C17:E17"
+            },
+            {
+              "code": "205",
+              "category": "Partner",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがPartnerとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C18:E18"
+            },
+            {
+              "code": "211",
+              "category": "Tool",
+              "label": "一定の距離感を保つことを望む",
+              "description": "ロボットと人間に一定の距離感がほしい。ロボットはロボットであってほしい。\nフレンドリーさやフランクさを望まない。",
+              "examples": "１、距離感がほしい（淡白な方がありがたい、あんまり話さないで欲しい）\n２、丁寧語など硬い表現のみ",
+              "cell": "C19:E19"
+            },
+            {
+              "code": "212",
+              "category": "Tool",
+              "label": "性能重視",
+              "description": "必要な情報だけ返して欲しい、機能面についての言及が多い",
+              "examples": "１、人間が能動的に関わって使用する機能（音楽を流す、芸能人の声にするなど）がほしい。\n２、正しい読み方など不具合が気になる。",
+              "cell": "C20:E20"
+            },
+            {
+              "code": "213",
+              "category": "Tool",
+              "label": "気持ちを察しないでほしい",
+              "description": "こちら側の気持ちを理解しないでほしい",
+              "examples": "",
+              "cell": "C21:E21"
+            },
+            {
+              "code": "214",
+              "category": "Tool",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがToolとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C22:E22"
+            }
+          ],
+          "exclusions": [
+            {
+              "text": "間",
+              "reason": "会話の最低条件(例え高齢者であっても慌てや先を急ぐようになって間を詰めてほしい人もいれば、判断が鈍ってきたり行動やゆっくりになってきたからそれに合わせて欲しい人もいる)",
+              "cell": "C26:D26"
+            },
+            {
+              "text": "ゆっくり（聞きやすい速度）",
+              "reason": "会話の最低条件",
+              "cell": "C27:D27"
+            },
+            {
+              "text": "挨拶",
+              "reason": "会話の最低条件",
+              "cell": "C28:D28"
+            },
+            {
+              "text": "腕や手のジェスチャ",
+              "reason": "人間もロボットも使う",
+              "cell": "C29:D29"
+            },
+            {
+              "text": "情報が欲しい、メニューの提案など",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C30:D30"
+            },
+            {
+              "text": "過去の会話を覚えている",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C31:D31"
+            },
+            {
+              "text": "健康管理(薬の管理等機能面)",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C32:D32"
+            },
+            {
+              "text": "好みの学習",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C33:D33"
+            },
+            {
+              "text": "簡潔に・端的に",
+              "reason": "話し方の好み（情報量が多いのを好む人も少ないのを好む人もいる）",
+              "cell": "C34:D34"
+            },
+            {
+              "text": "反復確認",
+              "reason": "話し方の好み（反復確認が欲しい人も欲しくない人もいる）",
+              "cell": "C35:D35"
+            },
+            {
+              "text": "ロボ・自分から話しかける",
+              "reason": "話し方の好み（ロボから話しかけてほしい人も、自分から話しかけたい人もいる）",
+              "cell": "C36:D36"
+            },
+            {
+              "text": "選択肢の提示",
+              "reason": "話し方の好み（選択肢を提示して欲しい人も決めて欲しい人もいる）",
+              "cell": "C37:D37"
+            },
+            {
+              "text": "優しく",
+              "reason": "抽象的で判断できない",
+              "cell": "C38:D38"
+            },
+            {
+              "text": "丁寧に",
+              "reason": "抽象的で判断できない",
+              "cell": "C39:D39"
+            },
+            {
+              "text": "ロボットの限界を教えてほしい",
+              "reason": "嘘をつかれたら困るという最低限の望み",
+              "cell": "C40:D40"
+            }
+          ]
+        },
+        "result": {
+          "classifications": {
+            "human_likeness": {
+              "value": "Yes",
+              "codes": [
+                "101"
+              ],
+              "quotes": [
+                "笑顔で言って欲しい"
+              ],
+              "reason": "笑顔で話すことを明示的に希望している。"
+            },
+            "relationship": {
+              "value": "Unknown",
+              "codes": [],
+              "quotes": [],
+              "reason": "挨拶の希望だけでは関係性を判断できない。"
+            }
+          },
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "最初に「おはよう」と笑顔で言う。",
+              "quote": "最初「おはよう」と笑顔で言って欲しい",
+              "scope": "会話の最初の挨拶"
+            }
+          ],
+          "superseded_condition_ids": []
+        },
+        "previous_state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "positions": {
+            "human_likeness": "Yes",
+            "relationship": "Unknown"
+          },
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "最初に「おはよう」と笑顔で言う。",
+              "quote": "最初「おはよう」と笑顔で言って欲しい",
+              "scope": "会話の最初の挨拶",
+              "id": "ca76906e67da7cf720fb"
+            }
+          ],
+          "exceptions": []
+        },
+        "transitions": [
+          {
+            "axis": "human_likeness",
+            "before": "Unknown",
+            "after": "Yes",
+            "action": "new_position",
+            "global_adjustment": "see_task_decisions"
+          },
+          {
+            "axis": "relationship",
+            "before": "Unknown",
+            "after": "Unknown",
+            "action": "no_evidence",
+            "global_adjustment": "not_requested"
+          }
+        ],
+        "global_adjustment_applied": true,
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [
+            {
+              "id": "YES-EXPRESSION-01",
+              "position": "YES",
+              "role": "expression",
+              "title": "基本笑顔と文脈に合った表情",
+              "instruction": "- 2026-12-03の追加指定: AffiliativeSmile・RewardSmile・WarmSmile・WaitSmileを含む全笑顔系emotionには、必ずsmile_overlay.enabled=true、level=1を併用する。基本表情・発話中・復帰途中の笑顔にも適用し、システムの正規化・実演変換でも保証する。笑顔禁止のときに笑顔を追加する意味ではなく、非笑顔表情にはこの規則でsmileを追加しない。\n\n- 担当: expression。\n- 基本は無表情よりもニコニコした笑顔とし、基本表情にAffiliativeSmile3を使う。待機中・相手の話を聞く際も含む。\n- 「おかえり」「頑張って作りますね」、褒めるとき、目を合わせる場面、挨拶、締めの言葉など、状況に合わせて大きな笑顔を使う。\n- 原資料の候補はRewardSmile2・RewardSmile3・WarmSmile2。全場面で同じ笑顔にせず、適切な種類・程度を選ぶ。\n- 発話中の口を開ける笑顔（RewardSmile3、WarmSmile2）は短くし、その後はAffiliativeSmile3＋smile1など口を開けない落ち着いた笑顔にする。感情が大きく動く場合のみ、強い笑顔を約1秒持続させてから落ち着いた笑顔にする。通常の発話で毎回1秒保持したり、発話全体を強い笑顔のままにしたりしない。表情担当は必要な落ち着いた笑顔の後続イベントも選ぶ。\n- ただし「任せて」など承諾・引き受けの表現では、既存の確定方針に従いRewardSmileではなくWarmSmile2を用いる。\n- 笑顔だけでなく会話を補助する表情も積極的に使い、話しかけていて楽しい豊かさを持たせる。文ごとの機械的な切り替えや、表情を出すためだけの台詞追加は行わない。\n- 利用できる正確な表情名・レベルは既存カタログから選ぶ。基本はemotion形式で指定し、独自の軸調整はしない。\n- 「目を合わせたら」は場面に応じた表情候補であり、実際のアイコンタクト検出機能を追加する意味ではない。観測できない目線一致を検出済みとして扱わない。"
+            },
+            {
+              "id": "YES-VOICE-01",
+              "position": "YES",
+              "role": "voice",
+              "title": "明るめ・高めの基準と文脈上の感情",
+              "instruction": "- 担当: voice。\n- 基本は少し明るめ・高め。具体的な基準はpitch=1.05、joy=0.4、sadness=0.4。\n- 原資料で指定していないvolume・rate・emphasis・angerを、このタスクから独自の固定値に置き換えない。現在値・継続条件と既存の声質参照表を使う。\n- 場面や発話内容に合う感情を持たせ、聞きやすくする。\n- 相手のテンションに合わせてロボットの声のテンションも変更する。ただし実音声から推定せず、台本の発言内容・状況から感情を推測する。\n- この基準値は全音声単位を常に同値へ固定する指示ではない。後述のToolとの組み合わせでは、相手の気持ちに合わせた変化は行わない。\n- 既存の親しみ・信頼性・淡々さ・テンション・焦り・申し訳ない・元気の基礎値対応、許容範囲、微小な感情変化は聞き分けづらいという参照情報を利用する。\n- 最終出力はvolume・rate・pitch・emphasis・joy・anger・sadnessの絶対値。抽象値をプロットの実行パラメータとして出さない。"
+            },
+            {
+              "id": "YES-MOTION-01",
+              "position": "YES",
+              "role": "motion",
+              "title": "自動機能への不要な介入をしない",
+              "instruction": "- 担当: motionへの制約。これだけなら新たな動作生成は不要。\n- 目線を合わせる・適宜瞬きする意図は、ニコラの自動動作に任せる。相手を見るためだけの首正面復帰、視線イベント、自動瞬きへの介入を生成しない。\n- 相手が話しているときのうなづきは今回実行しない。聞き手中のうなづき制御を新たに実装するタスクにしない。\n- この定型ルールから、お辞儀・うなづき・首動作を独自に追加しない。個別要望や確定した言葉に必要な既存動作は、従来の担当基準に従う。"
+            },
+            {
+              "id": "YES-TIMING-01",
+              "position": "YES",
+              "role": "timing",
+              "title": "表情・声質の変更後の配置",
+              "instruction": "- 発話中のRewardSmile3・WarmSmile2は短く配置し、表情担当が指定したAffiliativeSmile3＋smile1などの落ち着いた笑顔へつなぐ。感情が大きく動く場面のみ強い笑顔を約1秒保持する。タイミング担当は表情の種類を作り直さず、確定した強い笑顔→落ち着いた笑顔の順序を守る。\n\n- 担当: timing。表情・声質の変更に配置調整が必要な場合に有効化。\n- 確定したセリフとTTS実測長に合わせて、大きな笑顔などを意味のある語句・場面へ配置する。\n- 表情を急に切り替えたり、対象語句の瞬間だけに動作を押し込んだりしない。既存の前後に余裕を持たせる配置・基本表情への段階的な復帰方針を使う。\n- 基本表情の維持を目的とした同一emotionの定期再送は依頼しない。\n- Yesだからという理由だけで、間や発話終了判定を変更しない。"
+            }
+          ],
+          "triggered_axes": [
+            "human_likeness"
+          ],
+          "source": "POSITION_ROLE_TASKS.md",
+          "sha256": "2f7a7667fc6b13232ef309570e8f65326dcd2c63ee601a44d13d6266808afc39"
+        },
+        "task_decisions": [
+          {
+            "task_id": "YES-EXPRESSION-01",
+            "action": "apply",
+            "reason": "冒頭の笑顔指定と整合し、全体への適用を禁止・限定する個別条件はない。"
+          },
+          {
+            "task_id": "YES-VOICE-01",
+            "action": "apply",
+            "reason": "全体調整の基本タスクであり、表情だけの変更や声質変更の禁止は指定されていない。"
+          },
+          {
+            "task_id": "YES-MOTION-01",
+            "action": "exclude",
+            "reason": "個別の動作指定がなく、このタスクのみでは新規動作生成は不要なため、自動機能を維持して不要な介入を避ける。"
+          },
+          {
+            "task_id": "YES-TIMING-01",
+            "action": "apply",
+            "reason": "初期生成する音声と、適用する表情・声質を実音声長に合わせて配置し、冒頭の挨拶と笑顔を同期させる必要がある。"
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "初期生成として冒頭の「おはよう」を含む会話を作成し、その挨拶に笑顔を合わせる。明示的な変更範囲の限定はないため、提示された表情・声質・配置の全体調整を適用する。"
+      },
+      "position_judgment": {
+        "kind": "position-judgment.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "source": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1"
+        },
+        "codebook_snapshot": {
+          "file": "判断機構.xlsx",
+          "sha256": "0c2dafdfc7ef02c2af879db68b1813c824294cc9800d6197933c4a3e96ab3ec3",
+          "policy_version": "position-judgment.v1",
+          "rules": [
+            {
+              "code": "101",
+              "category": "Yes",
+              "label": "笑顔を好む",
+              "description": "笑顔についての好意的な意見を述べている、笑顔が欲しい、もっと笑ってほしい",
+              "examples": "",
+              "cell": "C4:E4"
+            },
+            {
+              "code": "102",
+              "category": "Yes",
+              "label": "人間らしい表情や動きを好む",
+              "description": "人間らしい表情や顔の動きについての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C5:E5"
+            },
+            {
+              "code": "103",
+              "category": "Yes",
+              "label": "人間らしい声を好む",
+              "description": "人間らしい声やトーン、ロボットの感情に合わせた声色についての言及\n右の例などこのサブカテゴリについて好意的な意見を述べている、明るい声が欲しい、",
+              "examples": "１、感情に合わせた声色(嬉しい時に声高くするなど)\n２、柔らかい声で話してほしい\n３、機械的な音声や声質を好まない",
+              "cell": "C6:E6"
+            },
+            {
+              "code": "104",
+              "category": "Yes",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について好意的な意見を述べている",
+              "examples": "",
+              "cell": "C7:E7"
+            },
+            {
+              "code": "111",
+              "category": "No",
+              "label": "笑顔を好まない",
+              "description": "笑顔について否定的な意見を述べている、笑顔が怖い、",
+              "examples": "",
+              "cell": "C8:E8"
+            },
+            {
+              "code": "112",
+              "category": "No",
+              "label": "人間らしい表情を好まない",
+              "description": "右の例などこのサブカテゴリについて否定的な意見を述べている、人間らしい外見が怖い、ロボットらしい方が安心する",
+              "examples": "１、笑顔以外の表情変化、\n２、人間らしい外見そのもの、\n３、視線の追従、\n４、瞬き、\n５、うなづき",
+              "cell": "C9:E9"
+            },
+            {
+              "code": "113",
+              "category": "No",
+              "label": "人間らしい声を好まない",
+              "description": "機械的な音声が良い、声に感情を乗せないでほしい、一定のトーンを好む",
+              "examples": "１、感情に合わせた声色を使わないでほしい\n２、人間らしい声である必要がない",
+              "cell": "C10:E10"
+            },
+            {
+              "code": "114",
+              "category": "No",
+              "label": "その他",
+              "description": "上記のサブカテゴリには属さないが、その他の人間らしい振る舞いや要素について否定的な意見を述べている",
+              "examples": "",
+              "cell": "C11:E11"
+            },
+            {
+              "code": "201",
+              "category": "Partner",
+              "label": "距離感が近いことを望む",
+              "description": "人間と同じくらいの距離感を望む。\nフランクさやフレンドリーさを望む。",
+              "examples": "１、フレンドリーな会話、親しみの湧く会話（情報のやり取り以外の雑談を望む、話し相手になってほしい\n２、砕けた言葉を利用してほしい、フランクな会話\n３、家族（妻・夫、親、子供、孫）と話す感じで話したい、",
+              "cell": "C14:E14"
+            },
+            {
+              "code": "202",
+              "category": "Partner",
+              "label": "発話重視",
+              "description": "相手を思った言葉を言ってくれると嬉しい。",
+              "examples": "１、労い・感謝の言葉（ありがとう、お疲れ様、ゆっくりしいや）\n２、気遣いの言葉（足元お気をつけて）\n３、共感する言葉（そうね、そうやね、それいいね）\n４、会話量少し長くしてほしい、質問の答えや返事だけで終わらない\n５、たまに注意や叱ることを望む（食べ過ぎじゃない？段差危ないよ）",
+              "cell": "C15:E15"
+            },
+            {
+              "code": "203",
+              "category": "Partner",
+              "label": "協働することを望む",
+              "description": "一緒にお手伝いをしたり、一緒に考えたり、共通の目標に向かって共に行動することを望む。\n指示したことを行うだけ、質問に答えてくれるだけでなく、一緒に何かすることを望む",
+              "examples": "",
+              "cell": "C16:E16"
+            },
+            {
+              "code": "204",
+              "category": "Partner",
+              "label": "気持ちの理解を望む",
+              "description": "こちら側の気持ちを受けた返事や声色を望む",
+              "examples": "",
+              "cell": "C17:E17"
+            },
+            {
+              "code": "205",
+              "category": "Partner",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがPartnerとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C18:E18"
+            },
+            {
+              "code": "211",
+              "category": "Tool",
+              "label": "一定の距離感を保つことを望む",
+              "description": "ロボットと人間に一定の距離感がほしい。ロボットはロボットであってほしい。\nフレンドリーさやフランクさを望まない。",
+              "examples": "１、距離感がほしい（淡白な方がありがたい、あんまり話さないで欲しい）\n２、丁寧語など硬い表現のみ",
+              "cell": "C19:E19"
+            },
+            {
+              "code": "212",
+              "category": "Tool",
+              "label": "性能重視",
+              "description": "必要な情報だけ返して欲しい、機能面についての言及が多い",
+              "examples": "１、人間が能動的に関わって使用する機能（音楽を流す、芸能人の声にするなど）がほしい。\n２、正しい読み方など不具合が気になる。",
+              "cell": "C20:E20"
+            },
+            {
+              "code": "213",
+              "category": "Tool",
+              "label": "気持ちを察しないでほしい",
+              "description": "こちら側の気持ちを理解しないでほしい",
+              "examples": "",
+              "cell": "C21:E21"
+            },
+            {
+              "code": "214",
+              "category": "Tool",
+              "label": "その他",
+              "description": "上記のサブカテゴリに属さないがToolとして関わりたい旨について言及している",
+              "examples": "",
+              "cell": "C22:E22"
+            }
+          ],
+          "exclusions": [
+            {
+              "text": "間",
+              "reason": "会話の最低条件(例え高齢者であっても慌てや先を急ぐようになって間を詰めてほしい人もいれば、判断が鈍ってきたり行動やゆっくりになってきたからそれに合わせて欲しい人もいる)",
+              "cell": "C26:D26"
+            },
+            {
+              "text": "ゆっくり（聞きやすい速度）",
+              "reason": "会話の最低条件",
+              "cell": "C27:D27"
+            },
+            {
+              "text": "挨拶",
+              "reason": "会話の最低条件",
+              "cell": "C28:D28"
+            },
+            {
+              "text": "腕や手のジェスチャ",
+              "reason": "人間もロボットも使う",
+              "cell": "C29:D29"
+            },
+            {
+              "text": "情報が欲しい、メニューの提案など",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C30:D30"
+            },
+            {
+              "text": "過去の会話を覚えている",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C31:D31"
+            },
+            {
+              "text": "健康管理(薬の管理等機能面)",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C32:D32"
+            },
+            {
+              "text": "好みの学習",
+              "reason": "PartnerでもToolでも解釈が可能",
+              "cell": "C33:D33"
+            },
+            {
+              "text": "簡潔に・端的に",
+              "reason": "話し方の好み（情報量が多いのを好む人も少ないのを好む人もいる）",
+              "cell": "C34:D34"
+            },
+            {
+              "text": "反復確認",
+              "reason": "話し方の好み（反復確認が欲しい人も欲しくない人もいる）",
+              "cell": "C35:D35"
+            },
+            {
+              "text": "ロボ・自分から話しかける",
+              "reason": "話し方の好み（ロボから話しかけてほしい人も、自分から話しかけたい人もいる）",
+              "cell": "C36:D36"
+            },
+            {
+              "text": "選択肢の提示",
+              "reason": "話し方の好み（選択肢を提示して欲しい人も決めて欲しい人もいる）",
+              "cell": "C37:D37"
+            },
+            {
+              "text": "優しく",
+              "reason": "抽象的で判断できない",
+              "cell": "C38:D38"
+            },
+            {
+              "text": "丁寧に",
+              "reason": "抽象的で判断できない",
+              "cell": "C39:D39"
+            },
+            {
+              "text": "ロボットの限界を教えてほしい",
+              "reason": "嘘をつかれたら困るという最低限の望み",
+              "cell": "C40:D40"
+            }
+          ]
+        },
+        "result": {
+          "classifications": {
+            "human_likeness": {
+              "value": "Yes",
+              "codes": [
+                "101"
+              ],
+              "quotes": [
+                "笑顔で言って欲しい"
+              ],
+              "reason": "笑顔で話すことを明示的に希望している。"
+            },
+            "relationship": {
+              "value": "Unknown",
+              "codes": [],
+              "quotes": [],
+              "reason": "挨拶の希望だけでは関係性を判断できない。"
+            }
+          },
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "最初に「おはよう」と笑顔で言う。",
+              "quote": "最初「おはよう」と笑顔で言って欲しい",
+              "scope": "会話の最初の挨拶"
+            }
+          ],
+          "superseded_condition_ids": []
+        },
+        "previous_state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "positions": {
+            "human_likeness": "Yes",
+            "relationship": "Unknown"
+          },
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "最初に「おはよう」と笑顔で言う。",
+              "quote": "最初「おはよう」と笑顔で言って欲しい",
+              "scope": "会話の最初の挨拶",
+              "id": "ca76906e67da7cf720fb"
+            }
+          ],
+          "exceptions": []
+        },
+        "transitions": [
+          {
+            "axis": "human_likeness",
+            "before": "Unknown",
+            "after": "Yes",
+            "action": "new_position",
+            "global_adjustment": "see_task_decisions"
+          },
+          {
+            "axis": "relationship",
+            "before": "Unknown",
+            "after": "Unknown",
+            "action": "no_evidence",
+            "global_adjustment": "not_requested"
+          }
+        ],
+        "global_adjustment_applied": true,
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [
+            {
+              "id": "YES-EXPRESSION-01",
+              "position": "YES",
+              "role": "expression",
+              "title": "基本笑顔と文脈に合った表情",
+              "instruction": "- 2026-12-03の追加指定: AffiliativeSmile・RewardSmile・WarmSmile・WaitSmileを含む全笑顔系emotionには、必ずsmile_overlay.enabled=true、level=1を併用する。基本表情・発話中・復帰途中の笑顔にも適用し、システムの正規化・実演変換でも保証する。笑顔禁止のときに笑顔を追加する意味ではなく、非笑顔表情にはこの規則でsmileを追加しない。\n\n- 担当: expression。\n- 基本は無表情よりもニコニコした笑顔とし、基本表情にAffiliativeSmile3を使う。待機中・相手の話を聞く際も含む。\n- 「おかえり」「頑張って作りますね」、褒めるとき、目を合わせる場面、挨拶、締めの言葉など、状況に合わせて大きな笑顔を使う。\n- 原資料の候補はRewardSmile2・RewardSmile3・WarmSmile2。全場面で同じ笑顔にせず、適切な種類・程度を選ぶ。\n- 発話中の口を開ける笑顔（RewardSmile3、WarmSmile2）は短くし、その後はAffiliativeSmile3＋smile1など口を開けない落ち着いた笑顔にする。感情が大きく動く場合のみ、強い笑顔を約1秒持続させてから落ち着いた笑顔にする。通常の発話で毎回1秒保持したり、発話全体を強い笑顔のままにしたりしない。表情担当は必要な落ち着いた笑顔の後続イベントも選ぶ。\n- ただし「任せて」など承諾・引き受けの表現では、既存の確定方針に従いRewardSmileではなくWarmSmile2を用いる。\n- 笑顔だけでなく会話を補助する表情も積極的に使い、話しかけていて楽しい豊かさを持たせる。文ごとの機械的な切り替えや、表情を出すためだけの台詞追加は行わない。\n- 利用できる正確な表情名・レベルは既存カタログから選ぶ。基本はemotion形式で指定し、独自の軸調整はしない。\n- 「目を合わせたら」は場面に応じた表情候補であり、実際のアイコンタクト検出機能を追加する意味ではない。観測できない目線一致を検出済みとして扱わない。"
+            },
+            {
+              "id": "YES-VOICE-01",
+              "position": "YES",
+              "role": "voice",
+              "title": "明るめ・高めの基準と文脈上の感情",
+              "instruction": "- 担当: voice。\n- 基本は少し明るめ・高め。具体的な基準はpitch=1.05、joy=0.4、sadness=0.4。\n- 原資料で指定していないvolume・rate・emphasis・angerを、このタスクから独自の固定値に置き換えない。現在値・継続条件と既存の声質参照表を使う。\n- 場面や発話内容に合う感情を持たせ、聞きやすくする。\n- 相手のテンションに合わせてロボットの声のテンションも変更する。ただし実音声から推定せず、台本の発言内容・状況から感情を推測する。\n- この基準値は全音声単位を常に同値へ固定する指示ではない。後述のToolとの組み合わせでは、相手の気持ちに合わせた変化は行わない。\n- 既存の親しみ・信頼性・淡々さ・テンション・焦り・申し訳ない・元気の基礎値対応、許容範囲、微小な感情変化は聞き分けづらいという参照情報を利用する。\n- 最終出力はvolume・rate・pitch・emphasis・joy・anger・sadnessの絶対値。抽象値をプロットの実行パラメータとして出さない。"
+            },
+            {
+              "id": "YES-MOTION-01",
+              "position": "YES",
+              "role": "motion",
+              "title": "自動機能への不要な介入をしない",
+              "instruction": "- 担当: motionへの制約。これだけなら新たな動作生成は不要。\n- 目線を合わせる・適宜瞬きする意図は、ニコラの自動動作に任せる。相手を見るためだけの首正面復帰、視線イベント、自動瞬きへの介入を生成しない。\n- 相手が話しているときのうなづきは今回実行しない。聞き手中のうなづき制御を新たに実装するタスクにしない。\n- この定型ルールから、お辞儀・うなづき・首動作を独自に追加しない。個別要望や確定した言葉に必要な既存動作は、従来の担当基準に従う。"
+            },
+            {
+              "id": "YES-TIMING-01",
+              "position": "YES",
+              "role": "timing",
+              "title": "表情・声質の変更後の配置",
+              "instruction": "- 発話中のRewardSmile3・WarmSmile2は短く配置し、表情担当が指定したAffiliativeSmile3＋smile1などの落ち着いた笑顔へつなぐ。感情が大きく動く場面のみ強い笑顔を約1秒保持する。タイミング担当は表情の種類を作り直さず、確定した強い笑顔→落ち着いた笑顔の順序を守る。\n\n- 担当: timing。表情・声質の変更に配置調整が必要な場合に有効化。\n- 確定したセリフとTTS実測長に合わせて、大きな笑顔などを意味のある語句・場面へ配置する。\n- 表情を急に切り替えたり、対象語句の瞬間だけに動作を押し込んだりしない。既存の前後に余裕を持たせる配置・基本表情への段階的な復帰方針を使う。\n- 基本表情の維持を目的とした同一emotionの定期再送は依頼しない。\n- Yesだからという理由だけで、間や発話終了判定を変更しない。"
+            }
+          ],
+          "triggered_axes": [
+            "human_likeness"
+          ],
+          "source": "POSITION_ROLE_TASKS.md",
+          "sha256": "2f7a7667fc6b13232ef309570e8f65326dcd2c63ee601a44d13d6266808afc39"
+        },
+        "task_decisions": [
+          {
+            "task_id": "YES-EXPRESSION-01",
+            "action": "apply",
+            "reason": "冒頭の笑顔指定と整合し、全体への適用を禁止・限定する個別条件はない。"
+          },
+          {
+            "task_id": "YES-VOICE-01",
+            "action": "apply",
+            "reason": "全体調整の基本タスクであり、表情だけの変更や声質変更の禁止は指定されていない。"
+          },
+          {
+            "task_id": "YES-MOTION-01",
+            "action": "exclude",
+            "reason": "個別の動作指定がなく、このタスクのみでは新規動作生成は不要なため、自動機能を維持して不要な介入を避ける。"
+          },
+          {
+            "task_id": "YES-TIMING-01",
+            "action": "apply",
+            "reason": "初期生成する音声と、適用する表情・声質を実音声長に合わせて配置し、冒頭の挨拶と笑顔を同期させる必要がある。"
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "初期生成として冒頭の「おはよう」を含む会話を作成し、その挨拶に笑顔を合わせる。明示的な変更範囲の限定はないため、提示された表情・声質・配置の全体調整を適用する。"
+      },
+      "method": "proposed",
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "初期生成として冒頭の「おはよう」を含む会話を作成し、その挨拶に笑顔を合わせる。明示的な変更範囲の限定はないため、提示された表情・声質・配置の全体調整を適用する。",
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "新規会話の最初はロボットが「おはよう」と挨拶する。朝の挨拶から今日の天気や気温について自然に短く話す会話を生成する。基本はロボットとユーザー各3発話とし、天気や気温の具体的な内容は会話用に仮定してよい。笑顔を演出するためだけのセリフは追加しない。",
+          "continuing_conditions": [],
+          "allow_structure_change": false
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "新規会話のロボット発話全体を対象とする。冒頭の「おはよう」も対象に含め、分割後の音声単位にも確定した声質を適切に引き継ぐ。個別の声質指定による例外はない。",
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "YES-VOICE-01",
+              "position": "YES",
+              "role": "voice",
+              "title": "明るめ・高めの基準と文脈上の感情",
+              "instruction": "- 担当: voice。\n- 基本は少し明るめ・高め。具体的な基準はpitch=1.05、joy=0.4、sadness=0.4。\n- 原資料で指定していないvolume・rate・emphasis・angerを、このタスクから独自の固定値に置き換えない。現在値・継続条件と既存の声質参照表を使う。\n- 場面や発話内容に合う感情を持たせ、聞きやすくする。\n- 相手のテンションに合わせてロボットの声のテンションも変更する。ただし実音声から推定せず、台本の発言内容・状況から感情を推測する。\n- この基準値は全音声単位を常に同値へ固定する指示ではない。後述のToolとの組み合わせでは、相手の気持ちに合わせた変化は行わない。\n- 既存の親しみ・信頼性・淡々さ・テンション・焦り・申し訳ない・元気の基礎値対応、許容範囲、微小な感情変化は聞き分けづらいという参照情報を利用する。\n- 最終出力はvolume・rate・pitch・emphasis・joy・anger・sadnessの絶対値。抽象値をプロットの実行パラメータとして出さない。"
+            }
+          ]
+        },
+        "expression": {
+          "element": "face",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "新規会話全体を対象とし、特に冒頭の「おはよう」は笑顔で言うことを確実に満たす。冒頭だけに表情変更を限定する要望ではない。部位別の独自調整は求めない。",
+          "continuing_conditions": [],
+          "needs_axis_adjustment": false,
+          "position_tasks": [
+            {
+              "id": "YES-EXPRESSION-01",
+              "position": "YES",
+              "role": "expression",
+              "title": "基本笑顔と文脈に合った表情",
+              "instruction": "- 2026-12-03の追加指定: AffiliativeSmile・RewardSmile・WarmSmile・WaitSmileを含む全笑顔系emotionには、必ずsmile_overlay.enabled=true、level=1を併用する。基本表情・発話中・復帰途中の笑顔にも適用し、システムの正規化・実演変換でも保証する。笑顔禁止のときに笑顔を追加する意味ではなく、非笑顔表情にはこの規則でsmileを追加しない。\n\n- 担当: expression。\n- 基本は無表情よりもニコニコした笑顔とし、基本表情にAffiliativeSmile3を使う。待機中・相手の話を聞く際も含む。\n- 「おかえり」「頑張って作りますね」、褒めるとき、目を合わせる場面、挨拶、締めの言葉など、状況に合わせて大きな笑顔を使う。\n- 原資料の候補はRewardSmile2・RewardSmile3・WarmSmile2。全場面で同じ笑顔にせず、適切な種類・程度を選ぶ。\n- 発話中の口を開ける笑顔（RewardSmile3、WarmSmile2）は短くし、その後はAffiliativeSmile3＋smile1など口を開けない落ち着いた笑顔にする。感情が大きく動く場合のみ、強い笑顔を約1秒持続させてから落ち着いた笑顔にする。通常の発話で毎回1秒保持したり、発話全体を強い笑顔のままにしたりしない。表情担当は必要な落ち着いた笑顔の後続イベントも選ぶ。\n- ただし「任せて」など承諾・引き受けの表現では、既存の確定方針に従いRewardSmileではなくWarmSmile2を用いる。\n- 笑顔だけでなく会話を補助する表情も積極的に使い、話しかけていて楽しい豊かさを持たせる。文ごとの機械的な切り替えや、表情を出すためだけの台詞追加は行わない。\n- 利用できる正確な表情名・レベルは既存カタログから選ぶ。基本はemotion形式で指定し、独自の軸調整はしない。\n- 「目を合わせたら」は場面に応じた表情候補であり、実際のアイコンタクト検出機能を追加する意味ではない。観測できない目線一致を検出済みとして扱わない。"
+            }
+          ]
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "新規会話全体について、確定した音声の実測長に合わせて発話と表情を配置する。冒頭の「おはよう」を笑顔で言っていると分かるように同期させ、音声単位への分割後も声質の引き継ぎと時間配置を整える。",
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "YES-TIMING-01",
+              "position": "YES",
+              "role": "timing",
+              "title": "表情・声質の変更後の配置",
+              "instruction": "- 発話中のRewardSmile3・WarmSmile2は短く配置し、表情担当が指定したAffiliativeSmile3＋smile1などの落ち着いた笑顔へつなぐ。感情が大きく動く場面のみ強い笑顔を約1秒保持する。タイミング担当は表情の種類を作り直さず、確定した強い笑顔→落ち着いた笑顔の順序を守る。\n\n- 担当: timing。表情・声質の変更に配置調整が必要な場合に有効化。\n- 確定したセリフとTTS実測長に合わせて、大きな笑顔などを意味のある語句・場面へ配置する。\n- 表情を急に切り替えたり、対象語句の瞬間だけに動作を押し込んだりしない。既存の前後に余裕を持たせる配置・基本表情への段階的な復帰方針を使う。\n- 基本表情の維持を目的とした同一emotionの定期再送は依頼しない。\n- Yesだからという理由だけで、間や発話終了判定を変更しない。"
+            }
+          ]
+        },
+        "position_task_decisions": [
+          {
+            "task_id": "YES-EXPRESSION-01",
+            "action": "apply",
+            "reason": "冒頭の笑顔指定と整合し、全体への適用を禁止・限定する個別条件はない。"
+          },
+          {
+            "task_id": "YES-VOICE-01",
+            "action": "apply",
+            "reason": "全体調整の基本タスクであり、表情だけの変更や声質変更の禁止は指定されていない。"
+          },
+          {
+            "task_id": "YES-MOTION-01",
+            "action": "exclude",
+            "reason": "個別の動作指定がなく、このタスクのみでは新規動作生成は不要なため、自動機能を維持して不要な介入を避ける。"
+          },
+          {
+            "task_id": "YES-TIMING-01",
+            "action": "apply",
+            "reason": "初期生成する音声と、適用する表情・声質を実音声長に合わせて配置し、冒頭の挨拶と笑顔を同期させる必要がある。"
+          }
+        ],
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "新規会話の最初はロボットが「おはよう」と挨拶する。朝の挨拶から今日の天気や気温について自然に短く話す会話を生成する。基本はロボットとユーザー各3発話とし、天気や気温の具体的な内容は会話用に仮定してよい。笑顔を演出するためだけのセリフは追加しない。",
+            "continuing_conditions": [],
+            "allow_structure_change": false
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "新規会話のロボット発話全体を対象とする。冒頭の「おはよう」も対象に含め、分割後の音声単位にも確定した声質を適切に引き継ぐ。個別の声質指定による例外はない。",
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "YES-VOICE-01",
+                "position": "YES",
+                "role": "voice",
+                "title": "明るめ・高めの基準と文脈上の感情",
+                "instruction": "- 担当: voice。\n- 基本は少し明るめ・高め。具体的な基準はpitch=1.05、joy=0.4、sadness=0.4。\n- 原資料で指定していないvolume・rate・emphasis・angerを、このタスクから独自の固定値に置き換えない。現在値・継続条件と既存の声質参照表を使う。\n- 場面や発話内容に合う感情を持たせ、聞きやすくする。\n- 相手のテンションに合わせてロボットの声のテンションも変更する。ただし実音声から推定せず、台本の発言内容・状況から感情を推測する。\n- この基準値は全音声単位を常に同値へ固定する指示ではない。後述のToolとの組み合わせでは、相手の気持ちに合わせた変化は行わない。\n- 既存の親しみ・信頼性・淡々さ・テンション・焦り・申し訳ない・元気の基礎値対応、許容範囲、微小な感情変化は聞き分けづらいという参照情報を利用する。\n- 最終出力はvolume・rate・pitch・emphasis・joy・anger・sadnessの絶対値。抽象値をプロットの実行パラメータとして出さない。"
+              }
+            ]
+          },
+          {
+            "element": "face",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "新規会話全体を対象とし、特に冒頭の「おはよう」は笑顔で言うことを確実に満たす。冒頭だけに表情変更を限定する要望ではない。部位別の独自調整は求めない。",
+            "continuing_conditions": [],
+            "needs_axis_adjustment": false,
+            "position_tasks": [
+              {
+                "id": "YES-EXPRESSION-01",
+                "position": "YES",
+                "role": "expression",
+                "title": "基本笑顔と文脈に合った表情",
+                "instruction": "- 2026-12-03の追加指定: AffiliativeSmile・RewardSmile・WarmSmile・WaitSmileを含む全笑顔系emotionには、必ずsmile_overlay.enabled=true、level=1を併用する。基本表情・発話中・復帰途中の笑顔にも適用し、システムの正規化・実演変換でも保証する。笑顔禁止のときに笑顔を追加する意味ではなく、非笑顔表情にはこの規則でsmileを追加しない。\n\n- 担当: expression。\n- 基本は無表情よりもニコニコした笑顔とし、基本表情にAffiliativeSmile3を使う。待機中・相手の話を聞く際も含む。\n- 「おかえり」「頑張って作りますね」、褒めるとき、目を合わせる場面、挨拶、締めの言葉など、状況に合わせて大きな笑顔を使う。\n- 原資料の候補はRewardSmile2・RewardSmile3・WarmSmile2。全場面で同じ笑顔にせず、適切な種類・程度を選ぶ。\n- 発話中の口を開ける笑顔（RewardSmile3、WarmSmile2）は短くし、その後はAffiliativeSmile3＋smile1など口を開けない落ち着いた笑顔にする。感情が大きく動く場合のみ、強い笑顔を約1秒持続させてから落ち着いた笑顔にする。通常の発話で毎回1秒保持したり、発話全体を強い笑顔のままにしたりしない。表情担当は必要な落ち着いた笑顔の後続イベントも選ぶ。\n- ただし「任せて」など承諾・引き受けの表現では、既存の確定方針に従いRewardSmileではなくWarmSmile2を用いる。\n- 笑顔だけでなく会話を補助する表情も積極的に使い、話しかけていて楽しい豊かさを持たせる。文ごとの機械的な切り替えや、表情を出すためだけの台詞追加は行わない。\n- 利用できる正確な表情名・レベルは既存カタログから選ぶ。基本はemotion形式で指定し、独自の軸調整はしない。\n- 「目を合わせたら」は場面に応じた表情候補であり、実際のアイコンタクト検出機能を追加する意味ではない。観測できない目線一致を検出済みとして扱わない。"
+              }
+            ]
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "新規会話全体について、確定した音声の実測長に合わせて発話と表情を配置する。冒頭の「おはよう」を笑顔で言っていると分かるように同期させ、音声単位への分割後も声質の引き継ぎと時間配置を整える。",
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "YES-TIMING-01",
+                "position": "YES",
+                "role": "timing",
+                "title": "表情・声質の変更後の配置",
+                "instruction": "- 発話中のRewardSmile3・WarmSmile2は短く配置し、表情担当が指定したAffiliativeSmile3＋smile1などの落ち着いた笑顔へつなぐ。感情が大きく動く場面のみ強い笑顔を約1秒保持する。タイミング担当は表情の種類を作り直さず、確定した強い笑顔→落ち着いた笑顔の順序を守る。\n\n- 担当: timing。表情・声質の変更に配置調整が必要な場合に有効化。\n- 確定したセリフとTTS実測長に合わせて、大きな笑顔などを意味のある語句・場面へ配置する。\n- 表情を急に切り替えたり、対象語句の瞬間だけに動作を押し込んだりしない。既存の前後に余裕を持たせる配置・基本表情への段階的な復帰方針を使う。\n- 基本表情の維持を目的とした同一emotionの定期再送は依頼しない。\n- Yesだからという理由だけで、間や発話終了判定を変更しない。"
+              }
+            ]
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "morning_weather",
+          "label": "試し用：朝起きて天気の話をする",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+          "example_user_lines": [
+            "おはよう。今日の天気どう？"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": true,
+          "status": "完了",
+          "individual_conditions": [
+            {
+              "kind": "wish",
+              "text": "最初に「おはよう」と笑顔で言う。",
+              "quote": "最初「おはよう」と笑顔で言って欲しい",
+              "scope": "会話の最初の挨拶",
+              "id": "ca76906e67da7cf720fb"
+            }
+          ],
+          "conditions_authoritative": "この一覧は更新後の継続条件。過去履歴の矛盾する条件より優先する。",
+          "global_adjustment": "定型タスクはシステムで選択し、採否を要望分解担当が決める"
+        },
+        "new_dialogue_context": null,
+        "generate_audio": false,
+        "position_task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [
+            {
+              "id": "YES-EXPRESSION-01",
+              "position": "YES",
+              "role": "expression",
+              "title": "基本笑顔と文脈に合った表情",
+              "instruction": "- 2026-12-03の追加指定: AffiliativeSmile・RewardSmile・WarmSmile・WaitSmileを含む全笑顔系emotionには、必ずsmile_overlay.enabled=true、level=1を併用する。基本表情・発話中・復帰途中の笑顔にも適用し、システムの正規化・実演変換でも保証する。笑顔禁止のときに笑顔を追加する意味ではなく、非笑顔表情にはこの規則でsmileを追加しない。\n\n- 担当: expression。\n- 基本は無表情よりもニコニコした笑顔とし、基本表情にAffiliativeSmile3を使う。待機中・相手の話を聞く際も含む。\n- 「おかえり」「頑張って作りますね」、褒めるとき、目を合わせる場面、挨拶、締めの言葉など、状況に合わせて大きな笑顔を使う。\n- 原資料の候補はRewardSmile2・RewardSmile3・WarmSmile2。全場面で同じ笑顔にせず、適切な種類・程度を選ぶ。\n- 発話中の口を開ける笑顔（RewardSmile3、WarmSmile2）は短くし、その後はAffiliativeSmile3＋smile1など口を開けない落ち着いた笑顔にする。感情が大きく動く場合のみ、強い笑顔を約1秒持続させてから落ち着いた笑顔にする。通常の発話で毎回1秒保持したり、発話全体を強い笑顔のままにしたりしない。表情担当は必要な落ち着いた笑顔の後続イベントも選ぶ。\n- ただし「任せて」など承諾・引き受けの表現では、既存の確定方針に従いRewardSmileではなくWarmSmile2を用いる。\n- 笑顔だけでなく会話を補助する表情も積極的に使い、話しかけていて楽しい豊かさを持たせる。文ごとの機械的な切り替えや、表情を出すためだけの台詞追加は行わない。\n- 利用できる正確な表情名・レベルは既存カタログから選ぶ。基本はemotion形式で指定し、独自の軸調整はしない。\n- 「目を合わせたら」は場面に応じた表情候補であり、実際のアイコンタクト検出機能を追加する意味ではない。観測できない目線一致を検出済みとして扱わない。"
+            },
+            {
+              "id": "YES-VOICE-01",
+              "position": "YES",
+              "role": "voice",
+              "title": "明るめ・高めの基準と文脈上の感情",
+              "instruction": "- 担当: voice。\n- 基本は少し明るめ・高め。具体的な基準はpitch=1.05、joy=0.4、sadness=0.4。\n- 原資料で指定していないvolume・rate・emphasis・angerを、このタスクから独自の固定値に置き換えない。現在値・継続条件と既存の声質参照表を使う。\n- 場面や発話内容に合う感情を持たせ、聞きやすくする。\n- 相手のテンションに合わせてロボットの声のテンションも変更する。ただし実音声から推定せず、台本の発言内容・状況から感情を推測する。\n- この基準値は全音声単位を常に同値へ固定する指示ではない。後述のToolとの組み合わせでは、相手の気持ちに合わせた変化は行わない。\n- 既存の親しみ・信頼性・淡々さ・テンション・焦り・申し訳ない・元気の基礎値対応、許容範囲、微小な感情変化は聞き分けづらいという参照情報を利用する。\n- 最終出力はvolume・rate・pitch・emphasis・joy・anger・sadnessの絶対値。抽象値をプロットの実行パラメータとして出さない。"
+            },
+            {
+              "id": "YES-MOTION-01",
+              "position": "YES",
+              "role": "motion",
+              "title": "自動機能への不要な介入をしない",
+              "instruction": "- 担当: motionへの制約。これだけなら新たな動作生成は不要。\n- 目線を合わせる・適宜瞬きする意図は、ニコラの自動動作に任せる。相手を見るためだけの首正面復帰、視線イベント、自動瞬きへの介入を生成しない。\n- 相手が話しているときのうなづきは今回実行しない。聞き手中のうなづき制御を新たに実装するタスクにしない。\n- この定型ルールから、お辞儀・うなづき・首動作を独自に追加しない。個別要望や確定した言葉に必要な既存動作は、従来の担当基準に従う。"
+            },
+            {
+              "id": "YES-TIMING-01",
+              "position": "YES",
+              "role": "timing",
+              "title": "表情・声質の変更後の配置",
+              "instruction": "- 発話中のRewardSmile3・WarmSmile2は短く配置し、表情担当が指定したAffiliativeSmile3＋smile1などの落ち着いた笑顔へつなぐ。感情が大きく動く場面のみ強い笑顔を約1秒保持する。タイミング担当は表情の種類を作り直さず、確定した強い笑顔→落ち着いた笑顔の順序を守る。\n\n- 担当: timing。表情・声質の変更に配置調整が必要な場合に有効化。\n- 確定したセリフとTTS実測長に合わせて、大きな笑顔などを意味のある語句・場面へ配置する。\n- 表情を急に切り替えたり、対象語句の瞬間だけに動作を押し込んだりしない。既存の前後に余裕を持たせる配置・基本表情への段階的な復帰方針を使う。\n- 基本表情の維持を目的とした同一emotionの定期再送は依頼しない。\n- Yesだからという理由だけで、間や発話終了判定を変更しない。"
+            }
+          ],
+          "triggered_axes": [
+            "human_likeness"
+          ],
+          "source": "POSITION_ROLE_TASKS.md",
+          "sha256": "2f7a7667fc6b13232ef309570e8f65326dcd2c63ee601a44d13d6266808afc39"
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "ロボットの「おはよう」から始まる、天気と気温についての短い会話を各3発話で生成しました。天気と気温は会話用の仮定です。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "ロボットの全3ターンを、文言を一切変えず、意味と発話目的のまとまりに沿って音声単位へ分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "冒頭の挨拶を含む全6音声単位に、pitch=1.05、joy=0.4、sadness=0.4の基準を適用しました。普段通りの朝の会話として、過度な高揚や不要な感情差は加えず、分割後も声質の連続性を保ちました。",
+          "target_ids": []
+        },
+        {
+          "element": "face",
+          "summary": "会話全体の基本表情を落ち着いた笑顔に変更し、冒頭の「おはよう」では明確な笑顔を短く出します。服装への回答には控えめな思案表情を添えます。時刻は supplied の仮の発話長に基づく暫定配置であり、音声合成・実測同期は行っていません。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "服装への明確な肯定に合わせて、うなづきを1件追加します。視線・首の向き・自動追従設定は変更しません。音声は未合成・未計測のため、配置時刻は supplied 仮時間に基づく暫定値です。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "音声未合成のため、 supplied provisional lengths に基づく暫定配置です。冒頭の「おはよう」は短い強い笑顔から落ち着いた笑顔へつなぐ現状を維持し、服装への回答では判断表情を肯定の後へ調整しました。音声との実測同期は確認していません。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "朝のリビングという設定を維持し、挨拶から天気、気温へ自然につながる6発話にしました。",
+        "今日の予報は晴れ、朝は12度、日中の最高気温は21度と仮定し、ロボットが把握している情報として扱いました。",
+        "普段通りの起床後という条件を保ち、疲労や特別な気分、外出予定は設定せず、笑顔を演出するためだけのセリフも加えていません。",
+        "turn_001は、朝の挨拶と天気の情報提供を別の音声単位・談話グループに分けました。",
+        "turn_003は、現在の気温と日中の気温予報を別の音声単位に分け、気温の情報提供として同じ談話グループにまとめました。",
+        "turn_005は、日中の服装への肯定と朝晩の調節に関する助言を別の音声単位・談話グループに分けました。",
+        "各ターンの文字列、句読点、順序を保持しました。source_turnsが空のため、参照可能な既存セグメントはないものとしてsource_segment_idsを空配列にしました。",
+        "全6音声単位でpitchを1.0から1.05、joyとsadnessをそれぞれ0.0から0.4へ変更しました。「親しみ」の抽象値1.5に対応する参照値と指定された基準が一致するため、これらを採用しました。感情値は微小差ではなく参照の目標量を適用していますが、実際の聞こえ方を検証したという意味ではありません。",
+        "volume=1.3、rate=1.0、emphasis=1.0、anger=0.0は現在値を維持しました。「親しみ」の参照にあるemphasis=1.05を含め、指定のない項目を一括で置き換えてはいません。",
+        "台本の発言内容には、強い喜び、不安、焦りなどへ切り替える根拠がないと判断しました。「ひんやりする」という発言も気温の感想として扱い、悲しみの追加やテンションの引き下げは行っていません。情報提供と服装の助言でも基準を維持し、同一グループ内およびグループ間に不必要な声質差を設けていません。",
+        "指定どおり「おはよう。」も対象とし、各音声単位の識別子、本文、分割、話者は変更していません。無音区間は音声値の編集対象に含めていません。",
+        "基本表情をAffiliativeSmileのlevel 3、smile_overlayのenabled=true・level=1に変更します。冒頭だけに限定せず、待機中や聞いている間も含めた基本の笑顔として適用します。",
+        "turn_001の発話開始にWarmSmileのlevel 2を配置し、「おはよう」を笑顔で始めます。通常の朝の挨拶で大きな感情変化はないため、強い笑顔は0.55秒にとどめ、その後はAffiliativeSmileのlevel 3へ明示的に切り替えます。",
+        "turn_003の気温案内は基本の笑顔を活用し、文ごとの不要な切り替えや維持目的の重複イベントは追加しません。晴天や気温上昇が利用者の好みだとは仮定しません。",
+        "turn_005では服装の適否を考える文脈に合わせてThinkingのlevel 1を短く配置します。非笑顔表情には笑顔オーバーレイを追加せず、その後の基本表情への復帰はシステムに任せます。この回答は依頼の引き受けではないため、承諾用のWarmSmile指定は適用しません。",
+        "すべての笑顔系表情にsmile_overlayのenabled=true・level=1を併用します。部位別調整は行わず、台詞、区切り、音声、供給された仮の発話長は変更しません。",
+        "turn_005の冒頭「うん」に、小さくゆっくりした1回のうなづき（small_one、0.6秒）を追加します。日中は薄手の長袖でよいというユーザーの判断への肯定が目的です。phaseはresponse_onsetとし、同じターン境界での受容うなづきは重ねません。",
+        "turn_001の挨拶とturn_003の気温案内には、うなづきで補う明確な必要性がないため追加しません。文末や情報の区切りへの機械的な追加も行いません。既存の発話・区切り・仮の長さは保持します。",
+        "turn_001：対象segment a15fb2be-7e94-4efd-9408-b8701e51c5f7の「おはよう。」を暫定0.00〜1.80秒と解釈。6595642b-22d9-49e3-820a-3b10f394ca84は開始0.00秒・長さ0.55秒、9437f5bf-8ada-46e3-b8aa-0941162d2843は開始0.55秒・長さ1.25秒を維持します。開始語なので前倒しは0秒とし、短い強い笑顔の直後から挨拶末まで落ち着いた笑顔を保持します。大きな感情変化のない通常の挨拶のため、強い笑顔を約1秒へ延長しません。語句終了後の追加保持は0秒です。",
+        "turn_005：e4d8e628-9f19-4822-ba35-b2ecef39ed76の開始を0.00秒から0.30秒へ変更し、長さ0.50秒は維持します。対象segment 82f375e6-2903-4d9d-a43a-ad3602ca2cdaの判断部分の入り「日中は」を暫定0.40〜0.70秒と見積もり、前倒し0.10秒・語句後の保持0.10秒で配置します。冒頭の肯定「うん」と判断表情の開始をずらすための調整で、表情の種類や強さは変更しません。",
+        "turn_005：5abc3f8c-6268-487d-8f99-c1b02512bb3bは開始0.00秒・長さ0.60秒を維持します。対象segment 82f375e6-2903-4d9d-a43a-ad3602ca2cdaの「うん」は暫定0.00〜0.30秒と推定し、前倒し0秒で肯定に合わせます。指定枠は推定語句末より0.30秒後までありますが、うなずきの実動作時間・回数はプリセットに従い、保持や反復の追加を意味しません。",
+        "文間は変更しません。turn_001のa15fb2be-7e94-4efd-9408-b8701e51c5f7後は挨拶から天気への切り替え、turn_003の61022ba1-6d64-4240-89d1-48da1daf89c4後は同じ気温案内内の接続、turn_005の82f375e6-2903-4d9d-a43a-ad3602ca2cda後は日中の判断から朝晩の助言への切り替えです。いずれも現状の0.40秒から0.40秒を維持し、後続音声の暫定開始は各ターン2.20秒です。明示的な間に既定の間を重ねず、末尾の間も追加しません。",
+        "全ターンのsilence_hold_secは0.40秒、additional_delay_secは0.20秒の現状を維持します。複数文のユーザー発話やYESの指定だけを理由とした延長は行いません。音声長・分割・声質・表情内容・動作順序は編集せず、後続表情や動作も新設しません。語句区間は単語時刻の計測結果ではなく、変更していない暫定音声長からの推定です。"
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "morning_weather",
+        "label": "試し用：朝起きて天気の話をする",
+        "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+        "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+        "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+        "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+        "example_user_lines": [
+          "おはよう。今日の天気どう？"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-09T18:36:39",
+          "method": "proposed"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-09T18:36:39"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          1
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-09T18:36:39",
+          "method": "proposed"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "a15fb2be-7e94-4efd-9408-b8701e51c5f7",
+                "type": "sentence",
+                "text": "おはよう。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.0,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "source_segment_ids": [],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "朝の挨拶"
+              },
+              {
+                "id": "a15fb2be-7e94-4efd-9408-b8701e51c5f7_audio_gap_ad3100aa-4f6c-44f1-a3bb-5cd70ac31e28",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "ad3100aa-4f6c-44f1-a3bb-5cd70ac31e28",
+                "type": "sentence",
+                "text": "今日は晴れるみたいだよ。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.0,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の天気",
+                "discourse_group": "天気の案内"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "WarmSmile",
+                  "level": 2,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 0.55,
+                "reason": "冒頭の「おはよう」を明確な笑顔で始める。通常の挨拶なので、口を開ける強い笑顔は短くする。時刻は仮の発話長に基づく。",
+                "id": "6595642b-22d9-49e3-820a-3b10f394ca84"
+              },
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0.55,
+                "duration_sec": 1.25,
+                "reason": "強い笑顔の後続として、挨拶の残りを口を開けない落ち着いた笑顔にする。単なる基本表情への復帰イベントではなく、必要な笑顔の連続表現として指定する。",
+                "id": "9437f5bf-8ada-46e3-b8aa-0941162d2843"
+              }
+            ]
+          },
+          {
+            "id": "turn_002",
+            "speaker": "user",
+            "text": "おはよう。朝はまだ少しひんやりするね。"
+          },
+          {
+            "id": "turn_003",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "61022ba1-6d64-4240-89d1-48da1daf89c4",
+                "type": "sentence",
+                "text": "今は12度だよ。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.0,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の気温",
+                "discourse_group": "気温の案内"
+              },
+              {
+                "id": "61022ba1-6d64-4240-89d1-48da1daf89c4_audio_gap_6e985425-e9da-4af7-a94f-21999606ddf1",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "6e985425-e9da-4af7-a94f-21999606ddf1",
+                "type": "sentence",
+                "text": "昼間は21度まで上がる予報だから、暖かくなりそう。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.0,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の気温",
+                "discourse_group": "気温の案内"
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_004",
+            "speaker": "user",
+            "text": "じゃあ、日中は薄手の長袖でよさそうかな？"
+          },
+          {
+            "id": "turn_005",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "82f375e6-2903-4d9d-a43a-ad3602ca2cda",
+                "type": "sentence",
+                "text": "うん、日中はそれくらいでよさそう。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.0,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "source_segment_ids": [],
+                "communicative_function": "肯定・判断の提示",
+                "topic": "日中の服装",
+                "discourse_group": "日中の服装への回答"
+              },
+              {
+                "id": "82f375e6-2903-4d9d-a43a-ad3602ca2cda_audio_gap_2abc006a-f334-4429-ae2a-31f5d7ba3410",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "2abc006a-f334-4429-ae2a-31f5d7ba3410",
+                "type": "sentence",
+                "text": "朝晩は、上に一枚あると調節しやすいね。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.0,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.4
+                },
+                "source_segment_ids": [],
+                "communicative_function": "助言",
+                "topic": "朝晩の服装調節",
+                "discourse_group": "朝晩の服装への助言"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "Thinking",
+                  "level": 1,
+                  "smile_overlay": {
+                    "enabled": false
+                  }
+                },
+                "start_sec": 0.3,
+                "duration_sec": 0.5,
+                "reason": "薄手の長袖でよいかという問いに、気温を踏まえて判断する様子を控えめに添える。不安や困惑は付与せず、基本の笑顔への復帰はシステムに任せる。配置は暫定。",
+                "id": "e4d8e628-9f19-4822-ba35-b2ecef39ed76"
+              },
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "reason": "冒頭の「うん」に合わせ、薄手の長袖でよさそうという判断への肯定を示す。開始時刻は暫定とし、直前のユーザー発話終了時には別のうなづきを置かない。",
+                "phase": "response_onset",
+                "id": "5abc3f8c-6268-487d-8f99-c1b02512bb3b"
+              }
+            ]
+          },
+          {
+            "id": "turn_006",
+            "speaker": "user",
+            "text": "そっか。カーディガンを出しておこうかな。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-09T18:36:39",
+        "research_audio": {
+          "skipped": true,
+          "timing_provisional": true
+        }
+      },
+      "created_at": "2026-12-09T18:44:58",
+      "generation_metrics": {
+        "duration_sec": 150.615,
+        "api_call_count": 8,
+        "calls": [
+          {
+            "label": "立場判断LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 6.926,
+            "usage": {
+              "prompt_tokens": 3549,
+              "completion_tokens": 202,
+              "total_tokens": 3751,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3546,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 15.563,
+            "usage": {
+              "prompt_tokens": 5112,
+              "completion_tokens": 899,
+              "total_tokens": 6011,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5109,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.215,
+            "usage": {
+              "prompt_tokens": 7325,
+              "completion_tokens": 485,
+              "total_tokens": 7810,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7322,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 14.03,
+            "usage": {
+              "prompt_tokens": 2056,
+              "completion_tokens": 771,
+              "total_tokens": 2827,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 2053,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 63,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 38.105,
+            "usage": {
+              "prompt_tokens": 5489,
+              "completion_tokens": 1243,
+              "total_tokens": 6732,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5486,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 80,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "表情担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 29.344,
+            "usage": {
+              "prompt_tokens": 5809,
+              "completion_tokens": 1360,
+              "total_tokens": 7169,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5806,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 323,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.029,
+            "usage": {
+              "prompt_tokens": 6214,
+              "completion_tokens": 438,
+              "total_tokens": 6652,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 6211,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 28.37,
+            "usage": {
+              "prompt_tokens": 6068,
+              "completion_tokens": 1519,
+              "total_tokens": 7587,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 6065,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 266,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 48539
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "initial_request": {
+        "id": "8be1213e3afa4342ba825cc9bdb357dc",
+        "participant_id": "default_user",
+        "scene_id": "morning_weather",
+        "source_method": "proposed",
+        "request": "最初「おはよう」と笑顔で言って欲しい",
+        "created_at": "2026-12-09T18:42:27",
+        "replaces_id": "bc717d5663d24f9b8490bcac35a980b8"
+      },
+      "submitted_request": "最初「おはよう」と笑顔で言って欲しい"
+    }
+  ],
+  "method": "proposed"
+}

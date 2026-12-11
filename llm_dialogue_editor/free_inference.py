@@ -34,6 +34,9 @@ def infer_preferences(call_json, model, request, background, dialogue, previous=
 changeはinitial（初めて判断可能）/changed（方針変更）/unchanged（維持）/unknown（判断材料不足）。
 initial/changedの場合だけadjustmentsに全体調整の指示を作る。担当はlanguage/voice/expression/motion/timing。
 推定の強さや展開範囲を意図的に大きくも小さくもしない。必要な担当だけ選ぶ。具体的な内容・条件をinstructionへ書く。
+新規対話は6ターン（3ラリー）を目安とし、固定回数でも上限でも下限でもない。目的・必要情報・参加者の要望に応じてターン数を増減してよい。
+6ターンを超える会話も、1ラリー等の短い会話も認める。この会話量の条件は三方式共通とする。
+会話量を満たすだけの声掛けや質問は求めない。会話量の変更が必要ならlanguage担当への指示に含める。修正時の無関係な発話は維持する。
 明示された個別希望・禁止・限定はconditionsへ保存する。kindはwish/prohibition/limitation、quoteは今回の原文引用、scopeは適用範囲。
 過去の条件は反映済み。今回と無関係な設定を維持し、過去の「もっと」を累積させない。今回の相反する明示条件のみ、既存条件IDをsuperseded_condition_idsに記す。
 最終セリフ・実行コマンド・プロットは生成しない。各担当への具体的な指示を作り、個別条件との最終合成は後続担当が行う。
