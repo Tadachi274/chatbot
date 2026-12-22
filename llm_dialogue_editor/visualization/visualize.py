@@ -13,8 +13,9 @@ from tempfile import TemporaryDirectory
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_OUTPUT = Path(__file__).resolve().parent / "reports" / "dialogue_evaluation.html"
-METRICS = {"liking": "好み", "naturalness": "自然さ", "impression": "総合印象"}
-SCORE_KEYS = (*METRICS, "request_match")
+LEGACY_OUTPUT = DEFAULT_OUTPUT.with_name("dialogue_evaluation_legacy.html")
+LEGACY_PARTICIPANTS = ("user_nu", "user_yn")
+METRICS = {"liking": "話し方の好み"}
 
 
 def read_json(path):
@@ -32,22 +33,43 @@ def dialogue_lines(snapshot):
     return lines
 
 
-def load_report(data_dir):
+def load_report(data_dir, legacy=False):
     groups = defaultdict(list)
     warnings = []
-    for path in sorted((data_dir / "survey_responses").glob("*/*/*.json")):
+    if legacy:
+        root = data_dir / "survey_responses"
+        paths = (path for person in LEGACY_PARTICIPANTS for path in (root / person).glob("*/*.json"))
+    else:
+        paths = (data_dir / "participants").glob("*/*/*/survey_responses/*.json")
+    for path in sorted(paths):
+        if legacy:
+            person, scene = path.parent.parent.name, path.parent.name
+            history_path = data_dir / "save_json" / person / f"{scene}_history.json"
+            method = None
+        else:
+            scene_dir = path.parent.parent
+            if (scene_dir.parent.parent.name == "default_user"
+                    or scene_dir.parent.name == "ナイーブ"
+                    or scene_dir.name == "morning_weather"):
+                continue
+            history_path = scene_dir / "history.json"
+            method = scene_dir.parent.name
         try:
             response = read_json(path)
             experience = response["experience"]
             project = experience["project"]
-            if project["participant_id"] == "default_user" or project["scene_id"] == "fixed_scene":
+            if (project["participant_id"] == "default_user" or project["scene_id"] == "morning_weather"
+                    or project.get("method") == "naive" or response.get("method") == "naive"
+                    or experience.get("researcher_preview")
+                    or response.get("response_mode") == "researcher_preview"):
                 continue
-            answers = {key: response["answers"][key] for key in SCORE_KEYS}
+            if legacy and project["participant_id"] not in LEGACY_PARTICIPANTS:
+                continue
+            answers = {key: response["answers"][key] for key in METRICS}
             if any(type(answer["score"]) is not int or not 1 <= answer["score"] <= 7
                    for answer in answers.values()):
                 raise ValueError("評価点が範囲外です")
-            key = (path.parent.parent.name, path.parent.name)
-            groups[key].append({
+            groups[(history_path, method)].append({
                 "participant": project["participant_id"],
                 "scene": project["scene_id"],
                 "label": project.get("scene_label") or project["scene_id"],
@@ -63,8 +85,7 @@ def load_report(data_dir):
             warnings.append(f"{path.name} の回答を読み込めませんでした（{error}）")
 
     series = []
-    for (participant_dir, scene_dir), records in sorted(groups.items()):
-        history_path = data_dir / "save_json" / participant_dir / f"{scene_dir}_history.json"
+    for (history_path, method), records in sorted(groups.items()):
         try:
             entries = read_json(history_path)["entries"]
             if not isinstance(entries, list):
@@ -72,7 +93,7 @@ def load_report(data_dir):
         except (OSError, ValueError, TypeError, KeyError):
             entries = []
             if any(record["refs"] for record in records):
-                warnings.append(f"{participant_dir}／{scene_dir} の変更履歴を読み込めませんでした。")
+                warnings.append(f"{history_path.relative_to(data_dir)} を読み込めませんでした。")
 
         # Each point represents one experience. Keep its latest submission if answered again.
         latest = {}
@@ -93,7 +114,12 @@ def load_report(data_dir):
                 # A mismatched history entry should not be attached to that request.
                 if request is None or entry.get("user_request") != request:
                     entry = {}
-                changes.append({"request": request, "changes": entry.get("changes")})
+                judgment = entry.get("position_judgment") or {}
+                changes.append({
+                    "request": request,
+                    "changes": entry.get("changes"),
+                    "positions": (judgment.get("state") or {}).get("positions"),
+                })
             points.append({
                 "answers": record["answers"],
                 "dialogue": record["dialogue"],
@@ -105,6 +131,7 @@ def load_report(data_dir):
             "participant": ordered[0]["participant"],
             "scene": ordered[0]["scene"],
             "label": ordered[0]["label"],
+            "method": method,
             "points": points,
         })
     return {"series": series, "metrics": METRICS, "warnings": warnings}
@@ -186,7 +213,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <fieldset><legend>シーン</legend><div id="scenes" class="options"></div></fieldset>
     <fieldset><legend>参加者</legend><div id="participants" class="options"></div></fieldset>
     <div class="settings">
-      <fieldset><legend>評価項目</legend><div id="metrics" class="options"></div></fieldset>
+      <fieldset id="method-filter"><legend>手法</legend><div id="methods" class="options"></div></fieldset>
       <fieldset><legend>吹き出しに表示</legend><div id="details" class="options"></div></fieldset>
     </div>
   </section>
@@ -206,7 +233,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   </section>
   <section class="chart-card request-card" aria-labelledby="request-title">
     <div class="chart-header">
-      <h2 id="request-title">要望通りの評価</h2>
+      <h2 id="request-title">要望と話し方の好み</h2>
       <span id="request-average" class="hint" aria-live="polite"></span>
     </div>
     <div id="request-tables"></div>
@@ -226,7 +253,11 @@ const participantColors = new Map(participants.map((person, index) => [
   person, participantHues[index] ?? (index * 137.508) % 360,
 ]));
 const participantColor = (person, lightness) => `oklch(${lightness}% 0.13 ${participantColors.get(person)})`;
-const scenes = [...sceneNames.keys()];
+const preferredSceneOrder = ["return_tired", "return_happy", "busy_housework"];
+const scenes = [
+  ...preferredSceneOrder.filter(scene => sceneNames.has(scene)),
+  ...[...sceneNames.keys()].filter(scene => !preferredSceneOrder.includes(scene)),
+];
 const sceneSlots = new Map(fixedScenes.map((scene, slot) => [scene, slot]).filter(([scene]) => sceneNames.has(scene)));
 const vacantSlots = sceneLightness.map((_, slot) => slot).filter(slot => ![...sceneSlots.values()].includes(slot));
 for (const scene of scenes.filter(scene => !sceneSlots.has(scene)).sort()) {
@@ -239,7 +270,8 @@ report.series.forEach((series, index) => {
   series.lineColor = participantColor(series.participant, lightness.toFixed(2));
   series.shape = shapes[sceneIndex % shapes.length];
 });
-const nameOf = series => series.participant + " ／ " + series.label;
+const nameOf = series => [series.participant, series.label, series.method].filter(Boolean).join(" ／ ");
+const methodDashes = {"提案手法": "none", "比較": "8 4"};
 const chart = byId("chart");
 const plot = byId("plot");
 const opened = {interval: null, point: null};
@@ -270,37 +302,29 @@ function option(container, value, caption, checked = false, type = "checkbox", o
 }
 
 const checked = container => [...byId(container).querySelectorAll("input:checked")].map(input => input.value);
-const sceneInputs = new Map();
-const participantInputs = new Map();
 
-function syncFilters(source, sourceKey, targetKey, targetInputs) {
-  const selected = new Set(checked(source));
-  const matching = new Set(report.series.filter(series => selected.has(series[sourceKey]))
-    .map(series => series[targetKey]));
-  for (const [value, input] of targetInputs) input.checked = matching.has(value);
+function redrawReport() {
   draw();
   drawRequestTables();
 }
 
 for (const scene of scenes) {
-  const {input, text} = option("scenes", scene, sceneNames.get(scene), true, "checkbox",
-    () => syncFilters("scenes", "scene", "participant", participantInputs));
-  sceneInputs.set(scene, input);
+  const {text} = option("scenes", scene, sceneNames.get(scene), true, "checkbox", redrawReport);
   const lightness = sceneLightness[sceneSlots.get(scene)];
   text.className = "scene-name";
   text.style.color = `oklch(${lightness}% 0 0)`;
 }
 for (const person of participants) {
-  const {input, text} = option("participants", person, person, true, "checkbox",
-    () => syncFilters("participants", "participant", "scene", sceneInputs));
-  participantInputs.set(person, input);
+  const {text} = option("participants", person, person, true, "checkbox", redrawReport);
   text.className = "participant-name";
   text.style.color = participantColor(person, 48.4);
 }
-for (const [key, caption] of Object.entries(report.metrics)) {
-  option("metrics", key, caption, key === "liking", "radio");
+const reportMethods = new Set(report.series.map(series => series.method).filter(Boolean));
+byId("method-filter").hidden = reportMethods.size === 0;
+for (const method of reportMethods) {
+  option("methods", method, method, true, "checkbox", redrawReport);
 }
-for (const [key, caption] of Object.entries({request: "要望", changes: "変更内容", dialogue: "セリフ", reason: "評価の理由"})) {
+for (const [key, caption] of Object.entries({request: "要望", changes: "変更内容", position: "立場", dialogue: "セリフ", reason: "評価の理由"})) {
   option("details", key, caption, key !== "dialogue");
 }
 if (report.warnings.length) {
@@ -342,8 +366,11 @@ function changeText(change) {
 function visibleSeries() {
   const people = checked("participants");
   const chosenScenes = checked("scenes");
+  const methods = checked("methods");
   return report.series.filter(series =>
-    people.includes(series.participant) && chosenScenes.includes(series.scene));
+    people.includes(series.participant) && chosenScenes.includes(series.scene)
+    && (!series.method || methods.includes(series.method)))
+    .sort((first, second) => scenes.indexOf(first.scene) - scenes.indexOf(second.scene));
 }
 
 function requestTableDetails(cell, interval, kind) {
@@ -372,7 +399,7 @@ function drawRequestTables() {
   container.replaceChildren();
   const visible = visibleSeries();
   const points = visible.flatMap(series => series.points);
-  const score = point => point.answers.request_match.score;
+  const score = point => point.answers.liking.score;
   const average = items => (items.reduce((sum, item) => sum + score(item), 0) / items.length).toFixed(2);
   byId("request-average").textContent = points.length ? `表示中の全回答の平均 ${average(points)}（${points.length}件）` : "";
   if (!points.length) html("p", container, "表示するアンケート回答がありません。");
@@ -381,7 +408,7 @@ function drawRequestTables() {
     table.className = "request-table";
     html("caption", table, nameOf(series));
     const headings = html("tr", html("thead", table));
-    const reasonFor = point => point.answers.request_match.reason?.trim();
+    const reasonFor = point => point.answers.liking.reason?.trim();
     const showReason = series.points.some(reasonFor);
     const columns = ["体験順", "点数", "要望", "変更内容"];
     if (showReason) columns.push("理由");
@@ -414,8 +441,8 @@ function drawRequestTables() {
 }
 
 function intervalContent(parent, point, details) {
-  html("h3", parent, "要望通り " + point.answers.request_match.score);
-  if (!details.includes("request") && !details.includes("changes")) return;
+  html("h3", parent, "話し方の好み " + point.answers.liking.score);
+  if (!["request", "changes", "position"].some(key => details.includes(key))) return;
   if (!point.interval.length) {
     html("p", parent, "この区間に追加された要望の記録はありません。");
     return;
@@ -426,6 +453,15 @@ function intervalContent(parent, point, details) {
     if (details.includes("request")) {
       html("h3", row, "要望");
       html("p", row, item.request || "記録なし");
+    }
+    if (details.includes("position") && item.positions) {
+      const labels = {Yes: "好む", No: "好まない", Unknown: "未判明", Partner: "Partner", Tool: "Tool"};
+      const axes = {human_likeness: "人間らしい要素の好み", relationship: "望む関係性"};
+      html("h3", row, "立場");
+      for (const [axis, label] of Object.entries(axes)) {
+        const value = item.positions[axis];
+        if (value) html("p", row, `${label}　${labels[value] ?? value}`);
+      }
     }
     if (details.includes("changes")) {
       html("h3", row, "変更内容");
@@ -553,7 +589,7 @@ function callout(kind, groups, metric, details, width, height) {
 
 function draw() {
   [plot, byId("markers"), byId("callouts"), byId("legend")].forEach(element => element.replaceChildren());
-  const [metric] = checked("metrics");
+  const metric = "liking";
   const details = checked("details");
   byId("metric-title").textContent = report.metrics[metric];
   const visible = visibleSeries();
@@ -576,7 +612,7 @@ function draw() {
   }
   axisText("体験順", (left + right) / 2, height - 8);
   if (!visible.length) {
-    axisText("表示するシーンまたは参加者をチェックしてください。", width / 2, height / 2);
+    axisText("表示するシーン・参加者・手法をチェックしてください。", width / 2, height / 2);
     return;
   }
 
@@ -585,12 +621,13 @@ function draw() {
     const positions = series.points.map((point, index) => [x(index), y(point.answers[metric].score)]);
     if (positions.length > 1) {
       svg("polyline", {points: positions.map(pair => pair.join(",")).join(" "),
-        stroke: series.lineColor, "stroke-width": 2.5, fill: "none", "stroke-linejoin": "round"});
+        stroke: series.lineColor, "stroke-width": 2.5, "stroke-dasharray": methodDashes[series.method] ?? "none", fill: "none", "stroke-linejoin": "round"});
     }
     const legend = html("span", byId("legend"));
     legend.className = "legend-entry";
     const swatch = svg("svg", {width: 28, height: 16, "aria-hidden": "true"}, legend);
-    svg("line", {x1: 0, y1: 8, x2: 28, y2: 8, stroke: series.lineColor, "stroke-width": 2.5}, swatch);
+    svg("line", {x1: 0, y1: 8, x2: 28, y2: 8, stroke: series.lineColor, "stroke-width": 2.5,
+      "stroke-dasharray": methodDashes[series.method] ?? "none"}, swatch);
     pointSymbol(swatch, 14, 8, series);
     html("span", legend, nameOf(series));
     series.points.forEach((point, index) => {
@@ -663,12 +700,14 @@ def open_report(path):
 def main():
     parser = argparse.ArgumentParser(description="対話の評価を可視化するHTMLを生成します。")
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR, help="データフォルダ")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="出力先")
+    parser.add_argument("--output", type=Path, help="出力先")
+    parser.add_argument("--legacy", action="store_true", help="user_nu と user_yn の旧アンケートを別レポートに出力")
     parser.add_argument("--no-open", action="store_true", help="HTMLの生成のみ行う")
     args = parser.parse_args()
-    if not (args.data_dir / "survey_responses").is_dir():
-        parser.error(f"アンケート回答フォルダが見つかりません: {args.data_dir / 'survey_responses'}")
-    data = load_report(args.data_dir)
+    source = args.data_dir / ("survey_responses" if args.legacy else "participants")
+    if not source.is_dir():
+        parser.error(f"アンケート回答フォルダが見つかりません: {source}")
+    data = load_report(args.data_dir, legacy=args.legacy)
     # Keep HTML and unusual line terminators escaped without changing survey text.
     payload = json.dumps(data, ensure_ascii=False).translate({
         ord("<"): r"\u003c",
@@ -676,7 +715,7 @@ def main():
         0x2028: r"\u2028",
         0x2029: r"\u2029",
     })
-    output = args.output.absolute()
+    output = (args.output or (LEGACY_OUTPUT if args.legacy else DEFAULT_OUTPUT)).absolute()
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output.parent) as directory:

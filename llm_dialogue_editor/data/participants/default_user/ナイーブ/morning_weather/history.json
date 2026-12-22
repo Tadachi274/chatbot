@@ -1,0 +1,637 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "default_user",
+  "scene_id": "morning_weather",
+  "entries": [
+    {
+      "id": "revision_20261215_103834",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": true,
+      "user_request": "ニコラから話してほしい",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "position_judgment": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "method": "naive",
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "新規会話の生成にあたり、ニコラから話し始めるという明示的な要望を言葉担当へ渡す。話し方や声質、表情、動作の変更は求められていない。",
+        "position_task_decisions": [],
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "ニコラが最初に話しかける形で、新規会話を生成する。朝、ユーザーがリビングに来た場面に沿って、朝の挨拶を交わし、今日の天気や気温について短く自然に話す。天気や気温の具体的な内容は仮定してよい。ユーザーの外出予定や天気の好みは既知として扱わない。必要のない質問や雑談でターン数を埋めず、話し方や演出の好みを追加しない。",
+          "allow_structure_change": true,
+          "continuing_conditions": []
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "expression": {
+          "enabled": false,
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "ニコラが最初に話しかける形で、新規会話を生成する。朝、ユーザーがリビングに来た場面に沿って、朝の挨拶を交わし、今日の天気や気温について短く自然に話す。天気や気温の具体的な内容は仮定してよい。ユーザーの外出予定や天気の好みは既知として扱わない。必要のない質問や雑談でターン数を埋めず、話し方や演出の好みを追加しない。",
+            "allow_structure_change": true,
+            "continuing_conditions": []
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "morning_weather",
+          "label": "試し用：朝起きて天気の話をする",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+          "example_user_lines": [
+            "おはよう。今日の天気どう？"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用",
+          "individual_conditions": [],
+          "conditions_authoritative": "この一覧は更新後の継続条件。過去履歴の矛盾する条件より優先する。"
+        },
+        "new_dialogue_context": null,
+        "generate_audio": true,
+        "position_task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "ニコラから朝の挨拶をし、天気と気温について短く話す新規会話を生成しました。天気は晴れ、予想最高気温は22度と仮定しています。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "確定済みの文言を変えず、ロボットの全2ターンを意味のまとまりに沿って音声単位へ分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "声質への新規要望がないため、全3発話区間の現在値をそのまま引き継ぎます。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "今回はうなづきを追加しません。短い朝の挨拶と通常の天気・気温の情報提供であり、受容や同意、強調を動作で示す明確な必要がないためです。既存の動作なしの状態を保ち、視線・首の向き・自動追従設定も変更しません。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "実測音声長と既存の間を確認し、再配置が必要な動作や間がないため、現在のタイミングを維持します。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "朝のリビングでニコラが先に話しかけ、ユーザーの質問に天気と予想気温を答える4ターンの流れにしました。不要な質問や締めの繰り返しは加えていません。",
+        "天気と気温のみを会話用の仮定とし、ユーザーの外出予定や天気の好み、特別な気分・体調は設定していません。話し方や演出についても追加の好みは設定していません。",
+        "turn_001は朝の挨拶として1単位を維持しました。",
+        "turn_003は天気予報と気温の説明を分けました。最高気温と昼間の暖かさは関連する一つのまとまりとして保持しました。",
+        "各ターンの文字列・句読点・順序は変更していません。source_turnsが空のため、source_segment_idsはすべて空配列としました。",
+        "全3発話区間で変更前後ともrate=1.0、pitch=1.0、volume=1.3、emphasis=1.0、joy=0.0、anger=0.0、sadness=0.0を維持しました。複数の元声質から値を選ぶ必要はなく、抽象参照による追加調整も行っていません。通常の起床後という条件を保ち、朝の挨拶や晴天の内容を理由に感情や演出を追加していません。",
+        "turn_001は単一音声区間（0.9884375秒）で、文間の間も既存動作もないため変更しません。末尾の間は追加しません。",
+        "turn_003の8f73ae7e-ebb0-4424-9219-98ded3da7902からca77d9a8-1747-4f2d-b365-9a89c5f71f96への境界は、天気から気温への話題・談話グループの切り替わりです。既存の0.4秒の間が適切なため、変更前0.4秒→変更後0.4秒として維持します。後続音声の開始は1.69625秒、発話全体は5.8320625秒です。再配置対象の動作はありません。",
+        "両ターンの発話終了判定silence_hold_secは0.4秒、判定後の追加待機additional_delay_secは0.2秒のまま維持します。既存設定を変更する明示的な要望がないため、マイク側の既定値への置き換えや待機時間の延長は行いません。"
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "morning_weather",
+        "label": "試し用：朝起きて天気の話をする",
+        "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+        "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+        "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+        "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+        "example_user_lines": [
+          "おはよう。今日の天気どう？"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:37:34",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:37:34",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "1f05a2ef-5ac7-47e5-a5f2-1fc2437b5d91",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 0.9884375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "morning_greeting",
+                "audio": {
+                  "key": "283e2eea7bcf9fc6f354e49e3a3f0afe1c3ccd073a46a030344484f31949c5f3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "c0335b88818faafc4f861f34",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9884375
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_002",
+            "speaker": "user",
+            "text": "おはよう、ニコラ。今日はどんな天気？"
+          },
+          {
+            "id": "turn_003",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "8f73ae7e-ebb0-4424-9219-98ded3da7902",
+                "type": "sentence",
+                "text": "今日は晴れの予報です。",
+                "duration_sec": 1.29625,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の天気",
+                "discourse_group": "today_weather",
+                "audio": {
+                  "key": "d6f0e11de12da0c15e3ba82043c8bd3610acc42054e76702d0115cfb27a1e88f",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e7f3841a7b1e8f452a202f2e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.29625
+                }
+              },
+              {
+                "id": "8f73ae7e-ebb0-4424-9219-98ded3da7902_audio_gap_ca77d9a8-1747-4f2d-b365-9a89c5f71f96",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "ca77d9a8-1747-4f2d-b365-9a89c5f71f96",
+                "type": "sentence",
+                "text": "最高気温は22度で、昼間は暖かくなりそうですよ。",
+                "duration_sec": 4.1358125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の気温と暖かさ",
+                "discourse_group": "today_temperature",
+                "audio": {
+                  "key": "4bea84c38f4a24a0523b1a3d45eb51051b6a7a12ecc32cb817c35ed949cc8f35",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "937315e497f9fc87cdd8c65b",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 4.1358125
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_004",
+            "speaker": "user",
+            "text": "そうなんだ、ありがとう。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-12-15T10:38:34",
+      "generation_metrics": {
+        "duration_sec": 52.223,
+        "api_call_count": 6,
+        "calls": [
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 8.368,
+            "usage": {
+              "prompt_tokens": 3029,
+              "completion_tokens": 418,
+              "total_tokens": 3447,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3026,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 58,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 8.835,
+            "usage": {
+              "prompt_tokens": 7544,
+              "completion_tokens": 405,
+              "total_tokens": 7949,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7541,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 39,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 7.508,
+            "usage": {
+              "prompt_tokens": 2007,
+              "completion_tokens": 396,
+              "total_tokens": 2403,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 2004,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.474,
+            "usage": {
+              "prompt_tokens": 4497,
+              "completion_tokens": 541,
+              "total_tokens": 5038,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4494,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.362,
+            "usage": {
+              "prompt_tokens": 5507,
+              "completion_tokens": 255,
+              "total_tokens": 5762,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5504,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 98,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 8.364,
+            "usage": {
+              "prompt_tokens": 4165,
+              "completion_tokens": 387,
+              "total_tokens": 4552,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4162,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 29151
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "2a362813dd7f47eab7327a166564b79c",
+      "initial_request": {
+        "id": "69b57c9773be4fa691d9593b51ab6519",
+        "participant_id": "default_user",
+        "scene_id": "morning_weather",
+        "source_method": "naive",
+        "request": "ニコラから話してほしい",
+        "created_at": "2026-12-15T10:37:42",
+        "replaces_id": "8be1213e3afa4342ba825cc9bdb357dc"
+      },
+      "submitted_request": "ニコラから話してほしい"
+    }
+  ],
+  "method": "naive"
+}

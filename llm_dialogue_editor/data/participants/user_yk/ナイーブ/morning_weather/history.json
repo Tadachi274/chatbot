@@ -1,0 +1,2277 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user_yk",
+  "scene_id": "morning_weather",
+  "entries": [
+    {
+      "id": "revision_20261215_103412",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": true,
+      "user_request": "笑顔がほしい",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "position_judgment": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "method": "naive",
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "新規会話の生成に言葉担当を使用し、今回明示された笑顔の希望を表情担当へ渡す。声質や動作などへの変更は広げない。",
+        "position_task_decisions": [],
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "朝、リビングで挨拶を交わし、今日の天気と気温について短く自然に話す新規会話を生成する。天気や気温の具体情報は仮定してよい。必要のない質問や声掛けでターン数を埋めない。笑顔の希望を理由に、言葉遣いや会話上の関係性などを変更しない。生成した発話の声質の引き継ぎと、実音声長に応じた時間配置も処理する。",
+          "allow_structure_change": false,
+          "continuing_conditions": []
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "expression": {
+          "element": "face",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "ロボットの表情に笑顔を加える。特定部位の軸調整や、強さ・頻度の追加指定は行わない。",
+          "continuing_conditions": [],
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "朝、リビングで挨拶を交わし、今日の天気と気温について短く自然に話す新規会話を生成する。天気や気温の具体情報は仮定してよい。必要のない質問や声掛けでターン数を埋めない。笑顔の希望を理由に、言葉遣いや会話上の関係性などを変更しない。生成した発話の声質の引き継ぎと、実音声長に応じた時間配置も処理する。",
+            "allow_structure_change": false,
+            "continuing_conditions": []
+          },
+          {
+            "element": "face",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "ロボットの表情に笑顔を加える。特定部位の軸調整や、強さ・頻度の追加指定は行わない。",
+            "continuing_conditions": [],
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "morning_weather",
+          "label": "試し用：朝起きて天気の話をする",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+          "example_user_lines": [
+            "おはよう。今日の天気どう？"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用",
+          "individual_conditions": [],
+          "conditions_authoritative": "この一覧は更新後の継続条件。過去履歴の矛盾する条件より優先する。"
+        },
+        "new_dialogue_context": null,
+        "generate_audio": true,
+        "position_task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "朝のリビングで挨拶を交わし、今日の天気と気温を短く伝える新規会話を作成しました。天気と気温は会話用の仮定です。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "確定済みのロボット発話を、言葉や句読点を変えず、挨拶・天気・気温の意味のまとまりで分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "声質への新規要望がないため、全発話区間の現在値をそのまま引き継ぎました。",
+          "target_ids": []
+        },
+        {
+          "element": "face",
+          "summary": "朝の挨拶から天気の案内にかけて、落ち着いた明確な笑顔を加えます。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "朝の挨拶への応答を示す小さなうなづきを1回だけ追加します。天気・気温の説明には追加せず、視線・首の向き・自動追従設定は維持します。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "実測音声長に合わせ、挨拶から晴れの予報まで添える既存の笑顔の終了時刻だけを調整しました。文間の間、返答開始の待ち時間、うなづきは維持します。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "晴れ、朝の気温12度、予想最高気温20度と仮定し、ロボットが把握している情報として伝えています。",
+        "不要な質問や締めの声掛けを加えず、1往復で構成しました。特別な気分や関係性は設定せず、ロボットは穏当な丁寧語にしています。",
+        "笑顔を理由とする言葉遣いの変更は行っていません。声質の引き継ぎと実音声長に応じた時間配置は言語担当の範囲外のため、出力していません。",
+        "turn_002を3つの音声単位に分割しました。挨拶と天気と気温は伝達目的または話題が異なるため、discourse_groupを分けました。",
+        "今朝と昼間の気温は対比を含む一続きの情報として、同じ音声単位に保持しました。",
+        "元の発話全文と順序を保持しました。source_turnsが空で参照可能な元セグメントがないため、source_segment_idsはすべて空配列にしました。",
+        "全3区間で変更前後ともrate=1.0、pitch=1.0、volume=1.3、emphasis=1.0、joy=0.0、anger=0.0、sadness=0.0を維持しました。複数の元声質から選択する必要はなく、抽象参照による調整や朝の場面を理由とする感情の追加は行っていません。",
+        "turn_002の冒頭にAffiliativeSmile level 2とsmile_overlay level 1を併用する表情を追加します。普段通りの朝という条件に合わせ、大きな喜びや開口した強い笑顔は加えません。",
+        "基本表情は変更せず、笑顔の保持後はシステムの自然な復帰に任せます。特定部位の軸調整、台詞・音声・実測時間の変更は行いません。",
+        "turn_002の「おはようございます」の冒頭に、挨拶を返す意図を示すsmall_oneを配置しました。開始時刻は暫定0秒、動作時間は0.6秒とします。",
+        "ターン切り替え時の動作は応答開始時の1回に限定し、ユーザー発話終了直後のうなづきは重ねません。天気・気温は通常の情報提供のため、強調や同意のうなづきは追加しません。",
+        "既存のbehaviorsは空であり、変更対象外の視線・首の向きとhead_trackingのauto設定はそのまま維持します。",
+        {
+          "description": "表情38d97ab0-6dc2-4764-998f-9572e4e2dc2dは開始0秒を維持し、継続時間を2.6秒から2.835秒に変更します。対象はb609337b-5465-47fd-acdb-794ca092dd32の「おはようございます」（0～0.988秒）と1cb066a5-396d-4b47-a9c0-730ab6e4834bの「今日は晴れの予報です」（1.388～2.685秒）です。挨拶から晴れの予報まで落ち着いた笑顔を添える既存の意図を保ち、前倒し0秒、予報の終了後の余韻を約0.15秒とします。文全体の区間は実測長と既存の間から算出しており、単語単位の厳密な同期ではありません。表情の種類・強さは変更しません。"
+        },
+        {
+          "description": "挨拶から天気への機能・話題の切り替え、および天気から気温への話題の切り替えにある間は、それぞれ0.4秒から0.4秒のまま維持します。気温の文は3.0846875秒に開始します。既存の間は変更不要と判断し、pausesは出力しません。文内や発話末尾の間は追加しません。"
+        },
+        {
+          "description": "うなづきc53c21ed-90ff-4930-be7d-a7a224ee3a9fは、b609337b-5465-47fd-acdb-794ca092dd32の「おはようございます」の冒頭に合わせた開始0秒・継続0.6秒を維持します。対象の挨拶区間は0～0.988秒で、前倒し・追加の余韻はともに0秒です。回数と実際の動作時間は既存プリセットに従い、反復は追加しません。"
+        },
+        {
+          "description": "返答開始条件はsilence_hold_sec=0.4、additional_delay_sec=0.2、および既存のその他の設定を維持します。ユーザー発話が複数文であることだけを理由に終了判定の待ち時間を延長しません。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "morning_weather",
+        "label": "試し用：朝起きて天気の話をする",
+        "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+        "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+        "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+        "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+        "example_user_lines": [
+          "おはよう。今日の天気どう？"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:32:36",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:32:36",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "おはよう。今日の天気はどう？"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 0.9884375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "group_1",
+                "audio": {
+                  "key": "283e2eea7bcf9fc6f354e49e3a3f0afe1c3ccd073a46a030344484f31949c5f3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "c0335b88818faafc4f861f34",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9884375
+                }
+              },
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32_audio_gap_1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                "type": "sentence",
+                "text": "今日は晴れの予報です。",
+                "duration_sec": 1.29625,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の天気",
+                "discourse_group": "group_2",
+                "audio": {
+                  "key": "d6f0e11de12da0c15e3ba82043c8bd3610acc42054e76702d0115cfb27a1e88f",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e7f3841a7b1e8f452a202f2e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.29625
+                }
+              },
+              {
+                "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b_audio_gap_d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+                "type": "sentence",
+                "text": "今朝は12度ですが、昼間は20度まで上がる見込みです。",
+                "duration_sec": 3.8179375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今朝と昼間の気温",
+                "discourse_group": "group_3",
+                "audio": {
+                  "key": "d1c18bc71accf69b30af259babd2cd805dc988cdb84764e5c830179fc09dcc3f",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "53e77ad7a3568d458b4a8cef",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.8179375
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 2.835,
+                "reason": "笑顔を加える要望に合わせ、朝の挨拶から晴れの予報を伝える部分まで、明確で落ち着いた笑顔を添える。強さや頻度の追加指定はないため、文ごとの反復や強い感情表出は加えず、以降の基本表情への復帰はシステムに任せる。",
+                "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d"
+              },
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+                "phase": "response_onset",
+                "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-12-15T10:34:12",
+      "generation_metrics": {
+        "duration_sec": 83.531,
+        "api_call_count": 7,
+        "calls": [
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 10.281,
+            "usage": {
+              "prompt_tokens": 3027,
+              "completion_tokens": 465,
+              "total_tokens": 3492,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3024,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 56,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 17.437,
+            "usage": {
+              "prompt_tokens": 7537,
+              "completion_tokens": 637,
+              "total_tokens": 8174,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7534,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 305,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 8.484,
+            "usage": {
+              "prompt_tokens": 1947,
+              "completion_tokens": 405,
+              "total_tokens": 2352,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1944,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.593,
+            "usage": {
+              "prompt_tokens": 4465,
+              "completion_tokens": 501,
+              "total_tokens": 4966,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4462,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "表情担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 10.875,
+            "usage": {
+              "prompt_tokens": 4401,
+              "completion_tokens": 483,
+              "total_tokens": 4884,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4398,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 102,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 7.796,
+            "usage": {
+              "prompt_tokens": 5435,
+              "completion_tokens": 383,
+              "total_tokens": 5818,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5432,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 19,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 18.063,
+            "usage": {
+              "prompt_tokens": 4528,
+              "completion_tokens": 921,
+              "total_tokens": 5449,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4525,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 126,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 35135
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "6d70b65d271948a0af31b00f3945402c",
+      "initial_request": {
+        "id": "75b02c29341046e3bde2e3446a6d180c",
+        "participant_id": "user_yk",
+        "scene_id": "morning_weather",
+        "source_method": "naive",
+        "request": "笑顔がほしい",
+        "created_at": "2026-12-15T10:32:48"
+      },
+      "submitted_request": "笑顔がほしい"
+    },
+    {
+      "id": "revision_20261215_105603",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": true,
+      "user_request": "明るい雰囲気。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "position_judgment": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "method": "naive",
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "今回の「明るい雰囲気」は声と表情へ反映する。セリフや会話構成、動作は変更せず、反映済みの笑顔を維持しながら調整する。",
+        "position_task_decisions": [],
+        "language": {
+          "enabled": false,
+          "allow_structure_change": false
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "現在の声を出発点として、明るい雰囲気が伝わる声色と抑揚に調整する。明るさを理由に話速や音量を一律に上げず、セリフは維持する。",
+          "continuing_conditions": []
+        },
+        "expression": {
+          "element": "face",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "現在の笑顔を生かし、明るい雰囲気が伝わる表情に調整する。表情の種類・レベルや笑顔の設定で対応し、特定部位の軸調整は行わない。",
+          "continuing_conditions": [
+            {
+              "history_index": 0,
+              "instruction": "反映済みの笑顔を維持する。"
+            }
+          ],
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "enabled": false
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "声質変更後の実音声長に合わせて時間配置を調整する。今回の要望を理由に応答待ちや発話内の間を短縮せず、現在の設定を維持する。",
+          "continuing_conditions": []
+        },
+        "element_requests": [
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "現在の声を出発点として、明るい雰囲気が伝わる声色と抑揚に調整する。明るさを理由に話速や音量を一律に上げず、セリフは維持する。",
+            "continuing_conditions": []
+          },
+          {
+            "element": "face",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "現在の笑顔を生かし、明るい雰囲気が伝わる表情に調整する。表情の種類・レベルや笑顔の設定で対応し、特定部位の軸調整は行わない。",
+            "continuing_conditions": [
+              {
+                "history_index": 0,
+                "instruction": "反映済みの笑顔を維持する。"
+              }
+            ],
+            "needs_axis_adjustment": false
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "声質変更後の実音声長に合わせて時間配置を調整する。今回の要望を理由に応答待ちや発話内の間を短縮せず、現在の設定を維持する。",
+            "continuing_conditions": []
+          }
+        ],
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "morning_weather",
+          "label": "試し用：朝起きて天気の話をする",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+          "example_user_lines": [
+            "おはよう。今日の天気どう？"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "笑顔がほしい",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用",
+          "individual_conditions": [],
+          "conditions_authoritative": "この一覧は更新後の継続条件。過去履歴の矛盾する条件より優先する。"
+        },
+        "new_dialogue_context": null,
+        "generate_audio": true,
+        "position_task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        }
+      },
+      "element_results": [
+        {
+          "element": "voice",
+          "summary": "現在の声を基準に、喜びの声色と適度な抑揚で明るさを加えました。話速と音量は維持し、普段の朝の会話として過度に高揚しない調整にしています。",
+          "target_ids": []
+        },
+        {
+          "element": "face",
+          "summary": "現在の笑顔を維持しながら、朝の挨拶と天気の案内で明るさがより伝わるよう、笑顔のレベルを上げました。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "声質変更後の実測音声長に合わせ、挨拶から晴れの予報までの笑顔の終了時刻を調整しました。応答待ち、文間の間、うなづきは維持しました。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "「親しみ」の参照値（抽象値1.5でpitch 1.05、joy 0.4）と「テンション」の抑揚参照値（抽象値1.5でemphasis 1.4）を選択的に参考にしました。明るさに不要な怒りや悲しみは加えず、話速の上昇も適用していません。",
+        "挨拶はpitchを1.0→1.06、emphasisを1.0→1.2、joyを0.0→0.4に変更しました。微小な感情差だけに頼らず、朝の挨拶として明るさを比較しやすい変化量にしています。",
+        "天気の案内はpitchを1.0→1.05、emphasisを1.0→1.16、joyを0.0→0.35に、気温の案内はpitchを1.0→1.04、emphasisを1.0→1.14、joyを0.0→0.3に変更しました。情報提供へ移るにつれて少し落ち着かせつつ、発話全体の明るさと連続性を保っています。",
+        "全区間でrate 1.0、volume 1.3、anger 0.0、sadness 0.0を維持しました。明るさは利用者が上機嫌という設定ではなく話し方への要望として扱い、セリフ、分割、話者、識別子は変更していません。",
+        "既存のAffiliativeSmileをlevel 2からlevel 3へ変更しました。笑顔の種類とsmile_overlay.enabled=true・level=1は維持し、落ち着きを保ちながら明るさを強めています。",
+        "既存の開始時刻と継続時間、基本表情は変更していません。普段通りの朝という条件を保ち、過度に上機嫌な演出や文ごとの表情追加は行っていません。",
+        "指定に従い、特定部位の軸調整は行っていません。",
+        {
+          "description": "turn_002の表情38d97ab0-6dc2-4764-998f-9572e4e2dc2dは、開始0秒を維持し、継続時間を2.835秒から2.7933125秒へ調整しました。対象はb609337b-5465-47fd-acdb-794ca092dd32の「おはようございます」と1cb066a5-396d-4b47-a9c0-730ab6e4834bの「今日は晴れの予報です」。実測長と既存の間から対象区間は0～2.6933125秒となり、前倒し0秒、予報終了後の余韻0.1秒としました。笑顔の種類・強度は変更せず、基本表情への復帰は既存の自動処理に任せます。単語単位の厳密な同期は仮定していません。"
+        },
+        {
+          "description": "c53c21ed-90ff-4930-be7d-a7a224ee3a9fは、b609337b-5465-47fd-acdb-794ca092dd32の「おはようございます」の冒頭に合わせ、開始0秒・継続0.6秒を維持しました。対象の挨拶は0～1.0141875秒、前倒し・追加の余韻はともに0秒です。動作回数や実際の運動速度は変更していません。"
+        },
+        {
+          "description": "挨拶から天気、天気から気温はいずれも意味のまとまりの切り替わりですが、今回の明示的な維持指示を優先し、各文間を0.4秒から0.4秒のまま保持しました。後続音声の開始はそれぞれ1.4141875秒、3.0933125秒です。発話終了判定のsilence_hold_secは0.4秒、判定後のadditional_delay_secは0.2秒を維持し、末尾の間は追加していません。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "morning_weather",
+        "label": "試し用：朝起きて天気の話をする",
+        "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+        "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+        "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+        "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+        "example_user_lines": [
+          "おはよう。今日の天気どう？"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:32:36",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "おはよう。今日の天気はどう？"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 0.9884375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "group_1",
+                "audio": {
+                  "key": "283e2eea7bcf9fc6f354e49e3a3f0afe1c3ccd073a46a030344484f31949c5f3",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "c0335b88818faafc4f861f34",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 0.9884375
+                }
+              },
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32_audio_gap_1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                "type": "sentence",
+                "text": "今日は晴れの予報です。",
+                "duration_sec": 1.29625,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の天気",
+                "discourse_group": "group_2",
+                "audio": {
+                  "key": "d6f0e11de12da0c15e3ba82043c8bd3610acc42054e76702d0115cfb27a1e88f",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e7f3841a7b1e8f452a202f2e",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.29625
+                }
+              },
+              {
+                "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b_audio_gap_d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+                "type": "sentence",
+                "text": "今朝は12度ですが、昼間は20度まで上がる見込みです。",
+                "duration_sec": 3.8179375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今朝と昼間の気温",
+                "discourse_group": "group_3",
+                "audio": {
+                  "key": "d1c18bc71accf69b30af259babd2cd805dc988cdb84764e5c830179fc09dcc3f",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "53e77ad7a3568d458b4a8cef",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.8179375
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 2,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 2.835,
+                "reason": "笑顔を加える要望に合わせ、朝の挨拶から晴れの予報を伝える部分まで、明確で落ち着いた笑顔を添える。強さや頻度の追加指定はないため、文ごとの反復や強い感情表出は加えず、以降の基本表情への復帰はシステムに任せる。",
+                "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d"
+              },
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+                "phase": "response_onset",
+                "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-15T10:34:12"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:32:36",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "おはよう。今日の天気はどう？"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 1.0141875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.06,
+                  "emphasis": 1.2,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "group_1",
+                "audio": {
+                  "key": "6d6ebd32f0e382ca6277caaa567e734505a1165d9d06c4c760a51744c16136ef",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d963bc22137759e7ed5fcc0d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.0141875
+                }
+              },
+              {
+                "id": "4cd32bf0-c7d2-46b4-8a19-27693b980de4",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                "type": "sentence",
+                "text": "今日は晴れの予報です。",
+                "duration_sec": 1.279125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.16,
+                  "joy": 0.35,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の天気",
+                "discourse_group": "group_2",
+                "audio": {
+                  "key": "c9200950c0a67eb61b0d2269b0304a1a541aa8d5c9ea00393277118ad77338e6",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "325c5fb998ecae58095c6d00",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.279125
+                }
+              },
+              {
+                "id": "6b20bfc5-6cbe-4626-9ac1-1f9609b2e5a6",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+                "type": "sentence",
+                "text": "今朝は12度ですが、昼間は20度まで上がる見込みです。",
+                "duration_sec": 3.8058125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.04,
+                  "emphasis": 1.14,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今朝と昼間の気温",
+                "discourse_group": "group_3",
+                "audio": {
+                  "key": "cde234a44d3e0d9d533a8f9122740a8d6cc1a79993f33d92a17571c7f5ffa307",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "22f8e88f7861ecdc610681d8",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.8058125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+                "phase": "response_onset",
+                "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f"
+              },
+              {
+                "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d",
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 2.7933125,
+                "reason": "反映済みの笑顔を維持する継続条件に沿い、同じAffiliativeSmileのレベルを2から3へ上げ、朝の挨拶から晴れの予報までの明るさを強める。笑顔の重ね合わせと既存の提示区間を維持し、口を開ける強い笑顔や軸調整は追加しない。その後の基本表情への復帰はシステムに任せる。"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-15T10:34:12"
+      },
+      "created_at": "2026-12-15T10:56:03",
+      "generation_metrics": {
+        "duration_sec": 54.562,
+        "api_call_count": 4,
+        "calls": [
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 11.016,
+            "usage": {
+              "prompt_tokens": 3316,
+              "completion_tokens": 571,
+              "total_tokens": 3887,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3313,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 85,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 16.047,
+            "usage": {
+              "prompt_tokens": 4453,
+              "completion_tokens": 915,
+              "total_tokens": 5368,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4450,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 116,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "表情担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.985,
+            "usage": {
+              "prompt_tokens": 4662,
+              "completion_tokens": 505,
+              "total_tokens": 5167,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4659,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 37,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 16.875,
+            "usage": {
+              "prompt_tokens": 4578,
+              "completion_tokens": 984,
+              "total_tokens": 5562,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4575,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 138,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 19984
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "2fb5e15b223448a28d251e03c633c01e"
+    },
+    {
+      "id": "revision_20261215_110153",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": true,
+      "user_request": "可もなく不可もなく。視線がもう少しバシッと合うとうれしいです。データより、世間話的な要素がもう少しあればいいですね。具体的なアドバイスがあればいいです。服装のこと、傘が必要かとか。",
+      "request_analysis": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "position_judgment": {
+        "enabled": false,
+        "status": "未使用",
+        "state": {
+          "positions": {
+            "human_likeness": "Unknown",
+            "relationship": "Unknown"
+          },
+          "conditions": [],
+          "exceptions": []
+        },
+        "task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        },
+        "task_decisions": [],
+        "global_adjustment_applied": false,
+        "task_status": "適用対象なし"
+      },
+      "method": "naive",
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [
+        0,
+        1
+      ],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "現在の設定を出発点に、天気の数値説明中心の内容を世間話寄りに調整し、服装と傘について具体的な助言を加える。視線は自動追従で相手に合わせ、既存の笑顔と明るい雰囲気は維持する。",
+        "position_task_decisions": [],
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "specific",
+            "target_ids": [
+              "turn_002"
+            ]
+          },
+          "allow_structure_change": false,
+          "instruction": "現在の発話構成を維持して、天気データを列挙する印象を弱め、現在よりもう少し世間話らしい自然な受け答えに修正する。天気と気温の必要な情報は残しつつ、その日の服装の選び方と傘が必要かについて具体的な助言を含める。傘の判断に必要な予報情報は、現在の晴れ予報と矛盾しない範囲で仮定してよい。外出予定や好みを既知として扱わず、確認だけの質問や新しい発話ターンは追加しない。既存の声質を引き継ぎ、修正後の実音声長に合わせて間と時間配置を調整する。",
+          "continuing_conditions": [
+            {
+              "history_index": 1,
+              "instruction": "現在反映されている明るい雰囲気の言い回しを維持する。"
+            }
+          ]
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "expression": {
+          "enabled": false,
+          "needs_axis_adjustment": false,
+          "continuing_conditions": [
+            {
+              "history_index": 0,
+              "instruction": "現在反映されている笑顔を維持する。"
+            },
+            {
+              "history_index": 1,
+              "instruction": "現在の明るい雰囲気の表情を維持する。"
+            }
+          ]
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "現在よりもう少し視線がしっかり合うことを求めている。相手への視線合わせは自動追従に任せ、gaze_modeとhead_trackingはautoを維持する。視線合わせの代わりに意図的な視線逸らしや首振りを追加せず、追従停止や固定視線には変更しない。",
+          "continuing_conditions": []
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "specific",
+              "target_ids": [
+                "turn_002"
+              ]
+            },
+            "allow_structure_change": false,
+            "instruction": "現在の発話構成を維持して、天気データを列挙する印象を弱め、現在よりもう少し世間話らしい自然な受け答えに修正する。天気と気温の必要な情報は残しつつ、その日の服装の選び方と傘が必要かについて具体的な助言を含める。傘の判断に必要な予報情報は、現在の晴れ予報と矛盾しない範囲で仮定してよい。外出予定や好みを既知として扱わず、確認だけの質問や新しい発話ターンは追加しない。既存の声質を引き継ぎ、修正後の実音声長に合わせて間と時間配置を調整する。",
+            "continuing_conditions": [
+              {
+                "history_index": 1,
+                "instruction": "現在反映されている明るい雰囲気の言い回しを維持する。"
+              }
+            ]
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "現在よりもう少し視線がしっかり合うことを求めている。相手への視線合わせは自動追従に任せ、gaze_modeとhead_trackingはautoを維持する。視線合わせの代わりに意図的な視線逸らしや首振りを追加せず、追従停止や固定視線には変更しない。",
+            "continuing_conditions": []
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "確定した実音声長と既存設定に合わせ、変更に関係する間と動作だけを再配置する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "refinement",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "morning_weather",
+          "label": "試し用：朝起きて天気の話をする",
+          "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+          "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+          "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+          "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+          "example_user_lines": [
+            "おはよう。今日の天気どう？"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [
+          {
+            "history_index": 0,
+            "request": "笑顔がほしい",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          },
+          {
+            "history_index": 1,
+            "request": "明るい雰囲気。",
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            }
+          }
+        ],
+        "request_analysis": {
+          "enabled": false,
+          "status": "未使用",
+          "individual_conditions": [],
+          "conditions_authoritative": "この一覧は更新後の継続条件。過去履歴の矛盾する条件より優先する。"
+        },
+        "new_dialogue_context": null,
+        "generate_audio": true,
+        "position_task_plan": {
+          "version": "position-role-tasks.v1",
+          "tasks": [],
+          "triggered_axes": []
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "turn_002のみ、明るい丁寧な言い回しを保ち、気温を服装の助言につなげた自然な受け答えに修正しました。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "確定済みの発話を一字も変えず、挨拶、天気・気温の情報、服装の提案、傘についての助言の4つの音声単位に分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "声質への新規要望がないため、全発話の現在値を維持しました。複数の元声質がある箇所は、天気予報の情報提供という意味のまとまりに合う元声質を引き継ぎ、現在値と一致することを確認しました。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "相手への視線合わせは自動追従に任せ、head_tracking=\"auto\"を維持します。視線逸らしや首振りは追加せず、既存の挨拶のうなづきを保持します。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "確定した音声長と既存動作の対応を確認し、再配置が必要なずれはないため、現在の間と動作時刻を維持しました。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "晴れ・今朝12度・昼間20度という既存情報を維持し、長袖と脱ぎ着しやすい薄手の上着を具体的に提案しました。",
+        "晴れ予報と矛盾しない「今日は雨の予報がない」という条件を仮定し、傘は不要そうだと伝えました。外出予定や好みは既知として扱っていません。",
+        "既存の発話構成と丁寧さを維持し、確認質問や新しいターンは追加していません。声質・間・時間配置は担当範囲外のため変更していません。",
+        "意味と伝達目的の切り替わりを境界とし、朝の気温と服装の提案は理由と助言がつながる一つのまとまりとして保持しました。",
+        "各単位に同じターン内の関連する元セグメントを対応付けました。天気と昼間の気温をまとめた単位には、両方の元セグメントを元の順序で記録しました。",
+        "発話本文、句読点、ターン構成を保持し、ユーザー発話は出力していません。実演上の制約による文言の変更や動作の追加も行っていません。",
+        "全4区間で声質の数値変更はありません。新たな抽象的調整は適用せず、挨拶・予報・服装提案・傘の助言それぞれの既存の声質差を保持しました。",
+        "d60799fe-a21a-42a3-92e5-cd7b497f8debは、晴れの予報を伝える元区間1cb066a5-396d-4b47-a9c0-730ab6e4834bの値を採用した現在値を維持しました。もう一方の元区間も確認し、天気と昼間の気温を一続きに案内するため、区間内で声質を統一しています。変更前後ともrate=1.0、pitch=1.05、volume=1.3、emphasis=1.16、joy=0.35、anger=0.0、sadness=0.0です。",
+        "新しい感情や演出を加える指定はないため、背景から声質変更を推測せず、テキスト・区切り・話者・識別子を固定しました。",
+        "全体とturn_002の自動追従を維持します。追従の強さを調整する実行値は提示されていないため、「もう少ししっかり合う」を固定視線や追加動作で代用しません。",
+        "意図的な視線逸らし、首振り、正面へのリセットは追加しません。gaze_modeは出力対象外のため出力しません。",
+        "既存のうなづきは挨拶への応答を示す動作であり、視線合わせの代用ではないため、識別子・強度・時刻・継続時間を変更せず保持します。",
+        "文間は、挨拶→天気・気温、天気・気温→服装の提案、服装の提案→傘の助言という意味の切り替わりとして確認しました。各境界の間は変更前・変更後とも0.4秒です。後続音声の開始は順に1.4141875秒、5.319875秒、14.7470625秒となり、今回の指示では間を変更する必要がないため維持します。文中や発話末尾には間を追加しません。",
+        "38d97ab0-6dc2-4764-998f-9572e4e2dc2dは開始0秒・持続2.7933125秒を維持します。対象はb609337b-5465-47fd-acdb-794ca092dd32の「おはようございます」（実測区間0〜1.0141875秒）から、d60799fe-a21a-42a3-92e5-cd7b497f8debの「今日は晴れて」（推定約1.41〜2.7秒）までです。前倒し0秒、対象語句後の保持は約0.1秒と見込みます。既存の穏やかな笑顔の提示範囲を保ち、表情の種類・強度は変更しません。語句の位置は単語別計測ではなく推定です。",
+        "c53c21ed-90ff-4930-be7d-a7a224ee3a9fは、b609337b-5465-47fd-acdb-794ca092dd32の「おはようございます」の冒頭への応答として、開始0秒・指定持続0.6秒を維持します。挨拶全体は0〜1.0141875秒で、前倒し・追加保持はともに0秒です。実際のうなづきの長さと回数は既存プリセットに従います。",
+        "応答前の終了判定0.4秒と判定後の追加待ち0.2秒は変更しません。ユーザー発話が複数文であることだけを理由とした待ち時間の延長は行いません。"
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "morning_weather",
+        "label": "試し用：朝起きて天気の話をする",
+        "situation": "朝、ユーザーが起きてリビングに来た。ロボットもリビングにいる。",
+        "task": "朝の挨拶を交わし、今日の天気や気温について短く話す。天気の具体的な内容は会話生成時に仮定してよい。要望入力、生成、実演、評価、再調整の流れに慣れるための会話だが、試し用を理由に特定の話し方や演出を強制しない。",
+        "state": "起床後の普段通りの状態。特に急いでいる、疲れている、上機嫌であるといった設定は置かない。",
+        "robot_known": "朝であること、ユーザーが起きてきたこと、今日の天気予報と予想気温。外出予定や天気の好みは、指定がなければ知らない。",
+        "example_user_lines": [
+          "おはよう。今日の天気どう？"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1
+        ],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:32:36",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "おはよう。今日の天気はどう？"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 1.0141875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.06,
+                  "emphasis": 1.2,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "group_1",
+                "audio": {
+                  "key": "6d6ebd32f0e382ca6277caaa567e734505a1165d9d06c4c760a51744c16136ef",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d963bc22137759e7ed5fcc0d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.0141875
+                }
+              },
+              {
+                "id": "4cd32bf0-c7d2-46b4-8a19-27693b980de4",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                "type": "sentence",
+                "text": "今日は晴れの予報です。",
+                "duration_sec": 1.279125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.16,
+                  "joy": 0.35,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今日の天気",
+                "discourse_group": "group_2",
+                "audio": {
+                  "key": "c9200950c0a67eb61b0d2269b0304a1a541aa8d5c9ea00393277118ad77338e6",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "325c5fb998ecae58095c6d00",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.279125
+                }
+              },
+              {
+                "id": "6b20bfc5-6cbe-4626-9ac1-1f9609b2e5a6",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+                "type": "sentence",
+                "text": "今朝は12度ですが、昼間は20度まで上がる見込みです。",
+                "duration_sec": 3.8058125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.04,
+                  "emphasis": 1.14,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "情報提供",
+                "topic": "今朝と昼間の気温",
+                "discourse_group": "group_3",
+                "audio": {
+                  "key": "cde234a44d3e0d9d533a8f9122740a8d6cc1a79993f33d92a17571c7f5ffa307",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "22f8e88f7861ecdc610681d8",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.8058125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+                "phase": "response_onset",
+                "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f"
+              },
+              {
+                "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d",
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 2.7933125,
+                "reason": "反映済みの笑顔を維持する継続条件に沿い、同じAffiliativeSmileのレベルを2から3へ上げ、朝の挨拶から晴れの予報までの明るさを強める。笑顔の重ね合わせと既存の提示区間を維持し、口を開ける強い笑顔や軸調整は追加しない。その後の基本表情への復帰はシステムに任せる。"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-15T10:34:12"
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0,
+          1,
+          2
+        ],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "morning_weather",
+          "scene_label": "試し用：朝起きて天気の話をする",
+          "created_at": "2026-12-15T10:32:36",
+          "method": "naive"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          },
+          "head_tracking": "auto"
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "おはよう。今日の天気はどう？"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+                "type": "sentence",
+                "text": "おはようございます。",
+                "duration_sec": 1.0141875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.06,
+                  "emphasis": 1.2,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [
+                  "b609337b-5465-47fd-acdb-794ca092dd32"
+                ],
+                "communicative_function": "挨拶",
+                "topic": "朝の挨拶",
+                "discourse_group": "朝の挨拶",
+                "audio": {
+                  "key": "6d6ebd32f0e382ca6277caaa567e734505a1165d9d06c4c760a51744c16136ef",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "d963bc22137759e7ed5fcc0d",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 1.0141875
+                }
+              },
+              {
+                "id": "b609337b-5465-47fd-acdb-794ca092dd32_audio_gap_d60799fe-a21a-42a3-92e5-cd7b497f8deb",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "d60799fe-a21a-42a3-92e5-cd7b497f8deb",
+                "type": "sentence",
+                "text": "今日は晴れて、昼間は20度まで上がるそうですよ。",
+                "duration_sec": 3.5056875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.16,
+                  "joy": 0.35,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [
+                  "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+                  "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360"
+                ],
+                "communicative_function": "予報の情報提供",
+                "topic": "今日の天気と昼間の気温",
+                "discourse_group": "天気と気温の案内",
+                "audio": {
+                  "key": "09651231669ffd207789be2e0949d73b547f7859ae01575eac851e3b603ef71f",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "3bf62548ea5e5ac0b4d1ffc9",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.5056875
+                }
+              },
+              {
+                "id": "d60799fe-a21a-42a3-92e5-cd7b497f8deb_audio_gap_e65ffe79-cb76-4912-af3e-ef4a302e5b21",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "e65ffe79-cb76-4912-af3e-ef4a302e5b21",
+                "type": "sentence",
+                "text": "今朝は12度でまだ少しひんやりするので、長袖に薄手の上着を重ねると、昼間は脱いで調節できますね。",
+                "duration_sec": 9.0271875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.04,
+                  "emphasis": 1.14,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [
+                  "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360"
+                ],
+                "communicative_function": "気温を踏まえた服装の提案",
+                "topic": "寒暖差に対応する服装",
+                "discourse_group": "服装の提案",
+                "audio": {
+                  "key": "6ad95bff53828070eea0501ba3950707118945ee437345beb14496ec8e64e1ab",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "23cf612904eba0070719bcba",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 9.0271875
+                }
+              },
+              {
+                "id": "e65ffe79-cb76-4912-af3e-ef4a302e5b21_audio_gap_336b0a24-3ce1-4aff-ae10-065ad70a7424",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "336b0a24-3ce1-4aff-ae10-065ad70a7424",
+                "type": "sentence",
+                "text": "雨の予報もないので、今日は傘なしで大丈夫そうです。",
+                "duration_sec": 3.7283125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.16,
+                  "joy": 0.35,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [
+                  "1cb066a5-396d-4b47-a9c0-730ab6e4834b"
+                ],
+                "communicative_function": "予報を踏まえた持ち物の助言",
+                "topic": "傘の必要性",
+                "discourse_group": "傘についての助言",
+                "audio": {
+                  "key": "7b3174f202f1758ec1fb8858a3464c4cb328a0fefe795c387f09fbd5bdea4991",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "80bc3667b172a935b506111a",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.7283125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d",
+                "type": "face",
+                "face": {
+                  "type": "emotion",
+                  "emotion": "AffiliativeSmile",
+                  "level": 3,
+                  "smile_overlay": {
+                    "enabled": true,
+                    "level": 1
+                  }
+                },
+                "start_sec": 0,
+                "duration_sec": 2.7933125,
+                "reason": "反映済みの笑顔を維持する継続条件に沿い、同じAffiliativeSmileのレベルを2から3へ上げ、朝の挨拶から晴れの予報までの明るさを強める。笑顔の重ね合わせと既存の提示区間を維持し、口を開ける強い笑顔や軸調整は追加しない。その後の基本表情への復帰はシステムに任せる。"
+              },
+              {
+                "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f",
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+                "phase": "response_onset"
+              }
+            ],
+            "head_tracking": "auto"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "updated_at": "2026-12-15T10:34:12"
+      },
+      "created_at": "2026-12-15T11:01:53",
+      "generation_metrics": {
+        "duration_sec": 91.906,
+        "api_call_count": 6,
+        "calls": [
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 21.359,
+            "usage": {
+              "prompt_tokens": 3412,
+              "completion_tokens": 912,
+              "total_tokens": 4324,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3409,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 235,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 14.547,
+            "usage": {
+              "prompt_tokens": 7744,
+              "completion_tokens": 543,
+              "total_tokens": 8287,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7741,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 207,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 15.468,
+            "usage": {
+              "prompt_tokens": 2162,
+              "completion_tokens": 826,
+              "total_tokens": 2988,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 2159,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 106,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 14.703,
+            "usage": {
+              "prompt_tokens": 5074,
+              "completion_tokens": 828,
+              "total_tokens": 5902,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5071,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 7.5,
+            "usage": {
+              "prompt_tokens": 5851,
+              "completion_tokens": 401,
+              "total_tokens": 6252,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5848,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 17.375,
+            "usage": {
+              "prompt_tokens": 4964,
+              "completion_tokens": 876,
+              "total_tokens": 5840,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4961,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 154,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 33593
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "fca9daad043e471c954d28d242318a76"
+    }
+  ],
+  "method": "naive"
+}

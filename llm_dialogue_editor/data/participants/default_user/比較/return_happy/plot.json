@@ -1,0 +1,254 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "return_happy",
+    "scene_label": "楽しい気分で帰宅",
+    "created_at": "2026-12-17T17:08:24",
+    "method": "free"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "user",
+      "text": "ただいま！今日のライブ、すごくよかった！"
+    },
+    {
+      "id": "turn_002",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "d655905f-7f24-4897-93fa-acffc50f3001",
+          "type": "sentence",
+          "text": "おかえり！",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "帰宅の挨拶",
+          "topic": "帰宅",
+          "discourse_group": "turn_002_greeting"
+        },
+        {
+          "id": "d655905f-7f24-4897-93fa-acffc50f3001_audio_gap_cf9310c8-edb4-4df6-9ea3-1077b40571f8",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "cf9310c8-edb4-4df6-9ea3-1077b40571f8",
+          "type": "sentence",
+          "text": "どの曲がいちばんよかった？",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.04,
+            "emphasis": 1.04,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "楽しかった体験を尋ねる質問",
+          "topic": "ライブでいちばんよかった曲",
+          "discourse_group": "turn_002_question"
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "turn_003",
+      "speaker": "user",
+      "text": "ずっと生で聴きたかった曲！今日はやらないのかなって思ってたら、アンコールで流れてきたんだよ！"
+    },
+    {
+      "id": "turn_004",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "529b1576-a783-496a-9e1c-57eae1a33252",
+          "type": "sentence",
+          "text": "最後に聴けたんだ！",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "体験の受け止めと確認",
+          "topic": "アンコールで聴けた曲",
+          "discourse_group": "turn_004_acknowledgment"
+        },
+        {
+          "id": "529b1576-a783-496a-9e1c-57eae1a33252_audio_gap_b11780ba-ca2d-4431-a1d7-a75c70c7ddfe",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "b11780ba-ca2d-4431-a1d7-a75c70c7ddfe",
+          "type": "sentence",
+          "text": "最初の音が聞こえた瞬間、うれしかっただろうね。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.04,
+            "emphasis": 1.04,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "喜びへの共感",
+          "topic": "曲が始まった瞬間の喜び",
+          "discourse_group": "turn_004_empathy"
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "response_onset",
+          "reason": "「最後に聴けたんだ！」の冒頭で、アンコールで待望の曲を聴けた体験を受け止める。語句への配置は仮尺に基づく暫定とし、発話前の受容動作は重ねない。",
+          "id": "8d4526cd-4b92-4320-b4ac-358ebb77cabd"
+        }
+      ]
+    },
+    {
+      "id": "turn_005",
+      "speaker": "user",
+      "text": "うん！一緒に行った友達と思わず顔を見合わせちゃった。帰りもずっとその話してたよ。"
+    },
+    {
+      "id": "turn_006",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "b3eb82cc-5c4b-4413-a330-726427f78c7f",
+          "type": "sentence",
+          "text": "二人とも待ってた曲だったんだね。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.04,
+            "emphasis": 1.04,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "友人と共有した期待への理解",
+          "topic": "二人が待っていた曲",
+          "discourse_group": "turn_006_understanding"
+        },
+        {
+          "id": "b3eb82cc-5c4b-4413-a330-726427f78c7f_audio_gap_93ae3de0-84e5-4bd3-80f3-ca3f42de759a",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "93ae3de0-84e5-4bd3-80f3-ca3f42de759a",
+          "type": "sentence",
+          "text": "次に聴いたときも、その瞬間を思い出しそう！",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "楽しい記憶の今後への広がりを示す",
+          "topic": "曲と結びつくライブの思い出",
+          "discourse_group": "turn_006_reflection"
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "acknowledgment",
+          "reason": "turn_005の終了確定後、応答開始前に、友人と顔を見合わせ帰り道も語り合った喜びを受け止める。二人の事前の期待についての推測への同意とは区別し、応答開始時には重ねない。",
+          "id": "bb5f0aca-fe1f-4c02-8672-8529dc3405cd"
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "research_audio": {
+    "skipped": true,
+    "timing_provisional": true
+  },
+  "updated_at": "2026-12-17T17:10:54"
+}

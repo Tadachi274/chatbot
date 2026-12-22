@@ -1,0 +1,227 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0,
+    1,
+    2
+  ],
+  "project": {
+    "participant_id": "user_yk",
+    "scene_id": "morning_weather",
+    "scene_label": "試し用：朝起きて天気の話をする",
+    "created_at": "2026-12-15T10:32:36",
+    "method": "naive"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    },
+    "head_tracking": "auto"
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "user",
+      "text": "おはよう。今日の天気はどう？"
+    },
+    {
+      "id": "turn_002",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+          "type": "sentence",
+          "text": "おはようございます。",
+          "duration_sec": 1.0141875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.06,
+            "emphasis": 1.2,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "b609337b-5465-47fd-acdb-794ca092dd32"
+          ],
+          "communicative_function": "挨拶",
+          "topic": "朝の挨拶",
+          "discourse_group": "朝の挨拶",
+          "audio": {
+            "key": "6d6ebd32f0e382ca6277caaa567e734505a1165d9d06c4c760a51744c16136ef",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "d963bc22137759e7ed5fcc0d",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.0141875
+          }
+        },
+        {
+          "id": "b609337b-5465-47fd-acdb-794ca092dd32_audio_gap_d60799fe-a21a-42a3-92e5-cd7b497f8deb",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "d60799fe-a21a-42a3-92e5-cd7b497f8deb",
+          "type": "sentence",
+          "text": "今日は晴れて、昼間は20度まで上がるそうですよ。",
+          "duration_sec": 3.5056875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.16,
+            "joy": 0.35,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+            "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360"
+          ],
+          "communicative_function": "予報の情報提供",
+          "topic": "今日の天気と昼間の気温",
+          "discourse_group": "天気と気温の案内",
+          "audio": {
+            "key": "09651231669ffd207789be2e0949d73b547f7859ae01575eac851e3b603ef71f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "3bf62548ea5e5ac0b4d1ffc9",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.5056875
+          }
+        },
+        {
+          "id": "d60799fe-a21a-42a3-92e5-cd7b497f8deb_audio_gap_e65ffe79-cb76-4912-af3e-ef4a302e5b21",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "e65ffe79-cb76-4912-af3e-ef4a302e5b21",
+          "type": "sentence",
+          "text": "今朝は12度でまだ少しひんやりするので、長袖に薄手の上着を重ねると、昼間は脱いで調節できますね。",
+          "duration_sec": 9.0271875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.04,
+            "emphasis": 1.14,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360"
+          ],
+          "communicative_function": "気温を踏まえた服装の提案",
+          "topic": "寒暖差に対応する服装",
+          "discourse_group": "服装の提案",
+          "audio": {
+            "key": "6ad95bff53828070eea0501ba3950707118945ee437345beb14496ec8e64e1ab",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "23cf612904eba0070719bcba",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 9.0271875
+          }
+        },
+        {
+          "id": "e65ffe79-cb76-4912-af3e-ef4a302e5b21_audio_gap_336b0a24-3ce1-4aff-ae10-065ad70a7424",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "336b0a24-3ce1-4aff-ae10-065ad70a7424",
+          "type": "sentence",
+          "text": "雨の予報もないので、今日は傘なしで大丈夫そうです。",
+          "duration_sec": 3.7283125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.16,
+            "joy": 0.35,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "1cb066a5-396d-4b47-a9c0-730ab6e4834b"
+          ],
+          "communicative_function": "予報を踏まえた持ち物の助言",
+          "topic": "傘の必要性",
+          "discourse_group": "傘についての助言",
+          "audio": {
+            "key": "7b3174f202f1758ec1fb8858a3464c4cb328a0fefe795c387f09fbd5bdea4991",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "80bc3667b172a935b506111a",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.7283125
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d",
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 2.7933125,
+          "reason": "反映済みの笑顔を維持する継続条件に沿い、同じAffiliativeSmileのレベルを2から3へ上げ、朝の挨拶から晴れの予報までの明るさを強める。笑顔の重ね合わせと既存の提示区間を維持し、口を開ける強い笑顔や軸調整は追加しない。その後の基本表情への復帰はシステムに任せる。"
+        },
+        {
+          "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f",
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+          "phase": "response_onset"
+        }
+      ],
+      "head_tracking": "auto"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-15T11:01:53"
+}

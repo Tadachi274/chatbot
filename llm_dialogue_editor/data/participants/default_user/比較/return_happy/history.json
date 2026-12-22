@@ -1,0 +1,1068 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "default_user",
+  "scene_id": "return_happy",
+  "entries": [
+    {
+      "id": "revision_20261217_171054",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": false,
+      "user_request": "フランクな感じで",
+      "request_analysis": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "堅苦しい敬語やよそよそしさを抑え、気軽に話せる親しみのある話し方を望んでいる。くだけた言葉遣いと自然な声の調子を基本とするが、過度な馴れ馴れしさや高いテンションまで求めているとは解釈しない。",
+          "quotes": [
+            "フランクな感じで"
+          ],
+          "reason": "「フランクな感じで」は、形式張らず気さくに接することへの明示的な希望である。以前の方針は未設定のため、今回初めて判断可能とする。背景の上機嫌さは話題への応答に利用できるが、利用者が常ににぎやかな応対を好む根拠にはしない。",
+          "uncertainty": "くだけた言葉遣いの程度や、冗談・呼び捨てなどを許容するかは不明。強い俗語やからかい、親密な呼称までは広げない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "reason": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。"
+            },
+            {
+              "role": "voice",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "reason": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "堅苦しい敬語やよそよそしさを抑え、気軽に話せる親しみのある話し方を望んでいる。くだけた言葉遣いと自然な声の調子を基本とするが、過度な馴れ馴れしさや高いテンションまで求めているとは解釈しない。",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体",
+              "id": "8b9990b325785356f8e4"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "フランクな話し方・接し方という個別希望に合致し、衝突する禁止・限定がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "今回の希望に基づく声の全体調整方針であり、個別条件との衝突がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "今回のフランクな話し方・接し方の希望を対話全体に適用し、言葉と声の全体調整方針を採用する。初期生成として場面に沿う会話を作成し、実音声長に合わせて時間配置を調整する。"
+      },
+      "position_judgment": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "堅苦しい敬語やよそよそしさを抑え、気軽に話せる親しみのある話し方を望んでいる。くだけた言葉遣いと自然な声の調子を基本とするが、過度な馴れ馴れしさや高いテンションまで求めているとは解釈しない。",
+          "quotes": [
+            "フランクな感じで"
+          ],
+          "reason": "「フランクな感じで」は、形式張らず気さくに接することへの明示的な希望である。以前の方針は未設定のため、今回初めて判断可能とする。背景の上機嫌さは話題への応答に利用できるが、利用者が常ににぎやかな応対を好む根拠にはしない。",
+          "uncertainty": "くだけた言葉遣いの程度や、冗談・呼び捨てなどを許容するかは不明。強い俗語やからかい、親密な呼称までは広げない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "reason": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。"
+            },
+            {
+              "role": "voice",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "reason": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "堅苦しい敬語やよそよそしさを抑え、気軽に話せる親しみのある話し方を望んでいる。くだけた言葉遣いと自然な声の調子を基本とするが、過度な馴れ馴れしさや高いテンションまで求めているとは解釈しない。",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体",
+              "id": "8b9990b325785356f8e4"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "フランクな話し方・接し方という個別希望に合致し、衝突する禁止・限定がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "今回の希望に基づく声の全体調整方針であり、個別条件との衝突がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "今回のフランクな話し方・接し方の希望を対話全体に適用し、言葉と声の全体調整方針を採用する。初期生成として場面に沿う会話を作成し、実音声長に合わせて時間配置を調整する。"
+      },
+      "method": "free",
+      "free_inference": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "堅苦しい敬語やよそよそしさを抑え、気軽に話せる親しみのある話し方を望んでいる。くだけた言葉遣いと自然な声の調子を基本とするが、過度な馴れ馴れしさや高いテンションまで求めているとは解釈しない。",
+          "quotes": [
+            "フランクな感じで"
+          ],
+          "reason": "「フランクな感じで」は、形式張らず気さくに接することへの明示的な希望である。以前の方針は未設定のため、今回初めて判断可能とする。背景の上機嫌さは話題への応答に利用できるが、利用者が常ににぎやかな応対を好む根拠にはしない。",
+          "uncertainty": "くだけた言葉遣いの程度や、冗談・呼び捨てなどを許容するかは不明。強い俗語やからかい、親密な呼称までは広げない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "reason": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。"
+            },
+            {
+              "role": "voice",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "reason": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "堅苦しい敬語やよそよそしさを抑え、気軽に話せる親しみのある話し方を望んでいる。くだけた言葉遣いと自然な声の調子を基本とするが、過度な馴れ馴れしさや高いテンションまで求めているとは解釈しない。",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体",
+              "id": "8b9990b325785356f8e4"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "フランクな話し方・接し方という個別希望に合致し、衝突する禁止・限定がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "今回の希望に基づく声の全体調整方針であり、個別条件との衝突がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "今回のフランクな話し方・接し方の希望を対話全体に適用し、言葉と声の全体調整方針を採用する。初期生成として場面に沿う会話を作成し、実音声長に合わせて時間配置を調整する。"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "今回のフランクな話し方・接し方の希望を対話全体に適用し、言葉と声の全体調整方針を採用する。初期生成として場面に沿う会話を作成し、実音声長に合わせて時間配置を調整する。",
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "帰宅の挨拶から外出で楽しかった出来事を話す新規対話を、堅苦しくないフランクな話し方・接し方で生成する。場面の上機嫌さや例文から、方言・家族構成・関係性などを固定しない。3ラリー・6ターンを目安とするが、回数を埋めるための質問や声掛けは加えない。自然な会話として生成し、音声単位への分割は後工程に任せる。分割後にも採用した声の方針を引き継ぎ、実音声長に合わせた配置を行う。",
+          "continuing_conditions": [],
+          "allow_structure_change": false,
+          "position_tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "今回の対話全体に、採用した声の調整方針を適用し、フランクな言葉遣いと声の調子を整合させる。",
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "expression": {
+          "enabled": false,
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "生成された言葉と声の実音声長に合わせて時間配置を調整する。フランクさや場面の上機嫌さだけを根拠に、間やテンポの演出を追加しない。",
+          "continuing_conditions": []
+        },
+        "position_task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "フランクな話し方・接し方という個別希望に合致し、衝突する禁止・限定がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "今回の希望に基づく声の全体調整方針であり、個別条件との衝突がないため。",
+            "condition_ids": [
+              "8b9990b325785356f8e4"
+            ]
+          }
+        ],
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "帰宅の挨拶から外出で楽しかった出来事を話す新規対話を、堅苦しくないフランクな話し方・接し方で生成する。場面の上機嫌さや例文から、方言・家族構成・関係性などを固定しない。3ラリー・6ターンを目安とするが、回数を埋めるための質問や声掛けは加えない。自然な会話として生成し、音声単位への分割は後工程に任せる。分割後にも採用した声の方針を引き継ぎ、実音声長に合わせた配置を行う。",
+            "continuing_conditions": [],
+            "allow_structure_change": false,
+            "position_tasks": [
+              {
+                "id": "FREE-1",
+                "role": "language",
+                "title": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。",
+                "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "今回の対話全体に、採用した声の調整方針を適用し、フランクな言葉遣いと声の調子を整合させる。",
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "FREE-2",
+                "role": "voice",
+                "title": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。",
+                "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "生成された言葉と声の実音声長に合わせて時間配置を調整する。フランクさや場面の上機嫌さだけを根拠に、間やテンポの演出を追加しない。",
+            "continuing_conditions": []
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "楽しい出来事があり、普段より上機嫌でテンションが高い。",
+          "situation": "夕方、友人との外出や趣味から帰宅したユーザーをロボットが迎える。",
+          "task": "帰宅の挨拶から、今日の外出で楽しかった出来事について話す。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "return_happy",
+          "label": "楽しい気分で帰宅",
+          "situation": "夕方、友人との外出や趣味から帰宅したユーザーをロボットが迎える。",
+          "task": "帰宅の挨拶から、今日の外出で楽しかった出来事について話す。",
+          "state": "楽しい出来事があり、普段より上機嫌でテンションが高い。",
+          "robot_known": "外出から帰ったことと、発話や様子から楽しい気分であること。",
+          "example_user_lines": [
+            "ただいま！今日はすごく楽しかったわ。"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": true,
+          "status": "完了",
+          "individual_conditions": [
+            {
+              "kind": "wish",
+              "text": "堅苦しくない、フランクな話し方・接し方にする。",
+              "quote": "フランクな感じで",
+              "scope": "今回の帰宅の挨拶から、外出で楽しかった出来事について話す対話全体",
+              "id": "8b9990b325785356f8e4"
+            }
+          ]
+        },
+        "new_dialogue_context": null,
+        "generate_audio": false,
+        "position_task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "明示されたフランクさを言葉遣いと受け答えに反映し、希望が確認できない馴れ馴れしさには広げないため。",
+              "instruction": "形式的な敬語や儀礼的な言い回しを抑え、自然な口語と軽い相づちで気さくに応じる。丁寧さは残しつつ、くだけた語尾を用いる。呼び捨て、強い俗語、からかい、親密さを決めつける表現は追加しない。会話量はフランクさを理由に増減せず、利用者の話の広がりに合わせ、回数を満たすためだけの質問はしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "言葉だけでなく声の調子も堅苦しくしないことで、気さくな応対として一貫させるため。",
+              "instruction": "かしこまった接客調を避け、力みのない親しみやすい会話調で話す。フランクさを大声や過剰な抑揚に置き換えず、声量や速度は必要以上に変えない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "帰宅後にライブの楽しかった出来事を話す、フランクな新規対話を6ターンで作成しました。外出内容は会話を具体化するための仮定であり、利用者の実際の趣味や交友関係を示すものではありません。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "全ロボット発話を、言葉や句読点を変えずに意味と伝達目的のまとまりで音声単位へ分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "対話全体に「親しみ」の参照値を中心とした、力みのない会話調を適用しました。声量と速度は維持し、控えめな高さ・抑揚と聞き取りやすい喜びの表現で、フランクな言葉遣いに合わせています。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "体験の受け止めと喜びの共有に目的を絞り、うなづきを2か所追加しました。音声の合成・計測は行われていないため、配置時刻は supplied 仮尺に基づく暫定値です。視線・首の向き・自動追従設定は変更しません。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "音声は未合成・未計測のため、供給された仮尺に基づく暫定配置を維持しました。上機嫌さやフランクさだけを理由とする間・テンポの演出は追加していません。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "FREE-1に沿って、形式的な敬語を避け、自然な口語と軽い相づちを採用しました。方言、家族構成、ロボットとの親密な関係性は設定していません。",
+        "友人とライブへ出かけ、アンコールで好きな曲を聴けたという出来事を仮定しました。質問は話を具体的に広げる1回にとどめ、その後は利用者が自発的に余韻を語る流れにしました。",
+        "担当範囲の発話文のみを作成し、音声単位への分割、声の設定、実音声長に応じた配置は行っていません。",
+        "turn_002は、帰宅の挨拶とライブでよかった曲を尋ねる質問に分割しました。伝達目的が異なるため、discourse_groupも分けました。",
+        "turn_004は、最後に曲を聴けたことの確認と、その瞬間の喜びへの共感に分割しました。",
+        "turn_006は、二人が待っていた曲だったことへの理解と、次に聴く際の思い出への言及に分割しました。",
+        "各発話の全文、発話順、turn_idを保持しました。source_turnsが空のため、source_segment_idsはすべて空配列としました。実演上の制約は分割のみに反映し、セリフは変更していません。",
+        "全6発話でFREE-2の条件を適用し、volume=1.3、rate=1.0を維持しました。大声や過剰な抑揚によるフランクさの演出は避けています。",
+        "帰宅の挨拶、アンコールへの反応、最後の思い出への言及では、「親しみ」の抽象値1.5の参照を採用し、pitchとemphasisを1.0→1.05、joyを0.0→0.4に変更しました。楽しい体験を迎える明るさを、微小な感情差だけに頼らず表すための設定です。",
+        "質問、喜びへの共感、友人と共有した期待への理解では、同じ「親しみ」の参照をやや控えめに用い、pitchとemphasisを1.0→1.04、joyを0.0→0.3に変更しました。相手の話を受け止める調子とし、前後との連続性を保ちながら、発話機能の境界でのみ小さな差を設けています。",
+        "参照表の感情値は一括適用せず、楽しい帰宅場面に不要な悲しさと怒りは全発話でsadness=0.0、anger=0.0を維持しました。ユーザーの上機嫌は文脈として扱い、ロボットまで強く興奮させる指示とは解釈していません。",
+        "turn_002は挨拶と質問だけで応答意図が伝わるため、うなづきを追加しません。",
+        "turn_004は「最後に聴けたんだ！」の冒頭に、待望の曲を聴けた体験を受け止める小さな1回のうなづきを追加しました。同じ切り替えで発話前のうなづきは重ねません。",
+        "turn_006は直前のユーザー発話終了後に、友人と喜びを分かち合った話を受け止める小さな1回のうなづきを追加しました。「二人とも待っていた」という推測を肯定する動作ではありません。応答冒頭や末尾への追加は省きます。",
+        "既存の発話・区分・仮尺と自動追従autoを維持します。small_oneは指定プリセットの600 ms・1回を使用します。",
+        "全ターンの発話終了判定0.4秒と判定後の追加待ち0.2秒を維持しました。ユーザーの複数文内の沈黙は専用機構で扱い、通常の終了判定時間は延長していません。",
+        "turn_002の帰宅挨拶から質問、turn_004の受け止めから共感、turn_006の理解から思い出への展開を、それぞれ意味のまとまりの切り替わりと解釈しました。各境界の間は変更前0.4秒→変更後0.4秒です。各先行音声の仮尺1.8秒を加え、後続音声の暫定開始は各ターン2.2秒のままです。末尾の間は追加していません。",
+        "turn_004の動作8d4526cd-4b92-4320-b4ac-358ebb77cabdは開始0秒・長さ0.6秒を維持しました。対象はsegment 529b1576-a783-496a-9e1c-57eae1a33252の「最後に聴けたんだ！」で、語句全体の推定区間は0～1.8秒です。冒頭での受け止めとして前倒し0秒、追加の余韻0秒とし、うなずきのプリセット由来の回数・動作速度は変更していません。",
+        "turn_006の動作bb5f0aca-fe1f-4c02-8672-8529dc3405cdは開始0秒・長さ0.6秒を維持しました。これは直前のユーザーの喜びを受け止める動作であり、segment b3eb82cc-5c4b-4413-a330-726427f78c7fの「二人とも待ってた曲」への同意に再解釈していません。既存理由の発話開始前という意図は、再生開始基準かつ負時刻禁止の今回の指定では再現できません。前倒し0秒・追加の余韻0秒の既存配置を暫定的に残し、待ち時間の延長や代替動作は加えていません。"
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "return_happy",
+        "label": "楽しい気分で帰宅",
+        "situation": "夕方、友人との外出や趣味から帰宅したユーザーをロボットが迎える。",
+        "task": "帰宅の挨拶から、今日の外出で楽しかった出来事について話す。",
+        "state": "楽しい出来事があり、普段より上機嫌でテンションが高い。",
+        "robot_known": "外出から帰ったことと、発話や様子から楽しい気分であること。",
+        "example_user_lines": [
+          "ただいま！今日はすごく楽しかったわ。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "return_happy",
+          "scene_label": "楽しい気分で帰宅",
+          "created_at": "2026-12-17T17:08:24",
+          "method": "free"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "return_happy",
+          "scene_label": "楽しい気分で帰宅",
+          "created_at": "2026-12-17T17:08:24",
+          "method": "free"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "ただいま！今日のライブ、すごくよかった！"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "d655905f-7f24-4897-93fa-acffc50f3001",
+                "type": "sentence",
+                "text": "おかえり！",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "帰宅の挨拶",
+                "topic": "帰宅",
+                "discourse_group": "turn_002_greeting"
+              },
+              {
+                "id": "d655905f-7f24-4897-93fa-acffc50f3001_audio_gap_cf9310c8-edb4-4df6-9ea3-1077b40571f8",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "cf9310c8-edb4-4df6-9ea3-1077b40571f8",
+                "type": "sentence",
+                "text": "どの曲がいちばんよかった？",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.04,
+                  "emphasis": 1.04,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "楽しかった体験を尋ねる質問",
+                "topic": "ライブでいちばんよかった曲",
+                "discourse_group": "turn_002_question"
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_003",
+            "speaker": "user",
+            "text": "ずっと生で聴きたかった曲！今日はやらないのかなって思ってたら、アンコールで流れてきたんだよ！"
+          },
+          {
+            "id": "turn_004",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "529b1576-a783-496a-9e1c-57eae1a33252",
+                "type": "sentence",
+                "text": "最後に聴けたんだ！",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "体験の受け止めと確認",
+                "topic": "アンコールで聴けた曲",
+                "discourse_group": "turn_004_acknowledgment"
+              },
+              {
+                "id": "529b1576-a783-496a-9e1c-57eae1a33252_audio_gap_b11780ba-ca2d-4431-a1d7-a75c70c7ddfe",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "b11780ba-ca2d-4431-a1d7-a75c70c7ddfe",
+                "type": "sentence",
+                "text": "最初の音が聞こえた瞬間、うれしかっただろうね。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.04,
+                  "emphasis": 1.04,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "喜びへの共感",
+                "topic": "曲が始まった瞬間の喜び",
+                "discourse_group": "turn_004_empathy"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "response_onset",
+                "reason": "「最後に聴けたんだ！」の冒頭で、アンコールで待望の曲を聴けた体験を受け止める。語句への配置は仮尺に基づく暫定とし、発話前の受容動作は重ねない。",
+                "id": "8d4526cd-4b92-4320-b4ac-358ebb77cabd"
+              }
+            ]
+          },
+          {
+            "id": "turn_005",
+            "speaker": "user",
+            "text": "うん！一緒に行った友達と思わず顔を見合わせちゃった。帰りもずっとその話してたよ。"
+          },
+          {
+            "id": "turn_006",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b3eb82cc-5c4b-4413-a330-726427f78c7f",
+                "type": "sentence",
+                "text": "二人とも待ってた曲だったんだね。",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.04,
+                  "emphasis": 1.04,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "友人と共有した期待への理解",
+                "topic": "二人が待っていた曲",
+                "discourse_group": "turn_006_understanding"
+              },
+              {
+                "id": "b3eb82cc-5c4b-4413-a330-726427f78c7f_audio_gap_93ae3de0-84e5-4bd3-80f3-ca3f42de759a",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "93ae3de0-84e5-4bd3-80f3-ca3f42de759a",
+                "type": "sentence",
+                "text": "次に聴いたときも、その瞬間を思い出しそう！",
+                "duration_sec": 1.8,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.05,
+                  "emphasis": 1.05,
+                  "joy": 0.4,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "楽しい記憶の今後への広がりを示す",
+                "topic": "曲と結びつくライブの思い出",
+                "discourse_group": "turn_006_reflection"
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "acknowledgment",
+                "reason": "turn_005の終了確定後、応答開始前に、友人と顔を見合わせ帰り道も語り合った喜びを受け止める。二人の事前の期待についての推測への同意とは区別し、応答開始時には重ねない。",
+                "id": "bb5f0aca-fe1f-4c02-8672-8529dc3405cd"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "research_audio": {
+          "skipped": true,
+          "timing_provisional": true
+        }
+      },
+      "created_at": "2026-12-17T17:10:54",
+      "generation_metrics": {
+        "duration_sec": 131.999,
+        "api_call_count": 7,
+        "calls": [
+          {
+            "label": "自由推論LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 16.328,
+            "usage": {
+              "prompt_tokens": 1199,
+              "completion_tokens": 685,
+              "total_tokens": 1884,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1196,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 16.944,
+            "usage": {
+              "prompt_tokens": 3360,
+              "completion_tokens": 848,
+              "total_tokens": 4208,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3357,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 124,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 28.779,
+            "usage": {
+              "prompt_tokens": 7592,
+              "completion_tokens": 996,
+              "total_tokens": 8588,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7589,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 411,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 16.694,
+            "usage": {
+              "prompt_tokens": 1962,
+              "completion_tokens": 835,
+              "total_tokens": 2797,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1959,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 75,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 21.087,
+            "usage": {
+              "prompt_tokens": 5222,
+              "completion_tokens": 1274,
+              "total_tokens": 6496,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5219,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 113,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 14.381,
+            "usage": {
+              "prompt_tokens": 6168,
+              "completion_tokens": 704,
+              "total_tokens": 6872,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 6165,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 59,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 17.759,
+            "usage": {
+              "prompt_tokens": 5296,
+              "completion_tokens": 947,
+              "total_tokens": 6243,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5293,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 157,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 37088
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "2673995e96864a9fbe5549d6ffefb828",
+      "initial_request": {
+        "id": "d2a4dcd031e74074919a783d377f245a",
+        "participant_id": "default_user",
+        "scene_id": "return_happy",
+        "source_method": "free",
+        "request": "フランクな感じで",
+        "created_at": "2026-12-17T17:08:42",
+        "replaces_id": "891442d911b4455e98666f9aca702c9f"
+      },
+      "submitted_request": "フランクな感じで"
+    }
+  ],
+  "method": "free"
+}

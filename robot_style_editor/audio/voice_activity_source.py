@@ -58,6 +58,7 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         self.on_waveform = None
         self.vad_end_policy = None
         self.vad_max_age_sec = 0.35
+        self.vad_frame_sec = 0.032
         self._vad_observed_at = None
         self._vad_last_active_at = None
 
@@ -80,6 +81,8 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         if self.end_policy is not None:
             self.end_policy.reset()
         self._vad_observed_at = None
+        if self.vad_end_policy is not None:
+            self._state.ended_at = None
         self._stream = sd.InputStream(
             channels=1,
             samplerate=self.samplerate,
@@ -126,7 +129,7 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
             # -------------------------
             # まだ発話中ではない場合
             # -------------------------
-            if not was_speaking:
+            if self.vad_end_policy is None and not was_speaking:
                 if volume >= self.start_threshold:
                     if self._above_start_since is None:
                         self._above_start_since = now
@@ -139,16 +142,13 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                         self._above_start_since = None
                         if self.end_policy is not None:
                             self.end_policy.reset()
-                        if self.vad_end_policy is not None:
-                            self.vad_end_policy.reset()
-                            self._vad_last_active_at = now
 
                         callback = self.on_start
                         callback_t = now
                 else:
                     self._above_start_since = None
 
-            else:
+            elif self.vad_end_policy is None:
                 # -------------------------
                 # 発話中の場合
                 # -------------------------
@@ -160,9 +160,7 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                 )
                 if active:
                     self._last_above_end_t = now
-                vad_fresh = (self._vad_observed_at is not None
-                             and now - self._vad_observed_at <= self.vad_max_age_sec)
-                if should_end and not vad_fresh:
+                if should_end:
                     self._state.speaking = False
                     self._state.ended_at = now
 
@@ -188,7 +186,7 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
         if not 0 <= now - newest_at <= self.vad_max_age_sec:
             return
 
-        ended_at = None
+        started_at = ended_at = None
         with self._lock:
             if not self._running or self.vad_end_policy is None:
                 return
@@ -196,15 +194,28 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
             if previous_at is not None and newest_at <= previous_at:
                 return
             self._vad_observed_at = newest_at
-            if not self._state.speaking:
+            if self._state.ended_at is not None:
                 return
             if (discontinuity or previous_at is None
-                    or now - previous_at > self.vad_max_age_sec):
+                    or newest_at - previous_at > self.vad_max_age_sec):
+                self._above_start_since = None
                 self.vad_end_policy.reset()
-                # Start counting only once there is continuous evidence again.
-                self._vad_last_active_at = max(self._state.started_at, windows[0][0])
+                # Only count silence covered by the resumed stream.
+                self._vad_last_active_at = windows[0][0]
             for at, active in windows:
-                if at < self._state.started_at or (previous_at is not None and at <= previous_at):
+                if previous_at is not None and at <= previous_at:
+                    continue
+                if not self._state.speaking:
+                    if not active:
+                        self._above_start_since = None
+                        continue
+                    if self._above_start_since is None:
+                        self._above_start_since = at - self.vad_frame_sec
+                    if at - self._above_start_since + 1e-9 >= self.start_hold_sec:
+                        self._state.speaking = True
+                        self._state.started_at = started_at = at
+                        self._vad_last_active_at = at
+                        self.vad_end_policy.reset()
                     continue
                 if self.vad_end_policy.observe(active, at, self._vad_last_active_at):
                     self._state.speaking = False
@@ -213,6 +224,8 @@ class MacMicVolumeActivitySource(BaseVoiceActivitySource):
                 if active:
                     self._vad_last_active_at = at
 
+        if started_at is not None and self.on_start is not None:
+            self.on_start(started_at)
         if ended_at is not None and self.on_end is not None:
             self.on_end(ended_at)
 

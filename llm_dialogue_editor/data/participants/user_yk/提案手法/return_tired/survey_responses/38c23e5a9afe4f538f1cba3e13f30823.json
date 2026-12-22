@@ -1,0 +1,466 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "38c23e5a9afe4f538f1cba3e13f30823",
+  "answered_at": "2026-12-15T11:10:15",
+  "experience": {
+    "id": "23748567e3794fac8959ae5983a95dc3",
+    "started_at": "2026-12-15T11:08:26",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_yk",
+      "scene_id": "return_tired",
+      "scene_label": "疲れて帰宅",
+      "created_at": "2026-12-15T10:46:06",
+      "method": "proposed"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "癒してほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "癒してほしい。",
+            "quote": "癒してほしい。",
+            "scope": "今回のやり取り",
+            "id": "406dc0955b0b0cbcc5b7"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_yk",
+        "scene_id": "return_tired",
+        "scene_label": "疲れて帰宅",
+        "created_at": "2026-12-15T10:46:06",
+        "method": "proposed"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "AffiliativeSmile",
+          "level": 1,
+          "smile_overlay": {
+            "enabled": true,
+            "level": 1
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "ただいま。今日はよく歩いたから、くたくた。"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "0e0acad4-0afb-4b53-98ba-8e8af814fd42",
+              "type": "sentence",
+              "text": "おかえりなさい。",
+              "duration_sec": 0.9483125,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.97,
+                "pitch": 1.0,
+                "emphasis": 0.88,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "帰宅の挨拶",
+              "topic": "帰宅",
+              "discourse_group": "turn_002_group_1",
+              "audio": {
+                "key": "d8f12a0e62a2cc017b0ca75ad70ceb8f10d083adaeeeb416aec5c30f179ed86d",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "91dafb179fa0f87c7687b1e2",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.9483125
+              }
+            },
+            {
+              "id": "ee6f947a-f63e-4162-8df5-b8f2a0aaf54b",
+              "type": "pause",
+              "duration_sec": 0.3
+            },
+            {
+              "id": "0ebb4c35-a0f9-4b63-9eda-c112073e73b9",
+              "type": "sentence",
+              "text": "お疲れさまでした。",
+              "duration_sec": 1.1978125,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.95,
+                "pitch": 0.98,
+                "emphasis": 0.85,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "ねぎらい",
+              "topic": "外出による疲れ",
+              "discourse_group": "turn_002_group_2",
+              "audio": {
+                "key": "f1c01ce11ef2ddd7e35c48500812ae87925bd99c6670a0cf2738fac4c9434399",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "2c149f6a555d597f303bb48f",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.1978125
+              }
+            },
+            {
+              "id": "10306bac-5be8-444d-8b39-358ce4d44b99",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "78fd5d81-d5ba-46b6-9c4f-27d971763825",
+              "type": "sentence",
+              "text": "まずは座って、足を休めてくださいね。",
+              "duration_sec": 3.11025,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.95,
+                "pitch": 0.98,
+                "emphasis": 0.85,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "休息の勧め",
+              "topic": "足の休息",
+              "discourse_group": "turn_002_group_3",
+              "audio": {
+                "key": "dbb9273267ff3beeb35bc1b313e98697a2e2a8ba068438c9ce8b4b32613a60e1",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "195b0feb9d064c176a47561a",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.11025
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "reason": "turn_001終了直後、「よく歩いたから、くたくた」という身体的な疲れを穏やかに受け止める。",
+              "phase": "acknowledgment",
+              "id": "22de556f-d600-408f-8878-288f5197bfd4"
+            }
+          ]
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "うん、しばらく動きたくないな。家に着いたら、ほっとした。"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "8446a8fe-a141-4ba7-a4e0-e29907a0ed0f",
+              "type": "sentence",
+              "text": "ここならゆっくりできますね。",
+              "duration_sec": 1.7506875,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.95,
+                "pitch": 0.98,
+                "emphasis": 0.85,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "安心への共感",
+              "topic": "自宅での安心",
+              "discourse_group": "turn_004_group_1",
+              "audio": {
+                "key": "d223fcfb7fe6f4dc7657156e30a3cc9ba5bf921ea23488a712ef92af0fe6e4dd",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "b73730abb66f7d8d5767e6a1",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.7506875
+              }
+            },
+            {
+              "id": "dabe3d82-33b2-4477-a855-6ae272a55cf9",
+              "type": "pause",
+              "duration_sec": 0.35
+            },
+            {
+              "id": "03fce1a7-913f-4cc2-9bd4-9e621f582009",
+              "type": "sentence",
+              "text": "お水を持ってくるので、",
+              "duration_sec": 1.3861875,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.97,
+                "pitch": 0.98,
+                "emphasis": 0.9,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "支援の申し出",
+              "topic": "水の用意",
+              "discourse_group": "turn_004_group_2",
+              "audio": {
+                "key": "d67e843d669885fd14c8cdfd16ea3a0666845fddef7b036ba4418efd08953a4e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "413cdc8fdb56359974f2e9f5",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.3861875
+              }
+            },
+            {
+              "id": "9016693c-aeb8-42f6-9391-60d8ed13215a",
+              "type": "pause",
+              "duration_sec": 0.2
+            },
+            {
+              "id": "9cb8240c-f383-4696-bf77-6a5f3e4f01b2",
+              "type": "sentence",
+              "text": "楽にしていてください。",
+              "duration_sec": 1.451,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.95,
+                "pitch": 0.98,
+                "emphasis": 0.85,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "休息への配慮",
+              "topic": "くつろぎ",
+              "discourse_group": "turn_004_group_3",
+              "audio": {
+                "key": "4ee1ba1a9cdf14123971c3087f040349069266dd8c413b5d56284acc7d294bfc",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "9bbe730ae0c7c70bc739ab07",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.451
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "turn_005",
+          "speaker": "user",
+          "text": "ありがとう。洗濯物を畳むのもお願いしていい？"
+        },
+        {
+          "id": "turn_006",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "04da0866-0a2f-4b7a-a7d2-9f5f17828b01",
+              "type": "sentence",
+              "text": "もちろんです。",
+              "duration_sec": 0.7071875,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.97,
+                "pitch": 0.98,
+                "emphasis": 0.9,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "依頼の承諾",
+              "topic": "洗濯物の片付け",
+              "discourse_group": "turn_006_group_1",
+              "audio": {
+                "key": "07da8cacd5ec2b87b4214a96b6f077c37a4b78f1c2d585719443c405726d24c3",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "b96555655b8a40532571cb0c",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.7071875
+              }
+            },
+            {
+              "id": "fe7946f9-9a78-4eda-a8c2-e58ece03d9d5",
+              "type": "pause",
+              "duration_sec": 0.25
+            },
+            {
+              "id": "1d51757c-cdac-4f2a-8199-5548ccafb398",
+              "type": "sentence",
+              "text": "洗濯物は私が畳んでおきますね。",
+              "duration_sec": 2.818125,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.97,
+                "pitch": 0.98,
+                "emphasis": 0.9,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "支援の約束",
+              "topic": "洗濯物の片付け",
+              "discourse_group": "turn_006_group_2",
+              "audio": {
+                "key": "1acf512d1bef6fa1e08cae4b3740f2cf672f5b498a22e586beb2cc9cb766f98b",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "8077c20b8ad3145642ed01d9",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.818125
+              }
+            },
+            {
+              "id": "33ce8a46-4ce1-4133-a74e-cc1873149c90",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "b04be378-0ea5-4c58-8736-cd55c10b091e",
+              "type": "sentence",
+              "text": "今はのんびり過ごしてください。",
+              "duration_sec": 1.9480625,
+              "voice": {
+                "volume": 1.22,
+                "rate": 0.95,
+                "pitch": 0.98,
+                "emphasis": 0.85,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "休息への配慮",
+              "topic": "くつろぎ",
+              "discourse_group": "turn_006_group_3",
+              "audio": {
+                "key": "f87e62493ad2e917201d8b79e5755c9fa9288674272919f01232bae47bb5a662",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "ee7431fee0b17d8725abf191",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.9480625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.85,
+              "reason": "「もちろんです。」という承諾に、控えめな閉口の笑顔を添えて安心感を示します。今回の笑顔の強さの制限を優先し、開口するWarmSmile level 2は使用しません。",
+              "id": "c2b016a8-b259-494a-8f44-68f17449e496"
+            },
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "reason": "応答冒頭の「もちろんです。」に合わせ、洗濯物を畳んでほしいという依頼への承諾を示す。",
+              "phase": "response_onset",
+              "id": "5b4fd64d-c44f-49de-b3a5-95e793c9dd1d"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 5,
+      "reason": "受け答えの内容は十分ですが、話し方のトーンが一定だったので、もう少し情緒的な話し方だとよかったです。"
+    }
+  },
+  "method": "proposed"
+}

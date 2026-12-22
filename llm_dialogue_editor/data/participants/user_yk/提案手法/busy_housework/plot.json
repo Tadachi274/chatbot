@@ -1,0 +1,330 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0
+  ],
+  "project": {
+    "participant_id": "user_yk",
+    "scene_id": "busy_housework",
+    "scene_label": "夕方、家事で忙しい時",
+    "created_at": "2026-12-15T11:35:05",
+    "method": "proposed"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "b1fac981-33b7-461e-b136-aabaaa7227a4",
+          "type": "sentence",
+          "text": "料理で手が離せなさそうですね。",
+          "duration_sec": 2.0456875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "状況への配慮",
+          "topic": "料理中で手が離せない状況",
+          "discourse_group": "dg_001",
+          "audio": {
+            "key": "18f142374a60016d025898185796d8c95e275dbcdf3618abbd2732a463300a8f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "1c2a074c4c87b230d36edb4c",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.0456875
+          }
+        },
+        {
+          "id": "3ecf2808-5aa2-4008-8fe9-ed554cba680b",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "9d02f180-927c-4dbd-9c1e-87468fcef80c",
+          "type": "sentence",
+          "text": "食卓の洗濯物は私が片付けます。",
+          "duration_sec": 2.8871875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "支援の申し出",
+          "topic": "食卓の洗濯物の片付け",
+          "discourse_group": "dg_002",
+          "audio": {
+            "key": "962f1c7691b3e4c2456468c9578358238a3e1328799ddf2a1284b650c2b4cb47",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "f4de8c9b128c28302157fe44",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.8871875
+          }
+        },
+        {
+          "id": "01e78858-b948-4873-abcc-7b39fdffeee5",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "22e6c513-5bec-449a-830b-c38dd86a667a",
+          "type": "sentence",
+          "text": "今、タオルから畳んでいます。",
+          "duration_sec": 1.9760625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "作業状況の報告",
+          "topic": "タオルを畳む作業",
+          "discourse_group": "dg_003",
+          "audio": {
+            "key": "0d5c5ddca83d0f2f6021d1332abd3bec017fe6dc3c44bb16fa35108bea3dc3b4",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "a725c39932c97e113daed3f9",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.9760625
+          }
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "turn_002",
+      "speaker": "user",
+      "text": "ありがとう、助かる。そこのシャツだけは、畳まずにハンガーに掛けておいて。"
+    },
+    {
+      "id": "turn_003",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "92aa2e2d-7359-49db-a0ab-0d0febf9b714",
+          "type": "sentence",
+          "text": "はい、シャツはハンガーに掛けますね。",
+          "duration_sec": 2.4166875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "指示の受諾",
+          "topic": "シャツをハンガーに掛ける対応",
+          "discourse_group": "dg_004",
+          "audio": {
+            "key": "f246409ecb0251443ec700ddebd58cd6e79fff670ee8684e9dec9b9d467dcb31",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "57d44ecd969cc94ffd0934b8",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.4166875
+          }
+        },
+        {
+          "id": "ce23bfe7-7082-489a-b70f-3da7f0f434e6",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "bfa364a7-3dd2-400d-a89d-61b3994f9fbd",
+          "type": "sentence",
+          "text": "料理をしながら、片付けまで気に掛けるのは大変ですよね。",
+          "duration_sec": 4.253,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "負担への共感",
+          "topic": "料理と片付けを並行して気に掛ける負担",
+          "discourse_group": "dg_005",
+          "audio": {
+            "key": "8d5aa8dfafb48397ccdca6fe9dcbf0851ea7599f5f55b5f46e196ac64e32ef98",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "dad7d1afbf66923727d18e94",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.253
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "reason": "冒頭の「はい」に合わせ、シャツは畳まずハンガーに掛けるという指示への承諾を穏やかに示す。",
+          "phase": "response_onset",
+          "id": "20886037-5b28-4010-9eea-2acd16c2dc53"
+        }
+      ]
+    },
+    {
+      "id": "turn_004",
+      "speaker": "user",
+      "text": "そうなんだよね。食卓も拭かなきゃと思って、ちょっと気になってた。"
+    },
+    {
+      "id": "turn_005",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "4119bbbc-6a51-49c9-8010-2b75b6656a2b",
+          "type": "sentence",
+          "text": "それも、洗濯物をしまったら私が拭いておきますね。",
+          "duration_sec": 4.0205625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "支援の約束",
+          "topic": "食卓を食事に使える状態に整える支援",
+          "discourse_group": "dg_006",
+          "audio": {
+            "key": "71871cb377f0809e34933256697e1d61ade5f1554bb0c2ec1462d503f8fe565f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "cec7aa78211c0ff34db139a7",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.0205625
+          }
+        },
+        {
+          "id": "2ebd998f-d3a4-4521-8629-0d171096e88e",
+          "type": "pause",
+          "duration_sec": 0.25
+        },
+        {
+          "id": "a3f6e343-df47-411f-bfbe-ba21add4c227",
+          "type": "sentence",
+          "text": "食事を並べられるようにしておきます。",
+          "duration_sec": 2.1421875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "支援の約束",
+          "topic": "食卓を食事に使える状態に整える支援",
+          "discourse_group": "dg_006",
+          "audio": {
+            "key": "7455eb7cd7ff8e3027ee22d4cc02dee5fa92425c7af8194487ab7c824b5c56a3",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "c0dce90aaaf03bf72bad6978",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.1421875
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "reason": "利用者の「食卓も拭かなきゃと思って、ちょっと気になってた」の終了確定後、返答前にその気掛かりを受け止める。応答冒頭には重ねない。",
+          "phase": "acknowledgment",
+          "id": "8f6832e8-b65b-4dbe-85a2-042c53204164"
+        }
+      ]
+    },
+    {
+      "id": "turn_006",
+      "speaker": "user",
+      "text": "それなら、落ち着いて味付けできるよ。さっきから何を入れたか分からなくなりそうだった。"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-15T11:37:37"
+}

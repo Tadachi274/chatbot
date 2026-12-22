@@ -1,0 +1,169 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "morning_weather",
+    "scene_label": "試し用：朝起きて天気の話をする",
+    "created_at": "2026-12-15T10:37:34",
+    "method": "naive"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "1f05a2ef-5ac7-47e5-a5f2-1fc2437b5d91",
+          "type": "sentence",
+          "text": "おはようございます。",
+          "duration_sec": 0.9884375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "挨拶",
+          "topic": "朝の挨拶",
+          "discourse_group": "morning_greeting",
+          "audio": {
+            "key": "283e2eea7bcf9fc6f354e49e3a3f0afe1c3ccd073a46a030344484f31949c5f3",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "c0335b88818faafc4f861f34",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.9884375
+          }
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "turn_002",
+      "speaker": "user",
+      "text": "おはよう、ニコラ。今日はどんな天気？"
+    },
+    {
+      "id": "turn_003",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "8f73ae7e-ebb0-4424-9219-98ded3da7902",
+          "type": "sentence",
+          "text": "今日は晴れの予報です。",
+          "duration_sec": 1.29625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "情報提供",
+          "topic": "今日の天気",
+          "discourse_group": "today_weather",
+          "audio": {
+            "key": "d6f0e11de12da0c15e3ba82043c8bd3610acc42054e76702d0115cfb27a1e88f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "e7f3841a7b1e8f452a202f2e",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.29625
+          }
+        },
+        {
+          "id": "8f73ae7e-ebb0-4424-9219-98ded3da7902_audio_gap_ca77d9a8-1747-4f2d-b365-9a89c5f71f96",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "ca77d9a8-1747-4f2d-b365-9a89c5f71f96",
+          "type": "sentence",
+          "text": "最高気温は22度で、昼間は暖かくなりそうですよ。",
+          "duration_sec": 4.1358125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "情報提供",
+          "topic": "今日の気温と暖かさ",
+          "discourse_group": "today_temperature",
+          "audio": {
+            "key": "4bea84c38f4a24a0523b1a3d45eb51051b6a7a12ecc32cb817c35ed949cc8f35",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "937315e497f9fc87cdd8c65b",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.1358125
+          }
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "turn_004",
+      "speaker": "user",
+      "text": "そうなんだ、ありがとう。"
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-15T10:38:34"
+}

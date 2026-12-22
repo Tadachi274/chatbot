@@ -237,7 +237,7 @@ class DialoguePipeline:
         if use_analysis and method == "free":
             try:
                 analysis = infer_preferences(self.call_openai_json, self.model, request_text, effective, summary,
-                    previous_free_state(request_history, prior_refs), self.position_resolver)
+                    previous_free_state(request_history, prior_refs))
             except (ValueError, TypeError, KeyError) as exc:
                 raise DialogueGenerationError(f"自由推論に失敗しました（代替生成は行いません）: {exc}") from exc
         elif use_analysis:

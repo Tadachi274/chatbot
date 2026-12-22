@@ -1,0 +1,447 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0
+  ],
+  "project": {
+    "participant_id": "user_yk",
+    "scene_id": "return_happy",
+    "scene_label": "楽しい気分で帰宅",
+    "created_at": "2026-12-15T11:17:16",
+    "method": "free"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 2,
+      "smile_overlay": {
+        "enabled": true,
+        "level": 1
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "user",
+      "text": "ただいま！今日、友達とボウリング行ってきたんだけど、すっごく楽しかった！"
+    },
+    {
+      "id": "turn_002",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "cb421420-67b9-4696-9545-6496195b6def",
+          "type": "sentence",
+          "text": "おかえり！",
+          "duration_sec": 0.528375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.06,
+            "pitch": 1.08,
+            "emphasis": 1.3,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "帰宅を迎える挨拶",
+          "topic": "帰宅",
+          "discourse_group": "turn_002_g1",
+          "audio": {
+            "key": "3534432f44b995fde41314c23b526e2807fe92434dafc85803a2a79bf5cf5597",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "6daebce816fe181e4893ad55",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.528375
+          }
+        },
+        {
+          "id": "cb421420-67b9-4696-9545-6496195b6def_audio_gap_260dae44-c830-4bb5-b09f-a53ab971e701",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "260dae44-c830-4bb5-b09f-a53ab971e701",
+          "type": "sentence",
+          "text": "すごく盛り上がったみたいだね。",
+          "duration_sec": 1.697625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.04,
+            "pitch": 1.07,
+            "emphasis": 1.25,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "楽しそうな様子への受け止め",
+          "topic": "外出の盛り上がり",
+          "discourse_group": "turn_002_g2",
+          "audio": {
+            "key": "3f3afa6cf9f79af10fdf69a9f2921b37aa5a7223d1d65f5454c829c5177eb5d0",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "fd8f98bb829e32bf590c5bbc",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.697625
+          }
+        },
+        {
+          "id": "260dae44-c830-4bb5-b09f-a53ab971e701_audio_gap_1e6f1785-15e8-4639-9ac6-c58bd8ed0652",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "1e6f1785-15e8-4639-9ac6-c58bd8ed0652",
+          "type": "sentence",
+          "text": "何があったの？",
+          "duration_sec": 1.025,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.07,
+            "emphasis": 1.2,
+            "joy": 0.3,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "出来事の詳しい説明を促す質問",
+          "topic": "外出での出来事",
+          "discourse_group": "turn_002_g3",
+          "audio": {
+            "key": "649a38aa0340d74648c307a47ecd6fd6ada2e24e5067ed6f4c76ae0fe8781008",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "43572353a4b0eb7fc955c5dc",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.025
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 0.4,
+          "reason": "「おかえり！」を明るく迎える短い笑顔にし、利用者の楽しそうな帰宅に応える。通常の挨拶なので強い笑顔を約1秒には引き延ばさない。",
+          "id": "df1ced0a-ec67-452d-8cbc-008d5c59ab5c"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.4,
+          "duration_sec": 3.651,
+          "reason": "歓迎の強い笑顔から閉じた口の落ち着いた笑顔へ切り替え、盛り上がりへの共感から詳しく聞く質問まで、明るい関心を一貫させる。",
+          "id": "9a24af05-0f8a-4fc5-8276-bcf3508f1740"
+        },
+        {
+          "type": "nod",
+          "strength": "normal",
+          "start_sec": 0.93,
+          "duration_sec": 1,
+          "reason": "「すごく盛り上がったみたいだね」に合わせ、相手の楽しい気分への共感を適度な活気で示す。",
+          "id": "e13871d5-f201-4795-b2fa-08c65d1d6395"
+        }
+      ]
+    },
+    {
+      "id": "turn_003",
+      "speaker": "user",
+      "text": "ずっと一本だけ残ってたのに、最後の最後でストライク出せたの！みんな立ち上がって大騒ぎ！"
+    },
+    {
+      "id": "turn_004",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "f4f37afc-0000-48f6-ab15-290860603732",
+          "type": "sentence",
+          "text": "最後に全部倒れたんだ！",
+          "duration_sec": 1.529875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.08,
+            "pitch": 1.1,
+            "emphasis": 1.4,
+            "joy": 0.45,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "成功への驚きと受け止め",
+          "topic": "最後のストライク",
+          "discourse_group": "turn_004_g1",
+          "audio": {
+            "key": "b8fb8724303dd321ebfc423e954ee6527acaab5cbddabb9b2234d91f172f464d",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "15100d62e34566fc6dc576cf",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.529875
+          }
+        },
+        {
+          "id": "f4f37afc-0000-48f6-ab15-290860603732_audio_gap_57b350a3-2c73-4463-90fc-6c4e4b9eab2b",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "57b350a3-2c73-4463-90fc-6c4e4b9eab2b",
+          "type": "sentence",
+          "text": "それは叫んじゃうね。みんなで喜べたのも最高！",
+          "duration_sec": 3.8131875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.06,
+            "pitch": 1.09,
+            "emphasis": 1.35,
+            "joy": 0.45,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "興奮と共有された喜びへの共感",
+          "topic": "仲間と喜んだ体験",
+          "discourse_group": "turn_004_g2",
+          "audio": {
+            "key": "7ed10dbbaa1c564c6b4c60b07868e0b949f86bce62c56ad5eae7f29d31ae153c",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "d5ae03c0b13ffb8c76129da0",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.8131875
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "PositiveSurprise",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": false
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 1.5,
+          "reason": "最後のストライクという成功に、はっきりした肯定的な驚きで反応する。基本表情の笑顔オーバーレイはいったん解除し、驚きの表出を明確にする。",
+          "id": "fd8d88c4-b28f-48d8-84ed-4a65e6f5444b"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 1.93,
+          "duration_sec": 0.9,
+          "reason": "「それは叫んじゃうね」の共感で成功の喜びを強く共有する。最後の逆転的な成功と仲間の大歓声による大きな感情の動きに合わせ、約1秒以内の強い笑顔にする。",
+          "id": "489a2579-c6d3-4f60-b1f8-964ba1b4e5b4"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 2.83,
+          "duration_sec": 2.9130625,
+          "reason": "強い笑顔の後は閉じた口の明確な笑顔へ切り替え、みんなで喜べた楽しさへの共感を保ちつつ、開口した笑顔の固定を避ける。",
+          "id": "6ab4fd5d-9592-4f40-9bd9-54be0ce79b20"
+        },
+        {
+          "type": "nod",
+          "strength": "normal",
+          "start_sec": 0,
+          "duration_sec": 1,
+          "phase": "response_onset",
+          "reason": "応答冒頭の「最後に全部倒れたんだ！」に合わせ、最後のストライクへの喜びを共有する。ターン境界のうなずきはこれ一つとする。",
+          "id": "5bd590c5-35c3-4830-9afe-f5f68f31150a"
+        }
+      ]
+    },
+    {
+      "id": "turn_005",
+      "speaker": "user",
+      "text": "そう！友達なんて、私より先に飛び跳ねてたんだよ。それ見たらおかしくて、ハイタッチしそこねちゃった！"
+    },
+    {
+      "id": "turn_006",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "82468fa0-1ec5-42a4-8c9d-e5e57ef86ff8",
+          "type": "sentence",
+          "text": "あはは、喜びすぎてハイタッチまで空振り！",
+          "duration_sec": 3.073875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.08,
+            "pitch": 1.09,
+            "emphasis": 1.35,
+            "joy": 0.45,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "笑いを交えた出来事への反応",
+          "topic": "ハイタッチの空振り",
+          "discourse_group": "turn_006_g1",
+          "audio": {
+            "key": "dde9f1075dc42e4e0281e39f96d367c20e155946cf7b93b63181b9adf8e44ca5",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "901e537f1a358ad52fe2b95b",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.073875
+          }
+        },
+        {
+          "id": "82468fa0-1ec5-42a4-8c9d-e5e57ef86ff8_audio_gap_32ba549d-f162-442c-9507-9d669e43b74c",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "32ba549d-f162-442c-9507-9d669e43b74c",
+          "type": "sentence",
+          "text": "それ、次に会ったときも絶対笑っちゃうね！",
+          "duration_sec": 3.093875,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.05,
+            "pitch": 1.08,
+            "emphasis": 1.3,
+            "joy": 0.4,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "再会時にも続く楽しさへの共感",
+          "topic": "友達と振り返る思い出",
+          "discourse_group": "turn_006_g2",
+          "audio": {
+            "key": "99b0e287ba9eca6251170ed5508b4bf8ce3fb1fd15073aad2619975fd5ec2183",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "7ca34c9a64499e8e006eee92",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.093875
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 0.65,
+          "reason": "冒頭の「あはは」に短い強い笑顔を合わせ、友達との愉快な出来事を一緒に楽しむ。失敗を困った表情として扱わず、本人が笑って語る文脈を優先する。",
+          "id": "5ac3b575-9456-4341-90ac-129c06be1334"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.65,
+          "duration_sec": 5.91775,
+          "reason": "笑い出しの強い笑顔から落ち着いた閉口笑顔へ移り、ハイタッチの空振りから次の再会への期待まで同じ楽しい話題としてつなぐ。文ごとの不要な表情変更は加えない。",
+          "id": "6b7b8fd0-2d00-41ed-86b1-3c7b12f32f73"
+        },
+        {
+          "type": "nod",
+          "strength": "normal",
+          "start_sec": 5.3,
+          "duration_sec": 1,
+          "reason": "「絶対笑っちゃうね」に合わせ、友達と振り返っても楽しい出来事だという共感を示す。",
+          "id": "6b80260e-d047-4e51-8028-71c1bfb7da35"
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-15T11:22:03"
+}

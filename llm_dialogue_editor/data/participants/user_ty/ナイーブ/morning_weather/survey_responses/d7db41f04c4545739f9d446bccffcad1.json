@@ -1,0 +1,269 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "d7db41f04c4545739f9d446bccffcad1",
+  "answered_at": "2026-12-11T13:25:06",
+  "experience": {
+    "id": "08bfb37b26af40ae87cbbb6a19abd356",
+    "started_at": "2026-12-11T13:22:00",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_ty",
+      "scene_id": "morning_weather",
+      "scene_label": "試し用：朝起きて天気の話をする",
+      "created_at": "2026-12-11T12:52:17",
+      "method": "naive"
+    },
+    "request_refs": [
+      0,
+      1
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "元気が湧いてくるような声で挨拶してほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 1,
+        "request": "もっと元気な声で勢い強く話してください。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0,
+        1
+      ],
+      "project": {
+        "participant_id": "user_ty",
+        "scene_id": "morning_weather",
+        "scene_label": "試し用：朝起きて天気の話をする",
+        "created_at": "2026-12-11T12:52:17",
+        "method": "naive"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "おはよう。今日は晴れる？"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "cbddaa67-e9ed-4198-b69a-4808f0938ccb",
+              "type": "sentence",
+              "text": "おはよう。",
+              "duration_sec": 0.47825,
+              "voice": {
+                "volume": 1.25,
+                "rate": 1.2,
+                "pitch": 1.1,
+                "emphasis": 1.3,
+                "joy": 0.7,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "挨拶",
+              "topic": "朝の挨拶",
+              "discourse_group": "turn_002_group_1",
+              "audio": {
+                "key": "8ed64c6fa9eb5a2d1b7783bd5b55106d05a222cff0f9e10b2861fca122966155",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "a99e36e795fec902b22194e6",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.47825
+              }
+            },
+            {
+              "id": "72add4ca-4d42-47a1-a82a-c4f175d38de4",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "5e958728-73dd-4711-8934-4241933fff44",
+              "type": "sentence",
+              "text": "うん、今日は一日晴れる予報だよ。",
+              "duration_sec": 2.7570625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "肯定と情報提供",
+              "topic": "今日の天気予報",
+              "discourse_group": "turn_002_group_2",
+              "audio": {
+                "key": "f5cde9d49a06b83d724789064a955aeb2cc28704c0d6e46b63714f10a947a01e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "cf4087236fb2aa5741f2d427",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.7570625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0.87825,
+              "duration_sec": 0.6,
+              "reason": "挨拶後の「うん」に合わせ、今日は晴れるという肯定を小さく1回のうなづきで示す。単なる聞き取りの受容とは区別する。",
+              "id": "b5c47c6e-8642-40a5-bb2d-661884b6487b"
+            }
+          ]
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "気温はどのくらい？"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "08de9921-2bab-4c0a-9dff-f074bcf01642",
+              "type": "sentence",
+              "text": "今は12度。",
+              "duration_sec": 0.9283125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "情報提供",
+              "topic": "現在と日中の気温",
+              "discourse_group": "turn_004_group_1",
+              "audio": {
+                "key": "21c0c42fa92631b5bbed05881f4486babe561c9d32dda5b56d868f82ec8469de",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "63e5bde434356a30a9fa63be",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.9283125
+              }
+            },
+            {
+              "id": "27f63bd2-be05-4cce-a40a-194128e02451",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "734f9449-7dd3-4a3b-821d-dbaa5baa5526",
+              "type": "sentence",
+              "text": "日中は20度まで上がる予報だから、朝よりだいぶ暖かくなりそうだよ。",
+              "duration_sec": 5.0515625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "情報提供",
+              "topic": "現在と日中の気温",
+              "discourse_group": "turn_004_group_1",
+              "audio": {
+                "key": "a3330ba2801f6a872bf596bf363ff6fa93a2646005524448cb974d622e552bef",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "d0293f0731f8c65f375d960e",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.0515625
+              }
+            }
+          ],
+          "behaviors": []
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 7,
+      "reason": "自分の話して欲しい声のトーン（元気な声）が反映されており、こちらの好みに合った話し方をしてくれたため。元気が出ました。"
+    }
+  },
+  "method": "naive"
+}

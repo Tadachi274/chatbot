@@ -1,0 +1,725 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    0,
+    1,
+    2
+  ],
+  "project": {
+    "participant_id": "user_yk",
+    "scene_id": "return_tired",
+    "scene_label": "疲れて帰宅",
+    "created_at": "2026-12-15T10:56:26",
+    "method": "free"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "AffiliativeSmile",
+      "level": 1,
+      "smile_overlay": {
+        "enabled": true,
+        "level": 1
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    },
+    "head_tracking": "auto"
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "user",
+      "text": "ただいま。ああ、今日は疲れた。"
+    },
+    {
+      "id": "turn_002",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.35,
+        "reason": "疲れへの受け止めに短い余裕を設けつつ、不自然な待ちを避ける。通常の発話終了判定は維持する。"
+      },
+      "segments": [
+        {
+          "id": "3c32e737-f5f8-4560-b715-985c383646e2",
+          "type": "sentence",
+          "text": "おかえりなさい。",
+          "duration_sec": 0.979875,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "3c32e737-f5f8-4560-b715-985c383646e2"
+          ],
+          "communicative_function": "帰宅の挨拶",
+          "topic": "帰宅",
+          "discourse_group": "turn_002_g1",
+          "audio": {
+            "key": "f9784d8864a2437439df9a7a7531de90291e1f41fca2920727d5022ae9482e84",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "0d8b7f976c29f6a1692ab559",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.979875
+          }
+        },
+        {
+          "id": "3bb7767d-ff7f-4c34-867b-c8d3b8b6d341",
+          "type": "pause",
+          "duration_sec": 0.5
+        },
+        {
+          "id": "bfde3e2c-be21-4905-b9d6-2e42d5940395",
+          "type": "sentence",
+          "text": "お疲れさま。",
+          "duration_sec": 0.8664375,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "bfde3e2c-be21-4905-b9d6-2e42d5940395"
+          ],
+          "communicative_function": "ねぎらい",
+          "topic": "外出の疲れ",
+          "discourse_group": "turn_002_g2",
+          "audio": {
+            "key": "0ae49000105cb6954f41e33b26241541ab78ca2f0acb5f3aaf4763c6e7d2bac2",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "261ada382c12c04302dc77b0",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.8664375
+          }
+        },
+        {
+          "id": "8003f7f4-1d4e-4522-9a8f-fcb85160659a",
+          "type": "pause",
+          "duration_sec": 0.75
+        },
+        {
+          "id": "af433dc3-06df-4d49-b6bf-f75469c84fe6",
+          "type": "sentence",
+          "text": "よかったら、お茶でもいれようか？",
+          "duration_sec": 2.387625,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "af433dc3-06df-4d49-b6bf-f75469c84fe6"
+          ],
+          "communicative_function": "支援の提案",
+          "topic": "お茶の用意",
+          "discourse_group": "turn_002_g3",
+          "audio": {
+            "key": "a61a07be001b827eb1106757fa64a891e780b9c31130fc5b287e6de7c4c94450",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "cb1552f134cf09a1c7a6a926",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.387625
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "acknowledgment",
+          "reason": "turn_001の発話終了確定後、「今日は疲れた」という身体的な疲れの訴えを受け止めてから挨拶を返す。小さくゆっくりした1回にとどめ、応答を迫らない。",
+          "id": "278ca9f9-86c9-4ed1-ae6e-b95ba791db86"
+        }
+      ]
+    },
+    {
+      "id": "turn_003",
+      "speaker": "user",
+      "text": "うん、お願い。今日はよく歩いたから、ちょっと座って休みたいな。"
+    },
+    {
+      "id": "turn_004",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.3,
+        "reason": "依頼を受け止める短い余裕を設け、休息の申し出を過度に待たせず返す。通常の発話終了判定は維持する。"
+      },
+      "segments": [
+        {
+          "id": "9ffa6f20-339e-4846-95ff-2b603a6e50ec",
+          "type": "sentence",
+          "text": "足も疲れたね。",
+          "duration_sec": 1.1960625,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "9ffa6f20-339e-4846-95ff-2b603a6e50ec"
+          ],
+          "communicative_function": "疲労への共感",
+          "topic": "歩行による疲れ",
+          "discourse_group": "turn_004_g1",
+          "audio": {
+            "key": "b27ce4fd9bc7a41a1f298cec28f894d0724ffb74951fa93375b44474c9d880b5",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "1407f53292f405507f387b70",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.1960625
+          }
+        },
+        {
+          "id": "9ffa6f20-339e-4846-95ff-2b603a6e50ec_audio_gap_31f9e918-662f-450c-b741-210d1514f9be",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "31f9e918-662f-450c-b741-210d1514f9be",
+          "type": "sentence",
+          "text": "お茶はそっちに持っていくから、",
+          "duration_sec": 1.8595,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "31f9e918-662f-450c-b741-210d1514f9be"
+          ],
+          "communicative_function": "支援の申し出",
+          "topic": "お茶の提供",
+          "discourse_group": "turn_004_g2",
+          "audio": {
+            "key": "1ed812c9401d934bc3dc1cc1f37101c4f49997f17b2bb0d85713f4832e9e52f5",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "3ff8c8a346673f1408999ebf",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.8595
+          }
+        },
+        {
+          "id": "31f9e918-662f-450c-b741-210d1514f9be_audio_gap_abf8e5e2-899b-46b4-b6bb-2d5c4e104644",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "abf8e5e2-899b-46b4-b6bb-2d5c4e104644",
+          "type": "sentence",
+          "text": "ゆっくりしていてね。",
+          "duration_sec": 1.2314375,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "abf8e5e2-899b-46b4-b6bb-2d5c4e104644"
+          ],
+          "communicative_function": "休息への配慮",
+          "topic": "休息",
+          "discourse_group": "turn_004_g3",
+          "audio": {
+            "key": "669228fb3055f251cc834f3f41b1d60820b2b02094d4792ccd3a1968e29a32b2",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "874d1ddc755c7bbf0922aa63",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.2314375
+          }
+        },
+        {
+          "id": "abf8e5e2-899b-46b4-b6bb-2d5c4e104644_audio_gap_0a4ffe92-d384-426f-8c78-ddeee05ca339",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "0a4ffe92-d384-426f-8c78-ddeee05ca339",
+          "type": "sentence",
+          "text": "今日は家事をせずに休めるように、夕飯の支度と後片付け、今日必要な掃除や洗濯は私が引き受けて、",
+          "duration_sec": 8.9521875,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "0a4ffe92-d384-426f-8c78-ddeee05ca339"
+          ],
+          "communicative_function": "家事分担の提案",
+          "topic": "家事負担の軽減",
+          "discourse_group": "turn_004_g4",
+          "audio": {
+            "key": "191d8df14c6798cb1498c7b783af246259e231d17f540e84cab4319c9d59ba28",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "b0382c8c98f66e513116f0c9",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 8.9521875
+          }
+        },
+        {
+          "id": "0a4ffe92-d384-426f-8c78-ddeee05ca339_audio_gap_bad93411-515e-441e-a447-bdf651f056b8",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "bad93411-515e-441e-a447-bdf651f056b8",
+          "type": "sentence",
+          "text": "急がないものは明日以降にするのはどう？",
+          "duration_sec": 2.9069375,
+          "voice": {
+            "volume": 1.18,
+            "rate": 0.94,
+            "pitch": 0.98,
+            "emphasis": 0.82,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [
+            "bad93411-515e-441e-a447-bdf651f056b8"
+          ],
+          "communicative_function": "家事分担の提案",
+          "topic": "家事負担の軽減",
+          "discourse_group": "turn_004_g4",
+          "audio": {
+            "key": "4a6b454499d8d7aaff461ad91c828db50ae309f39570159645bea1d611a5a465",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "c6ac54f9dfac34dce653a1a7",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.9069375
+          }
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "WarmSmile",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 1.6960625,
+          "duration_sec": 0.4,
+          "reason": "お茶を持っていくという依頼の引き受けに、承諾時の指定表情を適用する。大きな感情変化ではないため短時間にとどめる。",
+          "id": "f65b2d8f-0e24-4419-a31b-74579dcca5ab"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 2.0960625,
+          "duration_sec": 3.1484375,
+          "reason": "承諾の開口笑顔に続く、口を開けない落ち着いた微笑み。休息を勧める言葉の穏やかさに合わせ、以後の基本表情への復帰はシステムに任せる。",
+          "id": "0e841fa9-331f-4ad1-8e74-807ea2cfe415"
+        },
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "acknowledgment",
+          "reason": "turn_003の発話終了確定後、「うん、お願い」というお茶の依頼への承諾を、発話前の小さくゆっくりした1回のうなづきで示す。応答冒頭には重ねない。",
+          "id": "b35093fd-b2c1-4465-900d-06f5d3dd1b82"
+        }
+      ]
+    },
+    {
+      "id": "turn_005",
+      "speaker": "user",
+      "text": "うん、家事はそれでお願い。お茶を飲む間、そばにいてくれる？ 少し話したいな。"
+    },
+    {
+      "id": "turn_006",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "dbaa92c1-9a31-4e80-b2f7-b2be6939ddeb",
+          "type": "sentence",
+          "text": "もちろん。",
+          "duration_sec": 0.574125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "依頼の快諾",
+          "topic": "そばにいる依頼",
+          "discourse_group": "turn_006_g1",
+          "audio": {
+            "key": "25107fd91f4ca9defd0994fdb1d863d777b0304fa649b88ba88fc35dfb6bb364",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "836e839950f6407102a51d61",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 0.574125
+          }
+        },
+        {
+          "id": "dbaa92c1-9a31-4e80-b2f7-b2be6939ddeb_audio_gap_ef61c6cf-a8ae-4d51-8aec-7c743cbc38ce",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "ef61c6cf-a8ae-4d51-8aec-7c743cbc38ce",
+          "type": "sentence",
+          "text": "はい、お茶どうぞ。",
+          "duration_sec": 1.6609375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "お茶の提供",
+          "topic": "お茶",
+          "discourse_group": "turn_006_g2",
+          "audio": {
+            "key": "41057838ffe8b6c58fde875a4169748e24df38f6e556e760d248e6dc462c153c",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "7efa4cc4fc174e5e9b01268b",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.6609375
+          }
+        },
+        {
+          "id": "ef61c6cf-a8ae-4d51-8aec-7c743cbc38ce_audio_gap_60818920-1b24-4d60-82f3-db441be617e3",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "60818920-1b24-4d60-82f3-db441be617e3",
+          "type": "sentence",
+          "text": "私もここにいるね。",
+          "duration_sec": 1.3409375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "同席の約束",
+          "topic": "そばにいる安心",
+          "discourse_group": "turn_006_g3",
+          "audio": {
+            "key": "455b508f5c6ac778af5ea39a8df7bcc444975cf85b75bec16bc6885645688641",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "41894bc12c8ae9476e0fde87",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.3409375
+          }
+        },
+        {
+          "id": "60818920-1b24-4d60-82f3-db441be617e3_audio_gap_c6a77d84-0794-4d18-a272-a1972f14fcb2",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "c6a77d84-0794-4d18-a272-a1972f14fcb2",
+          "type": "sentence",
+          "text": "今日はどんなところを歩いてきたの？",
+          "duration_sec": 2.5585,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "経験を尋ねる質問",
+          "topic": "外出先",
+          "discourse_group": "turn_006_g4",
+          "audio": {
+            "key": "17c27ae5969ecd3c29c8e6190532d2eb2ac93bcc0537b752992f16b5fa26b001",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "c98ee67e1f3d917b7e61a275",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 2.5585
+          }
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "turn_007",
+      "speaker": "user",
+      "text": "駅前で買い物して、帰りは川沿いを歩いたんだ。途中のパン屋からいい匂いがしてね。疲れてたのに、つい寄っちゃった。"
+    },
+    {
+      "id": "turn_008",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "c2ca1998-4c90-47fd-aa28-6b75e82e4b18",
+          "type": "sentence",
+          "text": "焼きたての匂いがすると、通り過ぎるのが惜しくなるね。",
+          "duration_sec": 3.62975,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "寄り道への共感",
+          "topic": "パン屋への寄り道",
+          "discourse_group": "turn_008_g1",
+          "audio": {
+            "key": "ba332b363bc107cb91680a9b5af5051b9b8e7c0fb165dd01b0af8762584651ca",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "abb1264b39908fc003b54ad1",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.62975
+          }
+        },
+        {
+          "id": "c2ca1998-4c90-47fd-aa28-6b75e82e4b18_audio_gap_b2bde147-2b71-4c58-892d-16c1fc535c8d",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "b2bde147-2b71-4c58-892d-16c1fc535c8d",
+          "type": "sentence",
+          "text": "買い物の帰りに、もう一つ楽しみができたんだ。",
+          "duration_sec": 3.3403125,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "経験の肯定的な受け止め",
+          "topic": "寄り道で得た楽しみ",
+          "discourse_group": "turn_008_g2",
+          "audio": {
+            "key": "2e573be5362a4d561992b693275f2ca01c29a6140e070cc61b0b2321f30b8b16",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "fe154191dfec490ee15e2221",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 3.3403125
+          }
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "turn_009",
+      "speaker": "user",
+      "text": "そうなの。くるみパンを買ったよ。明日の朝に食べようと思って。朝起きる楽しみができた。"
+    },
+    {
+      "id": "turn_010",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "7263e337-95da-4c58-9be0-4a0763e7bec3",
+          "type": "sentence",
+          "text": "くるみパン、いいね。",
+          "duration_sec": 1.45175,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "選択への肯定",
+          "topic": "くるみパン",
+          "discourse_group": "turn_010_g1",
+          "audio": {
+            "key": "efb15339fdbf7f4e90793a42708bc02bf3adc163f583083bde9c97922e51ac7f",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "5e1bc176dbf149ba286fe75f",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.45175
+          }
+        },
+        {
+          "id": "7263e337-95da-4c58-9be0-4a0763e7bec3_audio_gap_9507f7f2-d674-42ae-93e5-5fcec7a70626",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "9507f7f2-d674-42ae-93e5-5fcec7a70626",
+          "type": "sentence",
+          "text": "朝に好きなものが待っていると、ちょっと楽しみになるね。",
+          "duration_sec": 4.162625,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "楽しみへの共感",
+          "topic": "翌朝の楽しみ",
+          "discourse_group": "turn_010_g2",
+          "audio": {
+            "key": "6354f4bf19f9e8e7e706026f013a9659d1f9143722adb590169a99ee274d1493",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "6d9dd968b99280a13fd57426",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 4.162625
+          }
+        },
+        {
+          "id": "9507f7f2-d674-42ae-93e5-5fcec7a70626_audio_gap_00015623-64dd-4ded-b994-c1c6af21a762",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "00015623-64dd-4ded-b994-c1c6af21a762",
+          "type": "sentence",
+          "text": "寄り道したかいがあったね。",
+          "duration_sec": 1.6859375,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.0,
+            "emphasis": 1.0,
+            "joy": 0.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "経験の肯定的な振り返り",
+          "topic": "寄り道の満足",
+          "discourse_group": "turn_010_g3",
+          "audio": {
+            "key": "40b55afd058dca22ed8372b89ed7d26e43af805bdfbc6165c97033fdbccaea73",
+            "engine": "aitalk",
+            "target": "robot",
+            "remote_audio_id": "9913314968f5ff0941ac9c37",
+            "remote_endpoint": "http://192.168.0.168:15003/play",
+            "duration_sec": 1.6859375
+          }
+        }
+      ],
+      "behaviors": []
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "updated_at": "2026-12-15T11:12:20"
+}

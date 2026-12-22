@@ -1,0 +1,318 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "6bcb3b1c83e348eea71da4fd2d0c4215",
+  "answered_at": "2026-12-11T14:12:35",
+  "experience": {
+    "id": "4d1f54284db64ef098d94c291466e314",
+    "started_at": "2026-12-11T14:10:35",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_ty",
+      "scene_id": "busy_housework",
+      "scene_label": "夕方、家事で忙しい時",
+      "created_at": "2026-12-11T13:53:52",
+      "method": "free"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "夕飯を作ってほしい。こちらの要望に対して快く承諾してほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "夕食を作ってほしい。",
+            "quote": "夕飯を作ってほしい。",
+            "scope": "今回の夕食作りへの対応",
+            "id": "cdbf7999a2767ca32a14"
+          },
+          {
+            "kind": "wish",
+            "text": "要望に対して快く承諾してほしい。",
+            "quote": "こちらの要望に対して快く承諾してほしい。",
+            "scope": "今回の夕食作りの依頼に対する承諾の言葉と態度",
+            "id": "3c6f931d4e86c6c3e9b4"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_ty",
+        "scene_id": "busy_housework",
+        "scene_label": "夕方、家事で忙しい時",
+        "created_at": "2026-12-11T13:53:52",
+        "method": "free"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "洗濯物を片付けてる間に、夕飯を作ってもらえる？ 冷蔵庫のキャベツとにんじんを使ってほしいな。"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "e67cc7a6-588c-4f3f-9ffb-ee8a333441fb",
+              "type": "sentence",
+              "text": "もちろん、喜んで。",
+              "duration_sec": 1.643875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.04,
+                "emphasis": 1.04,
+                "joy": 0.32,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "依頼への快諾",
+              "topic": "夕食作りの引き受け",
+              "discourse_group": "turn_002_group_1",
+              "audio": {
+                "key": "e9d0d769f5a83b1ff4cca883590cca9303e2c5a82b98eb9e45571ad543791b3a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "dde0255cabfde5480526c26b",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.643875
+              }
+            },
+            {
+              "id": "e4129bea-b5b6-4007-8204-a159236277a2",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "5fbc1afa-6385-4bce-a525-c05d2728171c",
+              "type": "sentence",
+              "text": "キャベツとにんじんで野菜炒めを作りますね。卵のスープも添えます。",
+              "duration_sec": 5.2350625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "献立の提示",
+              "topic": "夕食の献立",
+              "discourse_group": "turn_002_group_2",
+              "audio": {
+                "key": "511c1aa5b5835fff697e9632a6a14f54710266cf198f2fce42556edb2e6eea31",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "414bf3475652892e6eb14f58",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.2350625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "response_onset",
+              "reason": "冒頭の「もちろん」に合わせ、夕食作りの依頼への承諾を小さく穏やかな1回のうなづきで示す。",
+              "id": "c5b0d3a1-1cc7-46b2-b12f-772eab99b439"
+            }
+          ]
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "いいね。野菜炒めは薄味で、にんじんは少し柔らかめにしてね。"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "b485a632-bab2-49cb-a56f-9c96ddee8719",
+              "type": "sentence",
+              "text": "はい。",
+              "duration_sec": 0.305375,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "要望の了承",
+              "topic": "調理条件の受け入れ",
+              "discourse_group": "turn_004_group_1",
+              "audio": {
+                "key": "b71f8febaacc9cb1871b6cc9b7472a368f2b83d054545521b4fb3c2f28ed7bc3",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "18e0311562b45fce9a8514df",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.305375
+              }
+            },
+            {
+              "id": "4acfd040-a32a-47a9-9689-aa9ecac58831",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "5217d584-60af-403b-8a59-f240ca5996c5",
+              "type": "sentence",
+              "text": "にんじんは先に火を通して、味付けは控えめにしますね。",
+              "duration_sec": 4.418125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "要望に沿った調理方法の確認",
+              "topic": "加熱と味付けの調整",
+              "discourse_group": "turn_004_group_2",
+              "audio": {
+                "key": "88d4a843fa9b484e633e94a6f094382602f47fa0de1e19761bc328cff17ae3ed",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "34e4ae2119cb3c5d4e7d198a",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.418125
+              }
+            },
+            {
+              "id": "54921d3e-233e-43d2-9f81-b8ce2bc5ff2c",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "5496ff02-d356-492a-a55f-34753e6564e3",
+              "type": "sentence",
+              "text": "では、作り始めます。",
+              "duration_sec": 1.6140625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "調理開始の告知",
+              "topic": "調理への移行",
+              "discourse_group": "turn_004_group_3",
+              "audio": {
+                "key": "98f36035eddff154163e792c72e54c463050db6c9c0be260fea80cc5aaf4183f",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "60cc1233fdaa5910159419ea",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.6140625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "response_onset",
+              "reason": "冒頭の「はい」に合わせ、薄味とにんじんの柔らかさに関する要望への了承を示す。短い応答語から直後の間にかけて1回だけ行う。",
+              "id": "7a456866-621f-4143-b96c-1aec26156381"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 4,
+      "reason": "こちらが忙しい状況のため、少し淡々とした感じで話すのはよいが、もう少し感情をこめて、快く承諾して、元気よく話してほしいです。"
+    }
+  },
+  "method": "free"
+}

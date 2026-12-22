@@ -58,7 +58,7 @@ def eligible(task, positions):
     if positions.get(axis) != value:
         return False
     if task["id"] in ("PARTNER-VOICE-01", "PARTNER-EXPRESSION-01"):
-        return positions.get("human_likeness") == "Yes"
+        return positions.get("human_likeness") in ("Yes", "Unknown")
     return True
 
 
@@ -79,7 +79,7 @@ def select_position_tasks(record, roles=None):
             continue
         axis, _ = POSITION_AXIS[task["position"]]
         dependencies = {axis}
-        if task["id"] in ("PARTNER-VOICE-01", "PARTNER-EXPRESSION-01", "TOOL-VOICE-01", "TOOL-EXPRESSION-01"):
+        if task["id"] in ("PARTNER-LANGUAGE-01", "PARTNER-VOICE-01", "PARTNER-EXPRESSION-01", "TOOL-VOICE-01", "TOOL-EXPRESSION-01"):
             dependencies.add("human_likeness")
         if dependencies & changed or not eligible(task, before):
             plan["tasks"].append(copy.deepcopy(task))
@@ -150,13 +150,15 @@ def task_routing_rule(include_voice=True, free_inference=False):
 YES-VOICE-01はYes判明時の全体調整に含まれる基本タスクであり、表情の要望から判明した場合でもvoiceを使って渡す。
 「笑顔が欲しい」は「表情だけ変更」の限定ではない。笑顔への言及だけを理由に声質を対象外・変更不要としてexcludeにしない。
 YES-VOICE-01をexcludeにできるのは「表情だけ」「声を変更しない」等の明示的な禁止・限定がある場合だけ。その際は該当するindividual_conditionsのIDをcondition_ids配列で返す。
-個別の低い声などの希望で一部の基準が衝突するなら、原則applyのままinstructionに優先する例外を明記する。
+個別の低い声などの希望で一部の基準が衝突するなら、原則applyのままinstructionに優先する個別要望を明記する。applyは担当へのタスク受渡しであり、基準値への固定や個別要望の制限ではない。
 """.strip() if include_voice else ""
     return """
 position_tasksはシステムが確定した立場と遷移から選んだ、担当別の定型タスクである。
 ここにない立場のタスクを追加・推測せず、立場から担当の分解方法を考え直さない。
 request_analysis.individual_conditionsには立場に分類できない希望も含まれる。原文・最新の個別希望・禁止・限定・確認済み例外を優先して、担当別instructionへ具体的に分解する。
 定型タスクと個別要望を組み合わせ、担当別の最終instructionとscopeを決める。全体タスクがあっても「笑顔だけ」などの限定を破らない。
+今回の個別要望は定型タスクより優先する。定型タスクにない要望も担当へ追加し、定型タスクの標準や強さを上限にしない。
+「もっと」「もう少し」などは現在の設定からの追加調整として解釈し、初回の全体調整を越える変更も許容範囲内で具体的に指示する。履歴に同じ要望があっても今回の指示を無効にしない。
 今回position_tasksが与えられた場合は立場の新規判明または承認された変更による全体調整である。直接言及された要素だけに狭めず、該当する全担当のタスクを適用する。
 全体タスクを省略できるのは、明示された禁止・限定による例外、pending_reasonによる未確定、YES-MOTION-01の不要な自動機能介入の回避、PARTNER-LANGUAGE-04の追加条件不成立だけ。
 禁止・限定によるexcludeでは根拠のindividual_conditionsのcondition_idsを返す。他の必須タスクを「今回言及なし」「変更は不要そう」「表情の要望だから」だけでexcludeにしない。
@@ -167,7 +169,8 @@ pending_reasonがあるタスクは未確定なので必ずexcludeとし、同�
 applyした担当はenabled=true。YES-MOTION-01だけならexcludeにして自動機能の維持を理由にできる。
 採用タスクの原文全文はシステムがその担当だけへ付加するため、instructionで要約・重複転記しない。
 instructionには対象範囲、個別要望による例外、衝突する箇所への上書き指示を具体的に記述する。部分的な例外があるならタスク全体を捨てず、その例外をinstructionに明示する。
-最終パラメータの生成は各担当の役割。定型タスクの基準値は判断材料として保持し、毎回強さを累積しない。
+最終パラメータの生成は各担当の役割。声質タスクは話し方の指示として合成し、数値を推測・追加しない。声質担当が声質参考表に従って調整する。
+参加者原文の明示数値は改変せず該当担当へ渡す。履歴と今回の入力を区別し、今回の相対的な要望を現在値からの変更として担当へ渡す。
 """.strip() + "\n" + voice_rule
 
 

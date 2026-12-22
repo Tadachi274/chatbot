@@ -26,7 +26,10 @@ def routing_prompt(inputs):
 あなたは要望分解担当です。担当別の依頼だけをJSONで返す。5欄はすべて必須:
 request_analysisは立場判断の後続用情報。individual_conditionsは明示された個別条件として扱う。
 立場の定型指示はposition_tasksとしてシステムが選択する。入力にない立場由来の変更を推測・追加しない。
-過去の条件は反映済み。今回の原文と関係しない条件は維持し、相対変更を再実行しない。
+過去の要望は履歴であり、今回の入力とは別に扱う。今回と関係しない条件は維持する。
+今回の「もっと」「もう少し」は現在の設定からの新しい調整として必ず担当へ渡す。2回目以降や履歴と同じ文言でも、反映済み・重複を理由に変更不要としない。
+全体調整は出発点であって上限・固定値・変更可能項目の一覧ではない。今回の個別要望を最優先し、全体調整に載っていない希望も関連担当へ分解する。
+全体調整より大きな変化を求める場合は、標準へ戻したり標準付近へ弱めたりせず、現在値から求められる方向・程度をinstructionに明記する。実機の許容範囲や明示的な禁止は守る。
 {"model_role":"request_router","scope":{"type":"global","target_ids":[]},"reason":"理由",
  "language":{"enabled":true,"scope":{"type":"global","target_ids":[]},"instruction":"依頼","continuing_conditions":[]},
  "voice":{"enabled":false},"expression":{"enabled":false},"motion":{"enabled":false},"timing":{"enabled":false}}

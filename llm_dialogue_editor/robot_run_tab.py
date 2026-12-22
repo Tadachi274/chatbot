@@ -26,6 +26,12 @@ class DialogueRobotRunTab(RobotRunTab):
         turns = self.prepared_dialogue or []
         if self.run_state == "running" and self.run_index < len(turns):
             turn = turns[self.run_index]
+            session = self.listening_nods
+            if session is not None and not session.ready.is_set():
+                self.render_lyrics_view()
+                self.status_var.set("音声認識を準備中です。準備ができ次第、実演を進めます")
+                self.wait_for_speech_detection(session, self.run_index)
+                return
             if turn.get("role") == "customer" and self.mic_panel is not None:
                 self.mic_panel.expected_sentence_count = max(1, planned_sentence_count(turn.get("text", "")))
                 self.mic_panel.listening_nods = self.listening_nods
@@ -33,6 +39,22 @@ class DialogueRobotRunTab(RobotRunTab):
                 if self.listening_nods is not None:
                     self.listening_nods.open_turn(self.run_index)
         return super().advance_robot_run()
+
+    def wait_for_speech_detection(self, session, index):
+        if (self.listening_nods is not session or self.run_state != "running"
+                or self.run_index != index or self.customer_end_pending == index):
+            return
+        if session.ready.is_set():
+            self.advance_robot_run()
+            return
+        if session.finished.is_set():
+            if self.prepared_dialogue[index].get("role") == "customer":
+                self.status_var.set("音声認識を開始できませんでした。「自分発話完了」で進めます")
+            else:
+                self.stop_robot_run()
+                self.status_var.set("音声認識を開始できませんでした。準備を確認して、再度「実演開始」を押してください")
+            return
+        self.after(100, self.wait_for_speech_detection, session, index)
 
     def post_robot_speech_listening_delay_sec(self):
         return POST_ROBOT_SPEECH_LISTENING_DELAY_SEC

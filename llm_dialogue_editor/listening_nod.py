@@ -31,6 +31,7 @@ class ListeningNodSession:
         self.speaking_turn = None
         self.vad_receiver = None
         self.ready = threading.Event()
+        self.finished = threading.Event()
         self.stopped = threading.Event()
         self.audio = queue.Queue(maxsize=4)
         self.sequence = 0
@@ -128,6 +129,7 @@ class ListeningNodSession:
                 print(f"[MaAI] 傾聴うなづきを停止: {exc}", flush=True)
         finally:
             self.ready.clear()
+            self.finished.set()
             if process is not None:
                 if process.poll() is None:
                     process.terminate()

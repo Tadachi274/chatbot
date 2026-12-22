@@ -1,0 +1,404 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "ec7d4d693a9d444fa6b602736fc1f0e1",
+  "answered_at": "2026-12-15T11:26:11",
+  "experience": {
+    "id": "37f291d8b7194da3a3be4886a2363d53",
+    "started_at": "2026-12-15T11:23:44",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_yk",
+      "scene_id": "return_happy",
+      "scene_label": "楽しい気分で帰宅",
+      "created_at": "2026-12-15T11:16:59",
+      "method": "proposed"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "楽しい気分を分かり合えるような雰囲気を出してほしいです。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "楽しい気分を分かり合えるような雰囲気を出してほしい。",
+            "quote": "楽しい気分を分かり合えるような雰囲気を出してほしいです。",
+            "scope": "今回の楽しい気分でのやり取り",
+            "id": "564e04ff3b3483faaeb8"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_yk",
+        "scene_id": "return_happy",
+        "scene_label": "楽しい気分で帰宅",
+        "created_at": "2026-12-15T11:16:59",
+        "method": "proposed"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "ただいま！ 今日、友達と水族館に行ってきたんだけど、すごく楽しかった！"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "a2df8622-e386-409d-bde2-226e7596fd68",
+              "type": "sentence",
+              "text": "お帰りなさい。",
+              "duration_sec": 0.919,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.05,
+                "emphasis": 1.06,
+                "joy": 0.35,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "帰宅の挨拶",
+              "topic": "帰宅",
+              "discourse_group": "group_001",
+              "audio": {
+                "key": "6c45776b3fce389b0f6c99d9f22980301cd264201d15d4818a2ec0537b543ec9",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "85afcfe08b06c3579e418981",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.919
+              }
+            },
+            {
+              "id": "a2df8622-e386-409d-bde2-226e7596fd68_audio_gap_09c43db4-c99c-4f44-abd9-5f185a770d29",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "09c43db4-c99c-4f44-abd9-5f185a770d29",
+              "type": "sentence",
+              "text": "水族館で、何か面白いことがあったんですか？",
+              "duration_sec": 3.4555,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.06,
+                "emphasis": 1.1,
+                "joy": 0.35,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "楽しかった出来事を尋ねる質問",
+              "topic": "水族館での体験",
+              "discourse_group": "group_002",
+              "audio": {
+                "key": "c0afae3b426b341ba9e19d46f2671e2ddfc8425f62c84b662500a523307ef424",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "07e74d7eb8b512d7dfa8a014",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.4555
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.4,
+              "reason": "楽しい気分で帰宅した相手を温かく迎えるため、挨拶冒頭だけ明るい笑顔にする。",
+              "id": "74efe1f3-49d8-4cc1-8b22-97741c4a61fd"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0.4,
+              "duration_sec": 4.3745,
+              "reason": "口を開けた笑顔を長く保持せず、落ち着いた笑顔で挨拶から体験への問いかけにつなげる。",
+              "id": "b0961c5d-6663-4b29-a81f-aea09f5fe2c3"
+            }
+          ]
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "ペンギンのごはんの時間を見たんだけど、一羽だけ飼育員さんの後ろをぴったりついて歩いてて。振り向くと止まるの！"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "7116ce3d-94ab-4e8a-8895-03205854c6a9",
+              "type": "sentence",
+              "text": "振り向くと止まるんですか。",
+              "duration_sec": 1.5098125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.08,
+                "emphasis": 1.14,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "印象的な行動を受け止める反応",
+              "topic": "ペンギンが立ち止まる様子",
+              "discourse_group": "group_003",
+              "audio": {
+                "key": "768d9122841eec7350d532557a49fa245ec5876fc401ba28e5801c714e416c42",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "33a1f2b7198a2d805d11d55c",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.5098125
+              }
+            },
+            {
+              "id": "7116ce3d-94ab-4e8a-8895-03205854c6a9_audio_gap_6f27ceb1-a769-4349-ab3e-54059b2e1ef9",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "6f27ceb1-a769-4349-ab3e-54059b2e1ef9",
+              "type": "sentence",
+              "text": "まるで「ついていってませんよ」って顔をしていそうですね。",
+              "duration_sec": 3.8033125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.06,
+                "emphasis": 1.12,
+                "joy": 0.45,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "ユーモラスな想像の共有",
+              "topic": "ペンギンの表情の想像",
+              "discourse_group": "group_004",
+              "audio": {
+                "key": "71bc27082dcc701f78e0e5610fc2e11e21c45a3c83192fef13f892c4eb90454e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "4b8c4c84d21b1796e62bd5e1",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.8033125
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "PositiveSurprise",
+                "level": 1,
+                "smile_overlay": {
+                  "enabled": false
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 1.2,
+              "reason": "振り向くと止まるという意外な行動を軽い驚きで受け止め、一律に笑顔だけを続けない。",
+              "id": "db4796f8-ed89-423e-83b1-0281172b2b4d"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 1.8098125,
+              "duration_sec": 3.9033125,
+              "reason": "ペンギンのとぼけた表情を想像する発話に合わせ、相手と面白さを分かち合う落ち着いた笑顔を示す。",
+              "id": "eab584b3-9c7b-4953-8127-e304b691da43"
+            },
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "acknowledgment",
+              "reason": "turn_003の終了確定直後に、振り向くと止まるペンギンの話を受け止めたことを示す。確認の問いへの肯定ではなく受容を主目的とし、応答開始時には重ねない。",
+              "id": "b2b3babd-57f7-4e1a-8617-ebb74202356a"
+            }
+          ]
+        },
+        {
+          "id": "turn_005",
+          "speaker": "user",
+          "text": "そう、そんな感じ！ 飼育員さんがまた歩くと、その子も歩き出して。友達と二人で笑っちゃった。"
+        },
+        {
+          "id": "turn_006",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "3aa6f00d-c3cc-4127-bfdd-19dd0f58dacf",
+              "type": "sentence",
+              "text": "それは魚をもらえるところまで見届けたくなりますね。ほかのペンギンより、その一羽に目がいってしまいそうです。",
+              "duration_sec": 8.1455,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.04,
+                "emphasis": 1.08,
+                "joy": 0.35,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "ペンギンへの関心に共感する感想",
+              "topic": "飼育員について歩くペンギンへの関心",
+              "discourse_group": "group_005",
+              "audio": {
+                "key": "70d769d239d34369e7583521f66408f243517e9e6c4bd3a78436699aab3181a4",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "5854f241f40d562206714847",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 8.1455
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 3.95,
+              "reason": "友人と笑い合った体験を受け、見届けたくなる気持ちに穏やかな笑顔で共感する。長い発話全体を強い笑顔で固定せず、その後の復帰はシステムに委ねる。",
+              "id": "90843227-afe2-484f-89b8-09ac23bbc422"
+            },
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "response_onset",
+              "reason": "応答冒頭の「それは魚をもらえるところまで見届けたくなりますね」に合わせ、ユーザーが楽しんだペンギンへの関心に共感する。直前のターン終了時には別のうなづきを置かない。",
+              "id": "bec633a3-b5db-4333-9c0c-45fcd8d56b4e"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 6,
+      "reason": "敬語だからか、ちょっと距離を感じました。もう少しくだけた話し方でもいいかもしれないと思いました。"
+    }
+  },
+  "method": "proposed"
+}

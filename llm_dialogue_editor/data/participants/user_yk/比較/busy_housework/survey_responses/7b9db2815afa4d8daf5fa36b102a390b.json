@@ -1,0 +1,269 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "7b9db2815afa4d8daf5fa36b102a390b",
+  "answered_at": "2026-12-15T11:31:55",
+  "experience": {
+    "id": "0a9dba8345ab41f284f2c2954ce00322",
+    "started_at": "2026-12-15T11:30:21",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_yk",
+      "scene_id": "busy_housework",
+      "scene_label": "夕方、家事で忙しい時",
+      "created_at": "2026-12-15T11:25:55",
+      "method": "free"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "指示を出す前に、自主的に行動して助けてほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+            "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+            "scope": "現在およびこの後の家事に関する支援の開始と進め方",
+            "id": "a772341a9fc8a0170d3e"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_yk",
+        "scene_id": "busy_housework",
+        "scene_label": "夕方、家事で忙しい時",
+        "created_at": "2026-12-15T11:25:55",
+        "method": "free"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0,
+            "reason": "自主的な支援開始の説明に追加待機を設けない。通常の終了判定値は維持し、利用者の依頼や承諾を待つ条件は追加しない。"
+          },
+          "segments": [
+            {
+              "id": "270b7c14-eddc-4ee4-a663-513d7c526964",
+              "type": "sentence",
+              "text": "食卓の上を片付けて、食器を並べますね。",
+              "duration_sec": 3.4015625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "支援の申し出",
+              "topic": "食卓の片付けと配膳",
+              "discourse_group": "turn_001_group_1",
+              "audio": {
+                "key": "95a698b6fb2b9ee765f7ef5e1270ecea6fe24e658234b28f19aafe45c26a689e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "6fc4fbc5971eaa407c8f2ed2",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.4015625
+              }
+            },
+            {
+              "id": "f945d2bf-229f-44cd-a3b3-dbdc224512ca",
+              "type": "pause",
+              "duration_sec": 0.25
+            },
+            {
+              "id": "3c0cd2c7-bac2-4e2e-a751-44b856ac235a",
+              "type": "sentence",
+              "text": "まず、この上の物を元の場所に戻します。",
+              "duration_sec": 3.412875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "最初に行う作業の説明",
+              "topic": "食卓上の物の片付け",
+              "discourse_group": "turn_001_group_2",
+              "audio": {
+                "key": "09348ec15ee9de6e6f3650ded2fb77dfc28997dd6316c09d1d3e53ed4126a11a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "1dc061ca8d14a09367192ea1",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.412875
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "turn_002",
+          "speaker": "user",
+          "text": "助かる。こっちはあと炒めるだけなんだけど、洗濯物まで手が回らなくて。"
+        },
+        {
+          "id": "turn_003",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0,
+            "reason": "利用者の状況説明の終了判定後、追加待機なしで支援の実施順序を伝える。確認不要な支援への承諾待ちは追加しない。"
+          },
+          "segments": [
+            {
+              "id": "c8d2cf90-a121-46aa-b152-ab9c08c6772e",
+              "type": "sentence",
+              "text": "取り込んである洗濯物も、食卓の準備が済んだら私が畳んでしまいます。",
+              "duration_sec": 5.4044375,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "実施順序を伴う支援の申し出",
+              "topic": "洗濯物の片付け",
+              "discourse_group": "turn_003_group_1",
+              "audio": {
+                "key": "a8fbfc17c23a082deb5c5801690c784050bbac83b5205d90ba747fcf413056b2",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "e553826a856b1506a81ebf04",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.4044375
+              }
+            },
+            {
+              "id": "c8d2cf90-a121-46aa-b152-ab9c08c6772e_audio_gap_04d6a628-27ae-4e6d-8726-6aa9e64ca77e",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "04d6a628-27ae-4e6d-8726-6aa9e64ca77e",
+              "type": "sentence",
+              "text": "食後の洗い物も引き受けますね。",
+              "duration_sec": 2.1649375,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.0,
+                "emphasis": 1.0,
+                "joy": 0.0,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "追加の支援の申し出",
+              "topic": "食後の洗い物",
+              "discourse_group": "turn_003_group_2",
+              "audio": {
+                "key": "ef2c7fa6bb479fa8013bb6567d791ac5b913f1c322139e67c5c39ac71b74a79e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "7cede76d23d4eb08d57ab294",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.1649375
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "acknowledgment",
+              "reason": "turn_002の終了確定直後に、「洗濯物まで手が回らなくて」という状況を受け止めたことを、小さく穏やかな1回のうなづきで示す。自主性の強調や家事動作の代用ではない。",
+              "id": "ce2c6690-338c-4511-85cc-7e08d80cce91"
+            }
+          ]
+        },
+        {
+          "id": "turn_004",
+          "speaker": "user",
+          "text": "ありがとう。それなら料理に集中できる。"
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 7,
+      "reason": "完璧なサポートだと感じました。"
+    }
+  },
+  "method": "free"
+}

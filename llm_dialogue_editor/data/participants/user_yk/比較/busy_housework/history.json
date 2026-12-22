@@ -1,0 +1,1123 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "user_yk",
+  "scene_id": "busy_housework",
+  "entries": [
+    {
+      "id": "revision_20261215_112919",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": true,
+      "user_request": "指示を出す前に、自主的に行動して助けてほしい。",
+      "request_analysis": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "指示を待って応答するだけでなく、状況から必要な手助けを見つけ、自主的に着手する関わり方を望んでいる。自主性は実際の支援とその開始タイミングに反映し、利用者に毎回、作業の指定や判断を求める関わりは減らす。",
+          "quotes": [
+            "指示を出す前に、自主的に行動して助けてほしい。"
+          ],
+          "reason": "「指示を出す前に」は指示待ちから先回りする関わりへの希望を、「自主的に行動して助けてほしい」は提案だけでなく行動による支援への希望を示している。以前の推定は空のため、今回初めて判断可能。忙しい背景は支援場面の理解に用いるが、話す速さや声の調子などの好みまでは断定しない。",
+          "uncertainty": "自主的に任せたい家事の種類、作業の優先順位、確認なしで実行してよい範囲、ロボットの実行能力は不明。自主性の希望を、危険を伴う作業や本人の判断が必要な変更への包括的な許可とは解釈しない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "reason": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。"
+            },
+            {
+              "role": "motion",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "reason": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。"
+            },
+            {
+              "role": "timing",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "reason": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "指示を待って応答するだけでなく、状況から必要な手助けを見つけ、自主的に着手する関わり方を望んでいる。自主性は実際の支援とその開始タイミングに反映し、利用者に毎回、作業の指定や判断を求める関わりは減らす。",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方",
+              "id": "a772341a9fc8a0170d3e"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "motion",
+              "title": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-3",
+              "role": "timing",
+              "title": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "作業の選定を毎回利用者に委ねず、具体的な支援へ進む方針が個別希望に合致する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "安全に判断できる支援へ自主的に着手する方針を採用する。家事の実行は会話上の支援として扱い、実演動作は許可された範囲に限定する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-3",
+            "action": "apply",
+            "reason": "指示より前に支援を始めてほしいという希望を、着手と確認のタイミングに反映する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "指示を待たない自主的な家事支援の希望を、支援内容の判断・着手を伝える言葉と開始タイミングへ反映する。会話上の家事支援と、実演可能な首・うなづき・視線の動作範囲を区別する。"
+      },
+      "position_judgment": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "指示を待って応答するだけでなく、状況から必要な手助けを見つけ、自主的に着手する関わり方を望んでいる。自主性は実際の支援とその開始タイミングに反映し、利用者に毎回、作業の指定や判断を求める関わりは減らす。",
+          "quotes": [
+            "指示を出す前に、自主的に行動して助けてほしい。"
+          ],
+          "reason": "「指示を出す前に」は指示待ちから先回りする関わりへの希望を、「自主的に行動して助けてほしい」は提案だけでなく行動による支援への希望を示している。以前の推定は空のため、今回初めて判断可能。忙しい背景は支援場面の理解に用いるが、話す速さや声の調子などの好みまでは断定しない。",
+          "uncertainty": "自主的に任せたい家事の種類、作業の優先順位、確認なしで実行してよい範囲、ロボットの実行能力は不明。自主性の希望を、危険を伴う作業や本人の判断が必要な変更への包括的な許可とは解釈しない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "reason": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。"
+            },
+            {
+              "role": "motion",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "reason": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。"
+            },
+            {
+              "role": "timing",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "reason": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "指示を待って応答するだけでなく、状況から必要な手助けを見つけ、自主的に着手する関わり方を望んでいる。自主性は実際の支援とその開始タイミングに反映し、利用者に毎回、作業の指定や判断を求める関わりは減らす。",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方",
+              "id": "a772341a9fc8a0170d3e"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "motion",
+              "title": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-3",
+              "role": "timing",
+              "title": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "作業の選定を毎回利用者に委ねず、具体的な支援へ進む方針が個別希望に合致する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "安全に判断できる支援へ自主的に着手する方針を採用する。家事の実行は会話上の支援として扱い、実演動作は許可された範囲に限定する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-3",
+            "action": "apply",
+            "reason": "指示より前に支援を始めてほしいという希望を、着手と確認のタイミングに反映する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "指示を待たない自主的な家事支援の希望を、支援内容の判断・着手を伝える言葉と開始タイミングへ反映する。会話上の家事支援と、実演可能な首・うなづき・視線の動作範囲を区別する。"
+      },
+      "method": "free",
+      "free_inference": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "指示を待って応答するだけでなく、状況から必要な手助けを見つけ、自主的に着手する関わり方を望んでいる。自主性は実際の支援とその開始タイミングに反映し、利用者に毎回、作業の指定や判断を求める関わりは減らす。",
+          "quotes": [
+            "指示を出す前に、自主的に行動して助けてほしい。"
+          ],
+          "reason": "「指示を出す前に」は指示待ちから先回りする関わりへの希望を、「自主的に行動して助けてほしい」は提案だけでなく行動による支援への希望を示している。以前の推定は空のため、今回初めて判断可能。忙しい背景は支援場面の理解に用いるが、話す速さや声の調子などの好みまでは断定しない。",
+          "uncertainty": "自主的に任せたい家事の種類、作業の優先順位、確認なしで実行してよい範囲、ロボットの実行能力は不明。自主性の希望を、危険を伴う作業や本人の判断が必要な変更への包括的な許可とは解釈しない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "reason": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。"
+            },
+            {
+              "role": "motion",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "reason": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。"
+            },
+            {
+              "role": "timing",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "reason": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "指示を待って応答するだけでなく、状況から必要な手助けを見つけ、自主的に着手する関わり方を望んでいる。自主性は実際の支援とその開始タイミングに反映し、利用者に毎回、作業の指定や判断を求める関わりは減らす。",
+          "conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方",
+              "id": "a772341a9fc8a0170d3e"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "motion",
+              "title": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-3",
+              "role": "timing",
+              "title": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "作業の選定を毎回利用者に委ねず、具体的な支援へ進む方針が個別希望に合致する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "安全に判断できる支援へ自主的に着手する方針を採用する。家事の実行は会話上の支援として扱い、実演動作は許可された範囲に限定する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-3",
+            "action": "apply",
+            "reason": "指示より前に支援を始めてほしいという希望を、着手と確認のタイミングに反映する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "指示を待たない自主的な家事支援の希望を、支援内容の判断・着手を伝える言葉と開始タイミングへ反映する。会話上の家事支援と、実演可能な首・うなづき・視線の動作範囲を区別する。"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "指示を待たない自主的な家事支援の希望を、支援内容の判断・着手を伝える言葉と開始タイミングへ反映する。会話上の家事支援と、実演可能な首・うなづき・視線の動作範囲を区別する。",
+        "position_task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "作業の選定を毎回利用者に委ねず、具体的な支援へ進む方針が個別希望に合致する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "安全に判断できる支援へ自主的に着手する方針を採用する。家事の実行は会話上の支援として扱い、実演動作は許可された範囲に限定する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          },
+          {
+            "task_id": "FREE-3",
+            "action": "apply",
+            "reason": "指示より前に支援を始めてほしいという希望を、着手と確認のタイミングに反映する。",
+            "condition_ids": [
+              "a772341a9fc8a0170d3e"
+            ]
+          }
+        ],
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "現在およびこの後の家事について、利用者の指示を待たずに必要な手助けを見つけ、具体的に引き受けて着手する自然な会話を新規生成する。支援内容を選ぶための具体情報は場面に沿って仮定してよく、不足確認だけの往復を作らない。実演機に手・腕がないことを理由に、家事を引き受ける内容を削除したり利用者への指示に置き換えたりしない。自主性の希望から、口調・感情表現など別の好みを推測しない。分割後も声質の一貫性を保ち、実音声長に合わせて時間配置を調整する。",
+          "allow_structure_change": false,
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "expression": {
+          "enabled": false,
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "採用方針の家事支援への自主的な着手は、languageが表す会話上の行動と整合させる。実演する動作は首・うなづき・意図的な視線逸らしの範囲に限り、手・腕による家事動作や移動動作は生成しない。自主性を表すためだけの身振りや視線逸らしは追加せず、相手を見る動作は自動追従に任せる。",
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "FREE-2",
+              "role": "motion",
+              "title": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "自主的な支援の着手を伝える発話と、必要な場合の確認発話の配置をlanguageと整合させる。確認不要な支援について、利用者からの依頼や返答を待つことを着手の前提にしない。生成された実音声長に合わせて発話と動作の時間配置を調整し、発話の重なりや不自然な待機を避ける。",
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "FREE-3",
+              "role": "timing",
+              "title": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "現在およびこの後の家事について、利用者の指示を待たずに必要な手助けを見つけ、具体的に引き受けて着手する自然な会話を新規生成する。支援内容を選ぶための具体情報は場面に沿って仮定してよく、不足確認だけの往復を作らない。実演機に手・腕がないことを理由に、家事を引き受ける内容を削除したり利用者への指示に置き換えたりしない。自主性の希望から、口調・感情表現など別の好みを推測しない。分割後も声質の一貫性を保ち、実音声長に合わせて時間配置を調整する。",
+            "allow_structure_change": false,
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "FREE-1",
+                "role": "language",
+                "title": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。",
+                "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "採用方針の家事支援への自主的な着手は、languageが表す会話上の行動と整合させる。実演する動作は首・うなづき・意図的な視線逸らしの範囲に限り、手・腕による家事動作や移動動作は生成しない。自主性を表すためだけの身振りや視線逸らしは追加せず、相手を見る動作は自動追従に任せる。",
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "FREE-2",
+                "role": "motion",
+                "title": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。",
+                "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "自主的な支援の着手を伝える発話と、必要な場合の確認発話の配置をlanguageと整合させる。確認不要な支援について、利用者からの依頼や返答を待つことを着手の前提にしない。生成された実音声長に合わせて発話と動作の時間配置を調整し、発話の重なりや不自然な待機を避ける。",
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "FREE-3",
+                "role": "timing",
+                "title": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。",
+                "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "セリフ変更前の声質を引き継ぐ。声質への新規要望がなければ現在値を維持する。分割結合で複数の元声質がある場合だけ、意味のまとまりと継続条件に合わせて引き継ぐ値を選ぶ。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "夕方、家事で忙しい時",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": true,
+          "status": "完了",
+          "individual_conditions": [
+            {
+              "kind": "wish",
+              "text": "利用者の指示を待たず、必要な手助けを自主的に見つけて行動する。",
+              "quote": "指示を出す前に、自主的に行動して助けてほしい。",
+              "scope": "現在およびこの後の家事に関する支援の開始と進め方",
+              "id": "a772341a9fc8a0170d3e"
+            }
+          ]
+        },
+        "new_dialogue_context": null,
+        "generate_audio": true,
+        "position_task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "作業の選定や指示を利用者に毎回委ねると、指示前に自主的に助けてほしいという希望を満たせないため。",
+              "instruction": "毎回、利用者に手伝う内容を一から指定してもらう聞き方を避け、把握できている状況から具体的な支援内容を判断する。実行可能な支援は提案だけで終えず、必要に応じて着手内容を簡潔に伝える。確認が必要な場合は、判断に不足する点だけを具体的に尋ねる。会話は6ターンを目安としつつ、支援の成立に必要な情報がそろえば短く終え、回数を満たすための質問を加えない。口調など今回と無関係な設定は維持する。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "motion",
+              "title": "希望の中心が自主的な行動による支援である一方、任されている作業範囲は明示されていないため。",
+              "instruction": "観察できる状況と既知の情報から、実行能力内で安全かつ利用者の意向との食い違いが生じにくい手助けを選び、指示を待たずに着手する。利用者の作業動線を妨げない。危険を伴う作業、取り消しにくい変更、本人の判断が必要な作業は、必要な確認をしてから行う。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-3",
+              "role": "timing",
+              "title": "「指示を出す前に」という明示的な希望を、支援開始のタイミングへ反映するため。",
+              "instruction": "利用者から依頼された時だけでなく、支援の必要性が把握できた時点で着手機会を判断する。確認不要な手助けのために利用者の応答を待たず、確認が必要な場合のみ、危険や作業上の支障が生じる前に短く確認する。",
+              "source": "free-inference.v1"
+            }
+          ]
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "夕食準備中の利用者に対し、ロボットが食卓の準備に着手し、この後の洗濯物の片付けと食後の洗い物も自主的に引き受ける会話を新規生成しました。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "確定済みの文言を一切変更せず、支援内容と実施順序の意味のまとまりに沿って、各ロボット発話を2つの音声単位に分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "声質への新規要望がないため、全4発話区間の現在値をそのまま引き継ぎました。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "家事支援の自主性は発話に任せ、身体的な家事動作や自主性だけを示す身振りは追加しません。洗濯物まで手が回らないという状況の受容に限り、小さなうなづきを加えます。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "確認不要な支援の着手説明に不要な追加待機を設けず、実測音声長に合わせて文間を調整しました。通常の発話終了判定と既存の受容のうなづきは維持し、確認発話や利用者の返答待ちは追加していません。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "FREE-1に沿って、作業内容を利用者に選ばせる質問や許可待ちを挟まず、具体的な家事を判断して着手する発話にしました。支援が成立する4ターンで終え、不要な確認は加えていません。",
+        "場面上の仮定として、食卓には片付ける物があり、乾いた洗濯物は取り込み済みで、ロボットは食器や日用品の収納場所を把握している設定にしました。これらは参加者の事実としてではなく、会話成立のための仮定です。",
+        "家庭内で実際に家事を手伝える条件を維持し、利用者への作業指示には置き換えていません。自主性の希望から、特別な親密さや感情表現の好みは推測していません。",
+        "声質や実音声長に応じた時間配置は言語担当の範囲外のため、変更していません。",
+        "turn_001は、食卓の準備全体の申し出と、最初に行う片付けの説明を分離しました。目的の違いに応じてdiscourse_groupも分けています。",
+        "turn_003は、食卓の準備後に行う洗濯物の片付けと、食後の洗い物の申し出を分離しました。実施対象と時点が異なるため、discourse_groupも分けています。",
+        "原文の文字・句読点・発話順を維持しました。source_turnsが空のため、source_segment_idsはすべて空配列としています。実演機の動作制約を理由とした支援内容の変更は行っていません。",
+        "全対象で変更前後ともrate=1.0、pitch=1.0、volume=1.3、emphasis=1.0、joy=0.0、anger=0.0、sadness=0.0を維持しました。複数の元声質から値を選ぶ必要のある区間は提示されていません。",
+        "現在値の維持を優先し、場面や発話機能を理由とした抽象参照の追加適用や感情の付加は行っていません。テキスト、区切り、話者、識別子は変更していません。",
+        "turn_001は動作なしを維持します。食卓や物の位置は特定されていないため、方向指示や視線逸らしも追加しません。",
+        "turn_003に、turn_002の終了確定直後の受容を示すsmall_oneのうなづきを1回追加します。家事の実行を模倣する動作ではなく、利用者の状況を受け止めるための動作です。応答開始時のうなづきは重ねません。",
+        "全体および各ターンの自動追従設定を維持し、相手を見るための正面戻しは追加しません。手・腕・移動による家事動作は生成せず、発話内容や他担当の設定は変更しません。",
+        {
+          "turn_id": "turn_001",
+          "description": "additional_delay_secを0.2秒から0秒に変更し、silence_hold_secは0.4秒を維持しました。初回の自主的な着手説明であり、利用者の依頼や返答を開始条件にする待機は追加しません。支援の実作業を開始する制御は今回の時間編集の範囲外です。"
+        },
+        {
+          "turn_id": "turn_001",
+          "description": "270b7c14-eddc-4ee4-a663-513d7c526964後の文間を0.4秒から0.25秒に短縮しました。支援方針から直ちに行う具体的手順へのまとまりの切り替えであり、確認への返答を待つ間ではありません。先行音声の実測長3.4015625秒を用い、後続文の開始は3.6515625秒、発話終了は7.0644375秒になります。音声は分割せず、末尾の間も追加しません。"
+        },
+        {
+          "turn_id": "turn_003",
+          "description": "additional_delay_secを0.2秒から0秒に変更しました。利用者の状況説明の終了は既存のsilence_hold_sec 0.4秒と複数文用の終了判定機構で確認し、発話への割り込みを避けます。洗濯物の支援に追加の依頼や承諾を求める待機は設けず、食卓の準備後に行うという発話内の作業順序は維持します。"
+        },
+        {
+          "turn_id": "turn_003",
+          "description": "c8d2cf90-a121-46aa-b152-ab9c08c6772e後の文間は0.4秒から変更しません。洗濯物から食後の洗い物への話題・まとまりの切り替えを示す間として保持し、後続文の開始は実測長5.4044375秒にこの間を加えた5.8044375秒、発話終了は7.969375秒です。"
+        },
+        {
+          "turn_id": "turn_003",
+          "description": "既存動作ce2c6690-338c-4511-85cc-7e08d80cce91は開始0秒・配置枠0.6秒を維持しました。対象は直前の利用者発話「洗濯物まで手が回らなくて」への受容であり、特定のロボ発話語句への同期ではありません。c8d2cf90-a121-46aa-b152-ab9c08c6772eの冒頭に重ね、動作完了のために発話を待たせません。語句に対する前倒し・余韻は設定せず、実際の動作時間・回数は既存プリセットに従います。"
+        }
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "夕方、家事で忙しい時",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "busy_housework",
+          "scene_label": "夕方、家事で忙しい時",
+          "created_at": "2026-12-15T11:25:55",
+          "method": "free"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "user_yk",
+          "scene_id": "busy_housework",
+          "scene_label": "夕方、家事で忙しい時",
+          "created_at": "2026-12-15T11:25:55",
+          "method": "free"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0,
+              "reason": "自主的な支援開始の説明に追加待機を設けない。通常の終了判定値は維持し、利用者の依頼や承諾を待つ条件は追加しない。"
+            },
+            "segments": [
+              {
+                "id": "270b7c14-eddc-4ee4-a663-513d7c526964",
+                "type": "sentence",
+                "text": "食卓の上を片付けて、食器を並べますね。",
+                "duration_sec": 3.4015625,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "支援の申し出",
+                "topic": "食卓の片付けと配膳",
+                "discourse_group": "turn_001_group_1",
+                "audio": {
+                  "key": "95a698b6fb2b9ee765f7ef5e1270ecea6fe24e658234b28f19aafe45c26a689e",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "6fc4fbc5971eaa407c8f2ed2",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.4015625
+                }
+              },
+              {
+                "id": "f945d2bf-229f-44cd-a3b3-dbdc224512ca",
+                "type": "pause",
+                "duration_sec": 0.25
+              },
+              {
+                "id": "3c0cd2c7-bac2-4e2e-a751-44b856ac235a",
+                "type": "sentence",
+                "text": "まず、この上の物を元の場所に戻します。",
+                "duration_sec": 3.412875,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "最初に行う作業の説明",
+                "topic": "食卓上の物の片付け",
+                "discourse_group": "turn_001_group_2",
+                "audio": {
+                  "key": "09348ec15ee9de6e6f3650ded2fb77dfc28997dd6316c09d1d3e53ed4126a11a",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "1dc061ca8d14a09367192ea1",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 3.412875
+                }
+              }
+            ],
+            "behaviors": []
+          },
+          {
+            "id": "turn_002",
+            "speaker": "user",
+            "text": "助かる。こっちはあと炒めるだけなんだけど、洗濯物まで手が回らなくて。"
+          },
+          {
+            "id": "turn_003",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0,
+              "reason": "利用者の状況説明の終了判定後、追加待機なしで支援の実施順序を伝える。確認不要な支援への承諾待ちは追加しない。"
+            },
+            "segments": [
+              {
+                "id": "c8d2cf90-a121-46aa-b152-ab9c08c6772e",
+                "type": "sentence",
+                "text": "取り込んである洗濯物も、食卓の準備が済んだら私が畳んでしまいます。",
+                "duration_sec": 5.4044375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "実施順序を伴う支援の申し出",
+                "topic": "洗濯物の片付け",
+                "discourse_group": "turn_003_group_1",
+                "audio": {
+                  "key": "a8fbfc17c23a082deb5c5801690c784050bbac83b5205d90ba747fcf413056b2",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "e553826a856b1506a81ebf04",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 5.4044375
+                }
+              },
+              {
+                "id": "c8d2cf90-a121-46aa-b152-ab9c08c6772e_audio_gap_04d6a628-27ae-4e6d-8726-6aa9e64ca77e",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "04d6a628-27ae-4e6d-8726-6aa9e64ca77e",
+                "type": "sentence",
+                "text": "食後の洗い物も引き受けますね。",
+                "duration_sec": 2.1649375,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.0,
+                  "pitch": 1.0,
+                  "emphasis": 1.0,
+                  "joy": 0.0,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "追加の支援の申し出",
+                "topic": "食後の洗い物",
+                "discourse_group": "turn_003_group_2",
+                "audio": {
+                  "key": "ef2c7fa6bb479fa8013bb6567d791ac5b913f1c322139e67c5c39ac71b74a79e",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "7cede76d23d4eb08d57ab294",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.1649375
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "acknowledgment",
+                "reason": "turn_002の終了確定直後に、「洗濯物まで手が回らなくて」という状況を受け止めたことを、小さく穏やかな1回のうなづきで示す。自主性の強調や家事動作の代用ではない。",
+                "id": "ce2c6690-338c-4511-85cc-7e08d80cce91"
+              }
+            ]
+          },
+          {
+            "id": "turn_004",
+            "speaker": "user",
+            "text": "ありがとう。それなら料理に集中できる。"
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-12-15T11:29:19",
+      "generation_metrics": {
+        "duration_sec": 126.334,
+        "api_call_count": 7,
+        "calls": [
+          {
+            "label": "自由推論LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 20.389,
+            "usage": {
+              "prompt_tokens": 1239,
+              "completion_tokens": 953,
+              "total_tokens": 2192,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1236,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 23.38,
+            "usage": {
+              "prompt_tokens": 3636,
+              "completion_tokens": 1109,
+              "total_tokens": 4745,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3633,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 125,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 22.964,
+            "usage": {
+              "prompt_tokens": 7658,
+              "completion_tokens": 916,
+              "total_tokens": 8574,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7655,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 364,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 10.944,
+            "usage": {
+              "prompt_tokens": 1890,
+              "completion_tokens": 614,
+              "total_tokens": 2504,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1887,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 11.578,
+            "usage": {
+              "prompt_tokens": 4676,
+              "completion_tokens": 666,
+              "total_tokens": 5342,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4673,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 14.625,
+            "usage": {
+              "prompt_tokens": 5852,
+              "completion_tokens": 484,
+              "total_tokens": 6336,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5849,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 32,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 21.555,
+            "usage": {
+              "prompt_tokens": 4783,
+              "completion_tokens": 1225,
+              "total_tokens": 6008,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4780,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 108,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 35701
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "09ed7ecbee82490faf5d973ff49fbe74",
+      "initial_request": {
+        "id": "065fedea490a4847a63cef2e2a3dc717",
+        "participant_id": "user_yk",
+        "scene_id": "busy_housework",
+        "source_method": "free",
+        "request": "指示を出す前に、自主的に行動して助けてほしい。",
+        "created_at": "2026-12-15T11:27:13"
+      },
+      "submitted_request": "指示を出す前に、自主的に行動して助けてほしい。"
+    }
+  ],
+  "method": "free"
+}

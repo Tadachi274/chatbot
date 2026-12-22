@@ -1,0 +1,242 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "98012fafb0ba40929d29867f44482267",
+  "answered_at": "2026-12-15T10:57:56",
+  "experience": {
+    "id": "1d845406f14b487d84712b4b47321c11",
+    "started_at": "2026-12-15T10:56:13",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_yk",
+      "scene_id": "morning_weather",
+      "scene_label": "試し用：朝起きて天気の話をする",
+      "created_at": "2026-12-15T10:32:36",
+      "method": "naive"
+    },
+    "request_refs": [
+      0,
+      1
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "笑顔がほしい",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      },
+      {
+        "history_index": 1,
+        "request": "明るい雰囲気。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        }
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0,
+        1
+      ],
+      "project": {
+        "participant_id": "user_yk",
+        "scene_id": "morning_weather",
+        "scene_label": "試し用：朝起きて天気の話をする",
+        "created_at": "2026-12-15T10:32:36",
+        "method": "naive"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "おはよう。今日の天気はどう？"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "b609337b-5465-47fd-acdb-794ca092dd32",
+              "type": "sentence",
+              "text": "おはようございます。",
+              "duration_sec": 1.0141875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.06,
+                "emphasis": 1.2,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "挨拶",
+              "topic": "朝の挨拶",
+              "discourse_group": "group_1",
+              "audio": {
+                "key": "6d6ebd32f0e382ca6277caaa567e734505a1165d9d06c4c760a51744c16136ef",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "d963bc22137759e7ed5fcc0d",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.0141875
+              }
+            },
+            {
+              "id": "4cd32bf0-c7d2-46b4-8a19-27693b980de4",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "1cb066a5-396d-4b47-a9c0-730ab6e4834b",
+              "type": "sentence",
+              "text": "今日は晴れの予報です。",
+              "duration_sec": 1.279125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.05,
+                "emphasis": 1.16,
+                "joy": 0.35,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "情報提供",
+              "topic": "今日の天気",
+              "discourse_group": "group_2",
+              "audio": {
+                "key": "c9200950c0a67eb61b0d2269b0304a1a541aa8d5c9ea00393277118ad77338e6",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "325c5fb998ecae58095c6d00",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.279125
+              }
+            },
+            {
+              "id": "6b20bfc5-6cbe-4626-9ac1-1f9609b2e5a6",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "d9cd06f7-ba56-40dd-ab35-07fbd6bf3360",
+              "type": "sentence",
+              "text": "今朝は12度ですが、昼間は20度まで上がる見込みです。",
+              "duration_sec": 3.8058125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.0,
+                "pitch": 1.04,
+                "emphasis": 1.14,
+                "joy": 0.3,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "情報提供",
+              "topic": "今朝と昼間の気温",
+              "discourse_group": "group_3",
+              "audio": {
+                "key": "cde234a44d3e0d9d533a8f9122740a8d6cc1a79993f33d92a17571c7f5ffa307",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "22f8e88f7861ecdc610681d8",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.8058125
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "reason": "「おはようございます」の冒頭で、相手の朝の挨拶に応答することを小さな1回のうなづきで示す。",
+              "phase": "response_onset",
+              "id": "c53c21ed-90ff-4930-be7d-a7a224ee3a9f"
+            },
+            {
+              "id": "38d97ab0-6dc2-4764-998f-9572e4e2dc2d",
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 2.7933125,
+              "reason": "反映済みの笑顔を維持する継続条件に沿い、同じAffiliativeSmileのレベルを2から3へ上げ、朝の挨拶から晴れの予報までの明るさを強める。笑顔の重ね合わせと既存の提示区間を維持し、口を開ける強い笑顔や軸調整は追加しない。その後の基本表情への復帰はシステムに任せる。"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "updated_at": "2026-12-15T10:34:12"
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 4,
+      "reason": "可もなく不可もなく。視線がもう少しバシッと合うとうれしいです。"
+    }
+  },
+  "method": "naive"
+}

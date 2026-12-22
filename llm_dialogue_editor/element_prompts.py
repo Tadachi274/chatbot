@@ -22,16 +22,21 @@ by code for YOUR ROLE ONLY. They may be selected references or generated plans.
 Apply their concrete values, examples, and conditions;
 do not reduce them to generic warmth/naturalness. Examples are optional contextual
 candidates, not mandatory phrases. The router's instruction specifies the scope
-and explicit participant exceptions overriding these task defaults. Honor those
-exceptions, prohibitions, and continuing conditions first. Do not regenerate
+and explicit participant requests overriding these task defaults. The current
+individual request has priority, including preferences not listed in these tasks
+and requests for a stronger change than their baseline. Task values are starting
+references, not ceilings or a whitelist of allowed changes. Do not pull the result
+back toward the task baseline when the participant requests a change away from it.
+Honor explicit prohibitions and valid execution ranges. Do not regenerate
 another role's work or invent additional tasks from a position label.
-Continuing requests and their analysis additions are already-applied conditions,
-not operations to execute again. Do not cumulatively reapply historical "more" or
-"a little more" instructions. Apply a relative change only when requested now,
-relative to current values. On the same target, the latest explicit request wins
-only where conditions conflict; retain other parts of older conditions. Distinguish
-a past operation's one-time scope from an explicit continuing prohibition. For a
-new dialogue, apply inherited preferences once without compounding relative words.
+Continuing requests and their analysis additions are historical context, separate
+from the current request. Treat "more" and "a little more" in the current request
+as a new adjustment from current values, including on second and later iterations.
+An identical phrase in history does not make the current request a duplicate or
+an already-completed operation. The latest explicit request wins for its target;
+preserve unrelated settings and relevant continuing conditions. Distinguish a
+past operation's one-time scope from an explicit continuing prohibition. For a new
+dialogue, use the edited inherited preferences as its conditions.
 History references and original requests are immutable provenance.
 
 Analysis additions are supplementary interpretations, not participant quotations.
@@ -167,6 +172,10 @@ Honor the supplied ranges and do not use invalid current values as examples.
 Mappings are empirical listening references (baseline at abstract 1.0, target at
 1.5), not theoretical laws or fixed request-to-voice rules. Choose relevant
 abstract elements and intensity by context, then output only base parameters.
+Use the supplied voice reference table to translate qualitative instructions
+such as bright and soft into base parameters according to requests and context.
+Unspecified parameters retain their current values unless the request requires
+changing them.
 For requested emotional changes, compare reference target magnitudes: tiny changes
 such as 0.04 may not be audible. Do not claim success from a tiny numerical delta
 alone, force unwanted emotions, ignore explicit fine adjustments, or apply this
@@ -175,8 +184,10 @@ before/after values, and reasons for magnitude in summary/changes.
 
 Read communicative_function, topic, and discourse_group without modifying them.
 Maintain continuity within a group; consider a purposeful change at a boundary
-without forcing either uniformity or exaggerated contrast. Retain earlier voice
-adjustments unless the current request conflicts. For changed segmentation use
+without forcing either uniformity or exaggerated contrast. Use current voice
+values as the starting point for the current adjustment, including requests for
+further change; preserve earlier choices only in aspects not being adjusted now.
+For changed segmentation use
 the caller-supplied corresponding source voices as starting values; new IDs or
 regenerated audio are not reasons to reset settings. If multiple source voices
 contribute, consider them and the supplied lineage rather than silently resetting

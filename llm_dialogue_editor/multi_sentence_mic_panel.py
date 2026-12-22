@@ -1,6 +1,7 @@
 from ..robot_style_editor.panels.mic_activity_panel import MicActivityPanel
 from ..robot_style_editor.audio.voice_activity_source import MacMicVolumeActivitySource
 from .listening_nod import MAX_CANDIDATE_AGE_SEC
+from .silero_speech import SAMPLE_RATE, WINDOW_SAMPLES
 from .speech_endpoint import SentenceGapEndPolicy
 
 
@@ -23,6 +24,7 @@ class MultiSentenceMicPanel(MicActivityPanel):
             source.on_end = end_speech
             source.vad_end_policy = SentenceGapEndPolicy(self.expected_sentence_count, self.silence_hold_sec)
             source.vad_max_age_sec = MAX_CANDIDATE_AGE_SEC
+            source.vad_frame_sec = WINDOW_SAMPLES / SAMPLE_RATE
             session.set_vad_receiver(turn, source.observe_vad)
             source.on_waveform = lambda samples, at, speaking: session.capture(turn, samples, at, speaking)
         return source

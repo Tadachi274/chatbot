@@ -1,0 +1,442 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "0e206507c2194c0485011430dde1d490",
+  "answered_at": "2026-12-11T14:23:03",
+  "experience": {
+    "id": "6054b036125f43c4a4992abe5f19555c",
+    "started_at": "2026-12-11T14:21:21",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_ty",
+      "scene_id": "busy_housework",
+      "scene_label": "夕方、家事で忙しい時",
+      "created_at": "2026-12-11T14:03:23",
+      "method": "proposed"
+    },
+    "request_refs": [
+      0,
+      1,
+      2
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "夕飯を作ってほしい。こちらの要望に対して快く承諾してほしい。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "夕飯を作ってほしい。",
+            "quote": "夕飯を作ってほしい。",
+            "scope": "今回の夕飯作り",
+            "id": "76d2e0c2fbe309a41008"
+          },
+          {
+            "kind": "wish",
+            "text": "こちらの要望に対して快く承諾してほしい。",
+            "quote": "こちらの要望に対して快く承諾してほしい。",
+            "scope": "こちらの要望に応答するとき",
+            "id": "43fb29a6bc3d1997dfdc"
+          }
+        ]
+      },
+      {
+        "history_index": 1,
+        "request": "もう少し明るく元気な声で返答してほしいです。表情もつけてください。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "夕飯を作ってほしい。",
+            "quote": "夕飯を作ってほしい。",
+            "scope": "今回の夕飯作り",
+            "id": "76d2e0c2fbe309a41008"
+          },
+          {
+            "kind": "wish",
+            "text": "こちらの要望に対して快く承諾してほしい。",
+            "quote": "こちらの要望に対して快く承諾してほしい。",
+            "scope": "こちらの要望に応答するとき",
+            "id": "43fb29a6bc3d1997dfdc"
+          },
+          {
+            "kind": "wish",
+            "text": "現在よりもう少し明るく元気な声で返答してほしい。",
+            "quote": "もう少し明るく元気な声で返答してほしいです。",
+            "scope": "今後の返答時",
+            "id": "9ee9577f1c1e2787fa1a"
+          },
+          {
+            "kind": "wish",
+            "text": "返答時に表情をつけてほしい。",
+            "quote": "表情もつけてください。",
+            "scope": "今後の返答時",
+            "id": "5550c5286008235013bc"
+          }
+        ]
+      },
+      {
+        "history_index": 2,
+        "request": "「もちろんです」のセリフで、とても笑顔で快く返事してくれたのがよかったです。抑揚をもう少しつけて話してください。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "夕飯を作ってほしい。",
+            "quote": "夕飯を作ってほしい。",
+            "scope": "今回の夕飯作り",
+            "id": "76d2e0c2fbe309a41008"
+          },
+          {
+            "kind": "wish",
+            "text": "こちらの要望に対して快く承諾してほしい。",
+            "quote": "こちらの要望に対して快く承諾してほしい。",
+            "scope": "こちらの要望に応答するとき",
+            "id": "43fb29a6bc3d1997dfdc"
+          },
+          {
+            "kind": "wish",
+            "text": "現在よりもう少し明るく元気な声で返答してほしい。",
+            "quote": "もう少し明るく元気な声で返答してほしいです。",
+            "scope": "今後の返答時",
+            "id": "9ee9577f1c1e2787fa1a"
+          },
+          {
+            "kind": "wish",
+            "text": "返答時に表情をつけてほしい。",
+            "quote": "表情もつけてください。",
+            "scope": "今後の返答時",
+            "id": "5550c5286008235013bc"
+          },
+          {
+            "kind": "wish",
+            "text": "「もちろんです」の返答では、とても笑顔で快く応じてほしい。",
+            "quote": "「もちろんです」のセリフで、とても笑顔で快く返事してくれたのがよかったです。",
+            "scope": "「もちろんです」と返答する発話",
+            "id": "06fc92d66820d62ce480"
+          },
+          {
+            "kind": "wish",
+            "text": "現在よりもう少し抑揚をつけて話してほしい。",
+            "quote": "抑揚をもう少しつけて話してください。",
+            "scope": "今後の発話時",
+            "id": "36da9befb3ee5a3cd86a"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0,
+        1,
+        2
+      ],
+      "project": {
+        "participant_id": "user_ty",
+        "scene_id": "busy_housework",
+        "scene_label": "夕方、家事で忙しい時",
+        "created_at": "2026-12-11T14:03:23",
+        "method": "proposed"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "AffiliativeSmile",
+          "level": 3,
+          "smile_overlay": {
+            "enabled": true,
+            "level": 1
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "洗濯物を片付けてたら、夕飯の準備まで手が回らなくなっちゃった。今日は作ってもらっていい？"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "1105ea9c-f49f-4a68-a9b5-0cc6268ccd6b",
+              "type": "sentence",
+              "text": "もちろんです。夕飯は私に任せてください。",
+              "duration_sec": 3.6276875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.06,
+                "pitch": 1.05,
+                "emphasis": 1.15,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "依頼の受諾と担当の引き受け",
+              "topic": "夕飯作りの分担",
+              "discourse_group": "dg_001",
+              "audio": {
+                "key": "9d4882b61e6320ca772e781c30286a02fcc1b7ba889509fd8fd0464bfa45e436",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "aab70131510235785919fddd",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.6276875
+              }
+            },
+            {
+              "id": "f686ecd4-1874-414b-919a-b75f81adf49f",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "3ab4b11a-7801-4640-b838-c9a2ec49b7f6",
+              "type": "sentence",
+              "text": "炊けているご飯で親子丼と、豆腐の味噌汁を作りますね。",
+              "duration_sec": 4.4693125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.04,
+                "pitch": 1.05,
+                "emphasis": 1.15,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "具体的な献立の案内",
+              "topic": "夕飯の献立",
+              "discourse_group": "dg_002",
+              "audio": {
+                "key": "f882258adde8cba5796e3a6eec36867e3c75aca5c94a4d9ffb99e3a1047bf12a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "f7d9429fd90bffb542ed6899",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.4693125
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "response_onset",
+              "reason": "冒頭の「もちろんです」に合わせ、夕飯作りの依頼への承諾を小さく穏やかに示す。直前の利用者ターン終了時には別のうなづきを置かない。",
+              "id": "e4270a19-37e7-470d-9568-aad98133b377"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.65,
+              "reason": "冒頭の「もちろんです」で夕飯作りを引き受けるため、承諾に指定されたWarmSmile level 2を短く表出する。",
+              "id": "d43c9c63-062a-47b8-a31b-d4519b592adc"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0.65,
+              "duration_sec": 7.847,
+              "reason": "承諾の強い笑顔から口を閉じた落ち着いた笑顔へ移り、担当の引き受けと献立の案内を穏やかに伝える。",
+              "id": "ac89b8c6-3fec-4e6a-a0e5-b7fba12a711d"
+            }
+          ]
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "助かる。親子丼はつゆ多めで、玉ねぎをやわらかくしてほしいな。"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "5209e344-243f-4c94-b425-7625f521bb14",
+              "type": "sentence",
+              "text": "はい、つゆを多めにして、玉ねぎはじっくり煮ますね。",
+              "duration_sec": 3.800125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.04,
+                "pitch": 1.05,
+                "emphasis": 1.15,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "調理の希望の受諾と対応の確認",
+              "topic": "親子丼の調理方法",
+              "discourse_group": "dg_003",
+              "audio": {
+                "key": "981e670683dce0bf6c799dad02a69b7b7a4b4db80ed80be2bcc90e3dbae0e8b3",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c0f123ccb35dc37396b9c6a3",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.800125
+              }
+            },
+            {
+              "id": "baf27f4d-a587-4f15-aa90-8a24aecdefc3",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "4d7e55d4-20b3-4810-8973-db3b662cfadd",
+              "type": "sentence",
+              "text": "盛り付けまでやっておくので、夕飯のほうは気にしなくて大丈夫ですよ。",
+              "duration_sec": 5.1505625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.02,
+                "pitch": 1.05,
+                "emphasis": 1.15,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "支援範囲の明示と安心の提供",
+              "topic": "夕飯準備の負担軽減",
+              "discourse_group": "dg_004",
+              "audio": {
+                "key": "af3be7a4a4dcfa77e3a9a91c1b965b2a1462a3a0f3948e5bdae3cb8ce569b74e",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "207eda9b746ba40bf89ffb50",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 5.1505625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "response_onset",
+              "reason": "冒頭の「はい」に合わせ、つゆ多め・玉ねぎをやわらかくするという希望への承諾を示す。同じターン境界で受容のうなづきを重複させない。",
+              "id": "204b68d6-5efd-43ef-8c46-4f55346830bb"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.45,
+              "reason": "冒頭の「はい」で、つゆ多め・玉ねぎをやわらかくする希望を受諾するため、WarmSmile level 2を短く添える。",
+              "id": "3951fb98-32a5-4c46-96c4-d2c5018762a3"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0.45,
+              "duration_sec": 8.9006875,
+              "reason": "受諾後は口を閉じた落ち着いた笑顔に切り替え、調理方法の確認から盛り付けまで任せられる安心感へ、一貫した表情でつなぐ。",
+              "id": "687b0aac-af11-4084-aa2d-919a5f072f46"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 5,
+      "reason": "依頼に対して笑顔で返事をしたのがよかったです。少しテンションが低いままなのが気になりました。"
+    }
+  },
+  "method": "proposed"
+}

@@ -1,0 +1,341 @@
+{
+  "schema_version": "llm_dialogue_plot.v1",
+  "request_history_refs": [
+    3
+  ],
+  "project": {
+    "participant_id": "default_user",
+    "scene_id": "return_happy",
+    "scene_label": "楽しい気分で帰宅",
+    "created_at": "2026-12-17T17:18:53",
+    "method": "proposed"
+  },
+  "runtime_defaults": {
+    "gaze_mode": "auto",
+    "default_face": {
+      "type": "emotion",
+      "emotion": "neutral",
+      "level": 1,
+      "priority": 5,
+      "keeptime_ms": 3000,
+      "smile_overlay": {
+        "enabled": false,
+        "level": 3
+      }
+    },
+    "mic": {
+      "volume_threshold": 0.03,
+      "default_silence_hold_sec": 0.6
+    },
+    "tts": {
+      "engine": "aitalk",
+      "playback_target": "robot",
+      "speaker": "nozomi_emo_22_standard",
+      "openai_voice": "marin"
+    }
+  },
+  "turns": [
+    {
+      "id": "turn_001",
+      "speaker": "user",
+      "text": "ただいま！ 今日、すっごく楽しかった！"
+    },
+    {
+      "id": "turn_002",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "9113c365-98e7-4edd-b321-910ca8f72174",
+          "type": "sentence",
+          "text": "おかえり！ ",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 1.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "帰宅を迎える挨拶",
+          "topic": "帰宅",
+          "discourse_group": "turn_002_group_1"
+        },
+        {
+          "id": "7ab579e8-3fae-4987-9516-55070f93b1d3",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "5a72f5e1-b49f-46b8-b45b-2868111110fb",
+          "type": "sentence",
+          "text": "何があったの？",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.6,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "楽しかった出来事を尋ねる質問",
+          "topic": "外出中の出来事",
+          "discourse_group": "turn_002_group_2"
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "reason": "相手の楽しそうな帰宅を大きな笑顔で迎える。通常の挨拶なので開口笑顔を約1秒に固定せず、短く提示する暫定配置。",
+          "id": "28d8c1c5-bda3-4c4f-963a-12c97ba566bb"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.6,
+          "duration_sec": 3.3,
+          "reason": "強い笑顔から閉口した落ち着いた笑顔へ移り、楽しかった出来事を尋ねる関心を表す。単なる基本表情への復帰ではなく、歓迎から質問へ続く表情として配置する。",
+          "id": "2527a1a1-7034-4fc4-9412-71758ceb61d8"
+        }
+      ]
+    },
+    {
+      "id": "turn_003",
+      "speaker": "user",
+      "text": "友達と陶芸やってきたんだけど、マグカップを作るつもりが、どんどん大きくなっちゃって。もう、どんぶりみたいなの！"
+    },
+    {
+      "id": "turn_004",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "14eb0273-f09a-474e-8b57-0d7feda97f8c",
+          "type": "sentence",
+          "text": "思い切り飲めるカップになったね。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "ユーモアを交えた感想",
+          "topic": "作ったカップの大きさ",
+          "discourse_group": "turn_004_group_1"
+        },
+        {
+          "id": "ab0b1a49-0d5d-434e-8e58-4dbad11f94d8",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "c2ee7c0b-3513-4f89-9fd8-e18329ed7ec8",
+          "type": "sentence",
+          "text": "持ち手もつけたの？",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.6,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "作品の詳細を尋ねる質問",
+          "topic": "カップの持ち手",
+          "discourse_group": "turn_004_group_2"
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "PositiveSurprise",
+            "level": 2,
+            "smile_overlay": {
+              "enabled": false
+            }
+          },
+          "start_sec": 0,
+          "duration_sec": 0.65,
+          "reason": "カップがどんぶりほど大きくなった話への愉快な驚きを、利用可能な最大レベルで表す。先行する笑顔オーバーレイは解除し、非笑顔表情として提示する。",
+          "id": "5fb9972d-f0a1-4120-ab1b-ff83fbf1bbd6"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.65,
+          "duration_sec": 3.25,
+          "reason": "驚きから親しみのある笑顔に移り、作品を肯定するユーモアと持ち手への関心を一続きに表す。質問ごとの不要な表情切り替えは加えない。",
+          "id": "cc68abfc-638c-41cb-94ce-0a91dbb9486d"
+        }
+      ]
+    },
+    {
+      "id": "turn_005",
+      "speaker": "user",
+      "text": "つけたよ！ 友達のは逆にすごく小さくなって、並べたらおかしくて。二人でずっと笑ってた。"
+    },
+    {
+      "id": "turn_006",
+      "speaker": "robot",
+      "intention": "",
+      "response_timing": {
+        "silence_hold_sec": 0.4,
+        "additional_delay_sec": 0.2,
+        "reason": ""
+      },
+      "segments": [
+        {
+          "id": "417f2f32-aed6-467b-acd2-5e666a90f166",
+          "type": "sentence",
+          "text": "一杯の量が全然違うね。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 1.0,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "作品の対比への反応",
+          "topic": "二人のカップの容量差",
+          "discourse_group": "turn_006_group_1"
+        },
+        {
+          "id": "3e5ccbbd-769b-4d54-a6c9-70980282e089",
+          "type": "pause",
+          "duration_sec": 0.4
+        },
+        {
+          "id": "bd45ab10-4bc6-4953-926b-cf9bebcdb007",
+          "type": "sentence",
+          "text": "それ、使うたびに今日のこと思い出して笑っちゃいそう。",
+          "duration_sec": 1.8,
+          "voice": {
+            "volume": 1.3,
+            "rate": 1.0,
+            "pitch": 1.05,
+            "emphasis": 1.05,
+            "joy": 0.8,
+            "anger": 0.0,
+            "sadness": 0.0
+          },
+          "source_segment_ids": [],
+          "communicative_function": "楽しい思い出への共感的な想像",
+          "topic": "カップを使う際によみがえる思い出",
+          "discourse_group": "turn_006_group_2"
+        }
+      ],
+      "behaviors": [
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "RewardSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 0.65,
+          "duration_sec": 0.6,
+          "reason": "大小のカップを並べて二人で笑った話を受け、楽しさを共有する大きな笑顔を短く示す。大きな感情転換ではないため、長い開口保持は行わない。",
+          "id": "d7f0e021-b4cd-44fc-a1b2-f8227a11291a"
+        },
+        {
+          "type": "face",
+          "face": {
+            "type": "emotion",
+            "emotion": "AffiliativeSmile",
+            "level": 3,
+            "smile_overlay": {
+              "enabled": true,
+              "level": 1
+            }
+          },
+          "start_sec": 1.25,
+          "duration_sec": 2.65,
+          "reason": "開口笑顔の後に閉口した落ち着いた笑顔を明示し、カップを使うたびに楽しい思い出がよみがえるという想像へつなぐ。仮の発話時間内に収め、以後の基本表情への復帰はシステムに任せる。",
+          "id": "3ad9ea9b-85d0-4561-996a-d54e3db8a33d"
+        },
+        {
+          "type": "nod",
+          "strength": "small_one",
+          "start_sec": 0,
+          "duration_sec": 0.6,
+          "phase": "acknowledgment",
+          "reason": "turn_005の終了確定直後に、友達と作品を並べて二人で笑ったという楽しい体験を受け止めたことを、一度の小さなうなづきで示す。応答開始前の暫定配置。",
+          "id": "dd0bbdec-aede-4a89-9ffc-c004b46bfd90"
+        }
+      ]
+    }
+  ],
+  "interaction_context": {
+    "person": "",
+    "state": "",
+    "situation": "",
+    "task": "",
+    "relationship": ""
+  },
+  "research_audio": {
+    "skipped": true,
+    "timing_provisional": true
+  },
+  "updated_at": "2026-12-17T17:21:52"
+}

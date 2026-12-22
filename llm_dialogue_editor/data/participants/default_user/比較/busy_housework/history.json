@@ -1,0 +1,1096 @@
+{
+  "schema_version": "llm_dialogue_history.v1",
+  "project_id": "default_project",
+  "participant_id": "default_user",
+  "scene_id": "busy_housework",
+  "entries": [
+    {
+      "id": "revision_20261211_164355",
+      "pipeline_version": "isolated_elements.v2",
+      "model": "gpt-6.1-sol",
+      "generate_audio": true,
+      "user_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+      "request_analysis": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "ゆっくりした話し方を避け、要点を端的に伝えつつ、短い言葉や温かい声の調子で寄り添う関わりを望んでいる。簡潔さを優先しても、そっけなさや急かす印象にはつなげない。",
+          "quotes": [
+            "めっちゃ忙しいのでゆっくりは話してほしくない",
+            "端的にでも寄り添いがある"
+          ],
+          "reason": "「ゆっくりは話してほしくない」は発話速度への明示的な禁止であり、「端的にでも寄り添いがある」は簡潔さと配慮の両立を求めている。以前の推定がないため、今回初めて方針を設定する。",
+          "uncertainty": "望む具体的な発話速度や会話の長さは指定されていない。極端な早口や、一律に短い会話で終えることまでを望んでいるとは断定できない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "reason": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。"
+            },
+            {
+              "role": "voice",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "reason": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "ゆっくりした話し方を避け、要点を端的に伝えつつ、短い言葉や温かい声の調子で寄り添う関わりを望んでいる。簡潔さを優先しても、そっけなさや急かす印象にはつなげない。",
+          "conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度",
+              "id": "4f8ffcb326f48ee9481a"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量",
+              "id": "8a80c47d5e1426c86795"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方",
+              "id": "31d027c1fbf105950c50"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "要点を端的に伝えつつ寄り添いを示す個別希望と整合し、衝突する禁止・限定がない。",
+            "condition_ids": [
+              "8a80c47d5e1426c86795",
+              "31d027c1fbf105950c50"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "ゆっくりした話速を避ける禁止を守りながら、寄り添いのある伝え方を実現する方針として整合する。",
+            "condition_ids": [
+              "4f8ffcb326f48ee9481a",
+              "31d027c1fbf105950c50"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "初期生成として言葉を作成し、端的で寄り添いのある応答と、ゆっくりではない話速を両立する。前段の言葉・声質タスクはいずれも個別条件と整合するため採用し、実音声長に合わせた時間配置も行う。"
+      },
+      "position_judgment": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "ゆっくりした話し方を避け、要点を端的に伝えつつ、短い言葉や温かい声の調子で寄り添う関わりを望んでいる。簡潔さを優先しても、そっけなさや急かす印象にはつなげない。",
+          "quotes": [
+            "めっちゃ忙しいのでゆっくりは話してほしくない",
+            "端的にでも寄り添いがある"
+          ],
+          "reason": "「ゆっくりは話してほしくない」は発話速度への明示的な禁止であり、「端的にでも寄り添いがある」は簡潔さと配慮の両立を求めている。以前の推定がないため、今回初めて方針を設定する。",
+          "uncertainty": "望む具体的な発話速度や会話の長さは指定されていない。極端な早口や、一律に短い会話で終えることまでを望んでいるとは断定できない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "reason": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。"
+            },
+            {
+              "role": "voice",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "reason": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "ゆっくりした話し方を避け、要点を端的に伝えつつ、短い言葉や温かい声の調子で寄り添う関わりを望んでいる。簡潔さを優先しても、そっけなさや急かす印象にはつなげない。",
+          "conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度",
+              "id": "4f8ffcb326f48ee9481a"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量",
+              "id": "8a80c47d5e1426c86795"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方",
+              "id": "31d027c1fbf105950c50"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "要点を端的に伝えつつ寄り添いを示す個別希望と整合し、衝突する禁止・限定がない。",
+            "condition_ids": [
+              "8a80c47d5e1426c86795",
+              "31d027c1fbf105950c50"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "ゆっくりした話速を避ける禁止を守りながら、寄り添いのある伝え方を実現する方針として整合する。",
+            "condition_ids": [
+              "4f8ffcb326f48ee9481a",
+              "31d027c1fbf105950c50"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "初期生成として言葉を作成し、端的で寄り添いのある応答と、ゆっくりではない話速を両立する。前段の言葉・声質タスクはいずれも個別条件と整合するため採用し、実音声長に合わせた時間配置も行う。"
+      },
+      "method": "free",
+      "free_inference": {
+        "kind": "free-inference.v1",
+        "enabled": true,
+        "status": "完了",
+        "model": "gpt-6.1-sol",
+        "result": {
+          "interpretation": "ゆっくりした話し方を避け、要点を端的に伝えつつ、短い言葉や温かい声の調子で寄り添う関わりを望んでいる。簡潔さを優先しても、そっけなさや急かす印象にはつなげない。",
+          "quotes": [
+            "めっちゃ忙しいのでゆっくりは話してほしくない",
+            "端的にでも寄り添いがある"
+          ],
+          "reason": "「ゆっくりは話してほしくない」は発話速度への明示的な禁止であり、「端的にでも寄り添いがある」は簡潔さと配慮の両立を求めている。以前の推定がないため、今回初めて方針を設定する。",
+          "uncertainty": "望む具体的な発話速度や会話の長さは指定されていない。極端な早口や、一律に短い会話で終えることまでを望んでいるとは断定できない。",
+          "change": "initial",
+          "conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方"
+            }
+          ],
+          "superseded_condition_ids": [],
+          "adjustments": [
+            {
+              "role": "language",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "reason": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。"
+            },
+            {
+              "role": "voice",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "reason": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。"
+            }
+          ]
+        },
+        "previous_state": {
+          "profile": "",
+          "conditions": [],
+          "exceptions": []
+        },
+        "state": {
+          "profile": "ゆっくりした話し方を避け、要点を端的に伝えつつ、短い言葉や温かい声の調子で寄り添う関わりを望んでいる。簡潔さを優先しても、そっけなさや急かす印象にはつなげない。",
+          "conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度",
+              "id": "4f8ffcb326f48ee9481a"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量",
+              "id": "8a80c47d5e1426c86795"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方",
+              "id": "31d027c1fbf105950c50"
+            }
+          ],
+          "exceptions": []
+        },
+        "action": "initial",
+        "task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "global_adjustment_applied": true,
+        "task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "要点を端的に伝えつつ寄り添いを示す個別希望と整合し、衝突する禁止・限定がない。",
+            "condition_ids": [
+              "8a80c47d5e1426c86795",
+              "31d027c1fbf105950c50"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "ゆっくりした話速を避ける禁止を守りながら、寄り添いのある伝え方を実現する方針として整合する。",
+            "condition_ids": [
+              "4f8ffcb326f48ee9481a",
+              "31d027c1fbf105950c50"
+            ]
+          }
+        ],
+        "task_status": "生成・統合完了",
+        "routing_reason": "初期生成として言葉を作成し、端的で寄り添いのある応答と、ゆっくりではない話速を両立する。前段の言葉・声質タスクはいずれも個別条件と整合するため採用し、実音声長に合わせた時間配置も行う。"
+      },
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      },
+      "prior_request_refs": [],
+      "resolved_scope": {
+        "type": "global",
+        "target_ids": []
+      },
+      "decomposition": {
+        "model_role": "request_router",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "reason": "初期生成として言葉を作成し、端的で寄り添いのある応答と、ゆっくりではない話速を両立する。前段の言葉・声質タスクはいずれも個別条件と整合するため採用し、実音声長に合わせた時間配置も行う。",
+        "language": {
+          "element": "text",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "今している家事やこの後の家事について、自然な会話を新規生成する。要点を端的に伝えながら、短い受け止めや配慮ある言葉で寄り添いを示す。家事を実際に手伝える前提で応答し、不足情報の確認だけの往復や、回数を埋めるための声掛けは加えない。発話分割後も声の方針を引き継ぎ、実音声長に合わせて配置する。",
+          "allow_structure_change": false,
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "voice": {
+          "element": "voice",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "ゆっくりした速度で話さないという禁止を全体に適用する。端的な言葉でも寄り添いが伝わる声の伝え方と両立させ、発話分割後も同じ方針を引き継ぐ。",
+          "continuing_conditions": [],
+          "position_tasks": [
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "source": "free-inference.v1"
+            }
+          ]
+        },
+        "expression": {
+          "enabled": false,
+          "needs_axis_adjustment": false
+        },
+        "motion": {
+          "element": "motion",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+          "continuing_conditions": [],
+          "source": "pipeline_dependency"
+        },
+        "timing": {
+          "element": "timing",
+          "enabled": true,
+          "scope": {
+            "type": "global",
+            "target_ids": []
+          },
+          "instruction": "生成した発話と今回の話速を反映した実音声長に合わせ、各発話の時間配置を調整する。",
+          "continuing_conditions": []
+        },
+        "position_task_decisions": [
+          {
+            "task_id": "FREE-1",
+            "action": "apply",
+            "reason": "要点を端的に伝えつつ寄り添いを示す個別希望と整合し、衝突する禁止・限定がない。",
+            "condition_ids": [
+              "8a80c47d5e1426c86795",
+              "31d027c1fbf105950c50"
+            ]
+          },
+          {
+            "task_id": "FREE-2",
+            "action": "apply",
+            "reason": "ゆっくりした話速を避ける禁止を守りながら、寄り添いのある伝え方を実現する方針として整合する。",
+            "condition_ids": [
+              "4f8ffcb326f48ee9481a",
+              "31d027c1fbf105950c50"
+            ]
+          }
+        ],
+        "element_requests": [
+          {
+            "element": "text",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "今している家事やこの後の家事について、自然な会話を新規生成する。要点を端的に伝えながら、短い受け止めや配慮ある言葉で寄り添いを示す。家事を実際に手伝える前提で応答し、不足情報の確認だけの往復や、回数を埋めるための声掛けは加えない。発話分割後も声の方針を引き継ぎ、実音声長に合わせて配置する。",
+            "allow_structure_change": false,
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "FREE-1",
+                "role": "language",
+                "title": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。",
+                "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "voice",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "ゆっくりした速度で話さないという禁止を全体に適用する。端的な言葉でも寄り添いが伝わる声の伝え方と両立させ、発話分割後も同じ方針を引き継ぐ。",
+            "continuing_conditions": [],
+            "position_tasks": [
+              {
+                "id": "FREE-2",
+                "role": "voice",
+                "title": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。",
+                "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+                "source": "free-inference.v1"
+              }
+            ]
+          },
+          {
+            "element": "timing",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "生成した発話と今回の話速を反映した実音声長に合わせ、各発話の時間配置を調整する。",
+            "continuing_conditions": []
+          },
+          {
+            "element": "motion",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "初期対話のうなづきを計画する。会話の内容と流れに沿い、明確な目的がある箇所だけにnodを追加する。適切な箇所がなければ追加しない。明示された指定・禁止と継続条件を優先する。この既定処理で視線・首の向き・自動追従設定は変更しない。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          },
+          {
+            "element": "segmentation",
+            "enabled": true,
+            "scope": {
+              "type": "global",
+              "target_ids": []
+            },
+            "instruction": "言葉を変えず、意味のまとまりごとに音声単位へ分割する。",
+            "continuing_conditions": [],
+            "source": "pipeline_dependency"
+          }
+        ],
+        "generation_mode": "initial",
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        },
+        "effective_interaction_context": {
+          "person": "",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "relationship": ""
+        },
+        "scene_preset": {
+          "id": "busy_housework",
+          "label": "夕方、家事で忙しい時",
+          "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+          "task": "今している家事や、この後の家事について話す。",
+          "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+          "robot_known": "複数の家事を進めていて忙しい。",
+          "example_user_lines": [
+            "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+          ]
+        },
+        "baseline_without_request": false,
+        "dialogue_brief": null,
+        "continuing_requests": [],
+        "request_analysis": {
+          "enabled": true,
+          "status": "完了",
+          "individual_conditions": [
+            {
+              "kind": "prohibition",
+              "text": "ゆっくりした速度で話さない。",
+              "quote": "めっちゃ忙しいのでゆっくりは話してほしくない",
+              "scope": "今回の忙しい状況での発話速度",
+              "id": "4f8ffcb326f48ee9481a"
+            },
+            {
+              "kind": "wish",
+              "text": "要点を端的に伝える。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における発話内容と説明量",
+              "id": "8a80c47d5e1426c86795"
+            },
+            {
+              "kind": "wish",
+              "text": "簡潔な発話でも寄り添いを感じられるようにする。",
+              "quote": "端的にでも寄り添いがある",
+              "scope": "今回の会話における言葉遣いと伝え方",
+              "id": "31d027c1fbf105950c50"
+            }
+          ]
+        },
+        "new_dialogue_context": null,
+        "generate_audio": true,
+        "position_task_plan": {
+          "version": "free-inference.v1",
+          "tasks": [
+            {
+              "id": "FREE-1",
+              "role": "language",
+              "title": "「端的にでも寄り添いがある」を、情報量の抑制と温かい応答の両立として反映するため。",
+              "instruction": "要点を先に置き、一度の発話を短くまとめる。長い前置き、重複説明、必要のない質問を避ける。寄り添いは状況に即した短い受け止めや配慮ある言葉遣いで示し、共感表現を長く重ねない。新規対話は6ターンを目安としつつ、必要事項が済めば短く終え、目的や利用者の希望に必要なら続ける。回数を満たすための声掛けはしない。",
+              "source": "free-inference.v1"
+            },
+            {
+              "id": "FREE-2",
+              "role": "voice",
+              "title": "「ゆっくりは話してほしくない」という希望を守りながら、声の伝え方でも寄り添いを保つため。",
+              "instruction": "ゆっくりした話速を避け、聞き取りやすさを保ったきびきびしたテンポで話す。過度な早口や急かす口調にはせず、温かく柔らかな声の調子を保つ。",
+              "source": "free-inference.v1"
+            }
+          ]
+        }
+      },
+      "element_results": [
+        {
+          "element": "text",
+          "summary": "夕食準備と洗濯物の片付けが重なる場面で、ロボットが実際に家事を引き受ける短い会話を新規作成しました。洗濯物は乾いており、収納場所はロボットが把握している設定を補っています。",
+          "target_ids": [],
+          "language_guidelines": {
+            "file": "LANGUAGE_GENERATION_GUIDELINES.md",
+            "sha256": "c2ac6cc8a04b8dc3cc422bd1358e7f590de175844ecd52d27027f6c22d615ee4"
+          }
+        },
+        {
+          "element": "segmentation",
+          "summary": "確定済みのロボット発話を、文言を変えずに意味と伝達目的のまとまりで分割しました。",
+          "target_ids": []
+        },
+        {
+          "element": "voice",
+          "summary": "全3発話区間に、ゆっくり話さず、急かさないきびきびしたテンポを適用しました。分割後も同じ方針を共有し、控えめな明るさと柔らかな抑揚で寄り添いを表します。本文・分割・識別子は変更していません。",
+          "target_ids": []
+        },
+        {
+          "element": "motion",
+          "summary": "家事の負担の受け止めと依頼への承諾を示す箇所に、小さく穏やかなうなづきを各1回追加します。視線・首の向き・自動追従設定は変更しません。",
+          "target_ids": []
+        },
+        {
+          "element": "timing",
+          "summary": "実測音声長に照らして各発話の時間配置を確認し、現在の文間と動作開始位置が適切なため維持しました。返答前の待機設定も変更していません。",
+          "target_ids": []
+        }
+      ],
+      "changes": [
+        "FREE-1に沿って、具体的な手助けを先に伝え、短い配慮の言葉で利用者の負担を軽くする応答にしました。",
+        "利用者がシャツの扱いを指定する自然な展開とし、最後はその指定だけを受け止め、作業全体の説明を繰り返していません。",
+        "必要なやり取りが済む4ターンで終え、回数を満たすための質問や声掛けは加えていません。",
+        "初期生成として新規IDを付与しました。発話分割、音声設定、実音声長に応じた配置は担当範囲外のため出力していません。",
+        "turn_002は、洗濯物を畳んでしまう支援の申し出と、相手の負担を軽減する気遣いを別の音声単位・談話グループに分けました。",
+        "turn_004は、了承とシャツの扱いの確認が一体となっているため、一つの音声単位として保持しました。",
+        "全ロボット発話の文字列と順序を保持しました。source_turnsが空のため、source_segment_idsは空配列としました。実演可能な動作の制約によるセリフの変更はしていません。",
+        "全区間のrateを1.0から1.1に変更しました。「元気」の参照値1.1を話速の目安とし、聞き取りやすさと手早さを両立する設定を選びました。「信頼性」などの参照に含まれる減速は、全体への低速禁止を優先して採用していません。",
+        "全区間のpitchとemphasisをそれぞれ1.0から1.03、joyを0.0から0.3に変更しました。「親しみ」の参照目標であるpitch・emphasis各1.05、joy 0.4を参考に、忙しい相手に過剰な陽気さを押し付けない強さを選びました。joyは微小差だけにとどめず、利用者の知覚フィードバックを踏まえた量にしています。実際の聴感は未確認です。",
+        "支援の申し出、安心の提供、依頼の了承の各区間で同じ設定を維持します。話題の境界で不要な声の落差を作らず、安心を伝える区間でも減速しません。volumeは1.3を保持し、不要な怒りや悲しさを加えないためanger・sadnessは0.0を保持しました。",
+        "turn_002では、複数の家事が残っているという発話を受け止めるため、利用者ターン終了確定直後にsmall_oneを1回追加します。忙しい状況に配慮し、発話中や文末への追加は省きます。",
+        "turn_004では、冒頭の「うん」に合わせて、シャツを畳まず掛ける依頼への承諾を示すsmall_oneを1回追加します。同じ切り替えで終了直後のうなづきは重ねません。",
+        "各動作はプリセットに従い0.6秒とし、発話との同期位置は暫定です。既存のauto設定と動作以外の内容は保持します。",
+        "turn_002：支援の申し出から安心の提供へ移る意味上の境界として、a0e103f5-20f2-45a9-9f11-9d3327da895c後の間を0.4秒から0.4秒で維持しました。第2音声の開始は3.0370625秒、発話全体の終了は5.4291875秒です。明示された間と既定の間は重複加算していません。",
+        "turn_002：b5fc5ef6-19f3-48e4-b67d-f982341be65bは、相手の状況を受け止める冒頭の動作として開始0秒・指定時間0.6秒を維持しました。対応するsegmentはa0e103f5-20f2-45a9-9f11-9d3327da895c、冒頭語句は「洗濯物は」で、推定区間は0〜0.7秒です。前倒し・追加保持は各0秒とし、語句への厳密な同期ではなく応答開始時の受容を優先しています。",
+        "turn_004：57087ec9-19f1-4a06-a210-9238f1bedfb5は、b8615031-c4ba-4116-906c-575330082302の了承語「うん」に合わせ、開始0秒・指定時間0.6秒を維持しました。「うん」の推定区間は0〜0.3秒、前倒し・追加保持は各0秒です。実測音声長2.268秒以内に収まり、nodの実際の動作時間・回数は既存プリセットに従います。",
+        "両発話のsilence_hold_sec=0.4、additional_delay_sec=0.2を維持しました。複数文のユーザー発話内の沈黙は既存のmulti_sentence_user_turn機構で扱い、通常の終了判定待ちは延長していません。単語別時刻は未取得のため語句区間は推定であり、音声の分割や発話末尾への間の追加は行っていません。"
+      ],
+      "used_for_robot_demo": false,
+      "scene_preset": {
+        "id": "busy_housework",
+        "label": "夕方、家事で忙しい時",
+        "situation": "夕方、夕食の準備、洗濯、片付けなど複数の家事を進めている。",
+        "task": "今している家事や、この後の家事について話す。",
+        "state": "機嫌は悪くないが、複数のことを同時に進め、時間的・認知的な余裕が少ない。",
+        "robot_known": "複数の家事を進めていて忙しい。",
+        "example_user_lines": [
+          "ご飯も作らなあかんし、洗濯物も片付けなあかんな。"
+        ]
+      },
+      "baseline_without_request": false,
+      "before_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "busy_housework",
+          "scene_label": "夕方、家事で忙しい時",
+          "created_at": "2026-12-11T16:42:25",
+          "method": "free"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": []
+      },
+      "after_snapshot": {
+        "schema_version": "llm_dialogue_plot.v1",
+        "request_history_refs": [
+          0
+        ],
+        "project": {
+          "participant_id": "default_user",
+          "scene_id": "busy_housework",
+          "scene_label": "夕方、家事で忙しい時",
+          "created_at": "2026-12-11T16:42:25",
+          "method": "free"
+        },
+        "runtime_defaults": {
+          "gaze_mode": "auto",
+          "default_face": {
+            "type": "emotion",
+            "emotion": "neutral",
+            "level": 1,
+            "priority": 5,
+            "keeptime_ms": 3000,
+            "smile_overlay": {
+              "enabled": false,
+              "level": 3
+            }
+          },
+          "mic": {
+            "volume_threshold": 0.03,
+            "default_silence_hold_sec": 0.6
+          },
+          "tts": {
+            "engine": "aitalk",
+            "playback_target": "robot",
+            "speaker": "nozomi_emo_22_standard",
+            "openai_voice": "marin"
+          }
+        },
+        "turns": [
+          {
+            "id": "turn_001",
+            "speaker": "user",
+            "text": "そろそろ夕飯作らないと。洗濯物もまだ畳めてないんだよね。"
+          },
+          {
+            "id": "turn_002",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "a0e103f5-20f2-45a9-9f11-9d3327da895c",
+                "type": "sentence",
+                "text": "洗濯物は私が畳んでしまっておくね。",
+                "duration_sec": 2.6370625,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.1,
+                  "pitch": 1.03,
+                  "emphasis": 1.03,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "支援の申し出",
+                "topic": "洗濯物の片付け",
+                "discourse_group": "group_001",
+                "audio": {
+                  "key": "9d78ee7af713a99bd199abf912e1c215b44c050e20f192a4962b5371bd422041",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "dd7056428ef008c3c0415abf",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.6370625
+                }
+              },
+              {
+                "id": "b454f2fb-0622-4909-8fbf-8643e1db5198",
+                "type": "pause",
+                "duration_sec": 0.4
+              },
+              {
+                "id": "4059751f-3358-4df1-86f3-2bc98e216ce9",
+                "type": "sentence",
+                "text": "そっちは気にしなくて大丈夫だよ。",
+                "duration_sec": 2.392125,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.1,
+                  "pitch": 1.03,
+                  "emphasis": 1.03,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "気遣い・安心の提供",
+                "topic": "洗濯物への気がかりの軽減",
+                "discourse_group": "group_002",
+                "audio": {
+                  "key": "86381970d2cadc686ce6bc993eccaa72aab1aaa4f3ec1c3bc44a49de87e10b32",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "1eb4931dcf48a82150a2d7fa",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.392125
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "acknowledgment",
+                "reason": "turn_001終了確定直後に、夕飯と洗濯物が重なっている状況を聞き取って受け止めたことを示す。",
+                "id": "b5fc5ef6-19f3-48e4-b67d-f982341be65b"
+              }
+            ]
+          },
+          {
+            "id": "turn_003",
+            "speaker": "user",
+            "text": "助かる。シャツだけは畳まずに掛けておいて。"
+          },
+          {
+            "id": "turn_004",
+            "speaker": "robot",
+            "intention": "",
+            "response_timing": {
+              "silence_hold_sec": 0.4,
+              "additional_delay_sec": 0.2,
+              "reason": ""
+            },
+            "segments": [
+              {
+                "id": "b8615031-c4ba-4116-906c-575330082302",
+                "type": "sentence",
+                "text": "うん、シャツはハンガーに掛けておくね。",
+                "duration_sec": 2.268,
+                "voice": {
+                  "volume": 1.3,
+                  "rate": 1.1,
+                  "pitch": 1.03,
+                  "emphasis": 1.03,
+                  "joy": 0.3,
+                  "anger": 0.0,
+                  "sadness": 0.0
+                },
+                "source_segment_ids": [],
+                "communicative_function": "依頼の了承・対応内容の確認",
+                "topic": "シャツを畳まずに掛ける対応",
+                "discourse_group": "group_003",
+                "audio": {
+                  "key": "131609af7eb157f7526a02aea771a7aa48d663427c043b45084ee1d18bd394ab",
+                  "engine": "aitalk",
+                  "target": "robot",
+                  "remote_audio_id": "b7af27aad557235da51e486f",
+                  "remote_endpoint": "http://192.168.0.168:15003/play",
+                  "duration_sec": 2.268
+                }
+              }
+            ],
+            "behaviors": [
+              {
+                "type": "nod",
+                "strength": "small_one",
+                "start_sec": 0,
+                "duration_sec": 0.6,
+                "phase": "response_onset",
+                "reason": "冒頭の肯定の「うん」に合わせ、シャツは畳まずハンガーに掛けるという依頼への承諾を示す。",
+                "id": "57087ec9-19f1-4a06-a210-9238f1bedfb5"
+              }
+            ]
+          }
+        ],
+        "interaction_context": {
+          "person": "",
+          "state": "",
+          "situation": "",
+          "task": "",
+          "relationship": ""
+        }
+      },
+      "created_at": "2026-12-11T16:43:55",
+      "generation_metrics": {
+        "duration_sec": 88.168,
+        "api_call_count": 7,
+        "calls": [
+          {
+            "label": "自由推論LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 13.684,
+            "usage": {
+              "prompt_tokens": 1175,
+              "completion_tokens": 798,
+              "total_tokens": 1973,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1172,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "要望分解LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 12.509,
+            "usage": {
+              "prompt_tokens": 3386,
+              "completion_tokens": 731,
+              "total_tokens": 4117,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 3383,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "言葉担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 11.819,
+            "usage": {
+              "prompt_tokens": 7506,
+              "completion_tokens": 593,
+              "total_tokens": 8099,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 7503,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 117,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "音声単位分割LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.049,
+            "usage": {
+              "prompt_tokens": 1799,
+              "completion_tokens": 475,
+              "total_tokens": 2274,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 1796,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "声質担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 16.015,
+            "usage": {
+              "prompt_tokens": 4351,
+              "completion_tokens": 860,
+              "total_tokens": 5211,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4348,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 87,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "動作担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 9.333,
+            "usage": {
+              "prompt_tokens": 5334,
+              "completion_tokens": 491,
+              "total_tokens": 5825,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 5331,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          },
+          {
+            "label": "タイミング担当LLM",
+            "model": "gpt-6.1-sol",
+            "duration_sec": 15.234,
+            "usage": {
+              "prompt_tokens": 4239,
+              "completion_tokens": 918,
+              "total_tokens": 5157,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 4236,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 117,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        ],
+        "total_tokens": 32656
+      },
+      "orchestration_version": "comparison_methods.v1",
+      "generation_id": "a23b376ca4b6456b831fae5077f2faed",
+      "initial_request": {
+        "id": "c3c8451703994e8e910228e33da840b1",
+        "participant_id": "default_user",
+        "scene_id": "busy_housework",
+        "source_method": "proposed",
+        "request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある",
+        "created_at": "2026-12-11T16:39:16"
+      },
+      "submitted_request": "めっちゃ忙しいのでゆっくりは話してほしくない\n端的にでも寄り添いがある"
+    }
+  ],
+  "method": "free"
+}

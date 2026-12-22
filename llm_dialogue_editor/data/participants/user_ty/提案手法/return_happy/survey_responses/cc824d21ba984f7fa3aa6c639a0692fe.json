@@ -1,0 +1,536 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "cc824d21ba984f7fa3aa6c639a0692fe",
+  "answered_at": "2026-12-11T13:56:08",
+  "experience": {
+    "id": "bf656551d1b64cb99762185de7052b72",
+    "started_at": "2026-12-11T13:53:49",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_ty",
+      "scene_id": "return_happy",
+      "scene_label": "楽しい気分で帰宅",
+      "created_at": "2026-12-11T13:47:46",
+      "method": "proposed"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "テンションを高くして話してください。こちらの話をしっかりと聞いてください。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "テンションを高くして話す",
+            "quote": "テンションを高くして話してください。",
+            "scope": "今回の会話",
+            "id": "90d0fd95d68b8e3a787d"
+          },
+          {
+            "kind": "wish",
+            "text": "ユーザーの話をしっかり聞く",
+            "quote": "こちらの話をしっかりと聞いてください。",
+            "scope": "今回の会話",
+            "id": "5891e237eaca18eb7246"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_ty",
+        "scene_id": "return_happy",
+        "scene_label": "楽しい気分で帰宅",
+        "created_at": "2026-12-11T13:47:46",
+        "method": "proposed"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "AffiliativeSmile",
+          "level": 3,
+          "smile_overlay": {
+            "enabled": true,
+            "level": 1
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "ただいま！今日、友達と陶芸をやってきたんだけど、もう大笑いしちゃった！"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "c43dc56b-b989-4986-993b-4ce528a46784",
+              "type": "sentence",
+              "text": "おかえり！",
+              "duration_sec": 0.5441875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.08,
+                "pitch": 1.15,
+                "emphasis": 1.45,
+                "joy": 0.8,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "帰宅の挨拶",
+              "topic": "帰宅",
+              "discourse_group": "turn_002_group_1",
+              "audio": {
+                "key": "36e2e7cdf6f1f6b8a36493d2ca709dff1348ef5f31d4fb552b404dcc58f66b2c",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "87c0ba9e402b89c0d5075e9e",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.5441875
+              }
+            },
+            {
+              "id": "c43dc56b-b989-4986-993b-4ce528a46784_audio_gap_2a5aad9e-cb3f-4b3a-8435-413471a4f518",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "2a5aad9e-cb3f-4b3a-8435-413471a4f518",
+              "type": "sentence",
+              "text": "陶芸で大笑い？",
+              "duration_sec": 1.122625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.06,
+                "pitch": 1.14,
+                "emphasis": 1.4,
+                "joy": 0.76,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "驚きと関心の表明",
+              "topic": "陶芸での楽しい出来事",
+              "discourse_group": "turn_002_group_2",
+              "audio": {
+                "key": "00909517198da4eea53ade9470a90e94fa201f4f42676b656afa44611bd8c8e0",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "800b2c139b800e7b6f101612",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.122625
+              }
+            },
+            {
+              "id": "2a5aad9e-cb3f-4b3a-8435-413471a4f518_audio_gap_b09f1619-4584-4995-b6d5-0a8887ad004c",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "b09f1619-4584-4995-b6d5-0a8887ad004c",
+              "type": "sentence",
+              "text": "何があったの？",
+              "duration_sec": 1.03475,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.04,
+                "pitch": 1.12,
+                "emphasis": 1.3,
+                "joy": 0.68,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "出来事の説明を促す質問",
+              "topic": "陶芸での楽しい出来事",
+              "discourse_group": "turn_002_group_3",
+              "audio": {
+                "key": "372bf79ef5be0bb203597245612842e29a372c10f250004780fd4efba8bc06d5",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "343d2e26c991e8aa82d8b49f",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.03475
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.4,
+              "reason": "「おかえり！」で帰宅を明るく歓迎します。通常の挨拶なので口を開ける笑顔は短くします。",
+              "id": "29fec355-37b9-4604-a8e9-33b7cb3d68dc"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0.4,
+              "duration_sec": 3.1015625,
+              "reason": "歓迎の大きな笑顔に続く、口を閉じた落ち着いた笑顔です。陶芸での出来事を尋ねる間も親しみと聞く姿勢を保ち、質問ごとの不要な切り替えはしません。",
+              "id": "570ab9bb-af63-40ad-ad04-b3dc408e4199"
+            }
+          ]
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "お茶碗を作るつもりが、ぐにゃっと曲がっちゃって。友達に「それ、猫の耳みたい！」って言われて、二人で笑いが止まらなくなったの。"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "38ba5e79-d222-4b40-9b6f-41826f474421",
+              "type": "sentence",
+              "text": "あはは、お茶碗から猫の耳が！それ、言われたらもう猫にしか見えなくなりそう！",
+              "duration_sec": 6.7246875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.06,
+                "pitch": 1.15,
+                "emphasis": 1.45,
+                "joy": 0.8,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "面白さへの共感",
+              "topic": "猫の耳に見えるお茶碗",
+              "discourse_group": "turn_004_group_1",
+              "audio": {
+                "key": "dd14a732d53eb5206c8ec2ca39d069c3d517876ff0c73c2f5d5ad16d21a39a7f",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "62568cef77991320c6ece26e",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 6.7246875
+              }
+            },
+            {
+              "id": "38ba5e79-d222-4b40-9b6f-41826f474421_audio_gap_1224af1e-99bb-41c7-bf87-c1e188a7e19f",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "1224af1e-99bb-41c7-bf87-c1e188a7e19f",
+              "type": "sentence",
+              "text": "その形を生かして作ったの？",
+              "duration_sec": 1.9281875,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.04,
+                "pitch": 1.12,
+                "emphasis": 1.3,
+                "joy": 0.68,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "制作の続きについての質問",
+              "topic": "形を生かした制作",
+              "discourse_group": "turn_004_group_2",
+              "audio": {
+                "key": "5e4c98f5964b8093767762229930cca01f4d13bc3f013eb16efb3aa043615b78",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "ec82c214713cb80bebe0d36c",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.9281875
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "RewardSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.65,
+              "reason": "冒頭の「あはは」に合わせ、猫の耳に見えた面白さを一緒に楽しみます。承諾ではないためRewardSmileを選び、発話全体には持続させません。",
+              "id": "c98f9665-c601-4c17-a955-1814686d56a8"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 0.65,
+              "duration_sec": 8.402875,
+              "reason": "短い開口笑顔の後続として落ち着いた笑顔を明示します。面白さへの共感から制作の続きを尋ねる場面まで一貫させ、笑い続けて話を聞かない印象を避けます。",
+              "id": "4335cd32-2833-4226-a42f-f0d2cd4111e8"
+            },
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 0,
+              "duration_sec": 0.6,
+              "phase": "acknowledgment",
+              "reason": "turn_003の発話終了確定直後に、友人と笑い合った出来事を聞き取って受け止めたことを示す。応答開始時のうなづきは重ねない。",
+              "id": "b4eafc4b-3c71-40f9-9e7e-6a849f39d41d"
+            }
+          ]
+        },
+        {
+          "id": "turn_005",
+          "speaker": "user",
+          "text": "そう！反対側にも耳をつけて、猫の小鉢にしたの。先生にも面白いって言ってもらえて。焼き上がるのが楽しみ！"
+        },
+        {
+          "id": "turn_006",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.4,
+            "additional_delay_sec": 0.2,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "a8e8d9c9-03f0-41a3-a439-6451e7f7b123",
+              "type": "sentence",
+              "text": "わあ、ちゃんと猫の小鉢になったんだ！",
+              "duration_sec": 3.0105,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.07,
+                "pitch": 1.15,
+                "emphasis": 1.45,
+                "joy": 0.8,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "完成形への喜びの反応",
+              "topic": "猫の小鉢",
+              "discourse_group": "turn_006_group_1",
+              "audio": {
+                "key": "8c566a23ed320c2700733f1f673999bb29e4f016fdd3e1c38d5b95195a60165a",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "c6d3bffc44b3b8c2f6e8985e",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.0105
+              }
+            },
+            {
+              "id": "a8e8d9c9-03f0-41a3-a439-6451e7f7b123_audio_gap_45abcff1-5701-46f4-8421-0b1888bfac22",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "45abcff1-5701-46f4-8421-0b1888bfac22",
+              "type": "sentence",
+              "text": "曲がったところが耳になるなんて、いいひらめき！",
+              "duration_sec": 3.033625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.06,
+                "pitch": 1.14,
+                "emphasis": 1.4,
+                "joy": 0.76,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "工夫への称賛",
+              "topic": "形を生かしたひらめき",
+              "discourse_group": "turn_006_group_2",
+              "audio": {
+                "key": "2e3921ea845ac1912b7d71173c755ddc1d31af5845c9979c25f11e8a15bea60f",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "7cf8eca47d960b1c05876f90",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.033625
+              }
+            },
+            {
+              "id": "45abcff1-5701-46f4-8421-0b1888bfac22_audio_gap_fa0e2129-e521-43cc-8478-a0222bd1104c",
+              "type": "pause",
+              "duration_sec": 0.4
+            },
+            {
+              "id": "fa0e2129-e521-43cc-8478-a0222bd1104c",
+              "type": "sentence",
+              "text": "焼き上がって使うたびに、二人で笑ったのを思い出しそうだね。",
+              "duration_sec": 4.0514375,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.04,
+                "pitch": 1.12,
+                "emphasis": 1.3,
+                "joy": 0.68,
+                "anger": 0.0,
+                "sadness": 0.4
+              },
+              "source_segment_ids": [],
+              "communicative_function": "今後の楽しみへの共感",
+              "topic": "小鉢を使う楽しみと思い出",
+              "discourse_group": "turn_006_group_3",
+              "audio": {
+                "key": "327adbe381bbb98bb87d12ddf420e31237db0d5d51536378a3585fb47e413d70",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "b576711adb6b555714a0b0f7",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.0514375
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "PositiveSurprise",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": false
+                }
+              },
+              "start_sec": 0,
+              "duration_sec": 0.75,
+              "reason": "「わあ」で、曲がったお茶碗が猫の小鉢になった展開を前向きな驚きとして受け止めます。非笑顔表情には笑顔併用規則を適用せず、先行するオーバーレイも停止します。",
+              "id": "3f79be6f-d08f-4421-8db5-c83d978e226b"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "WarmSmile",
+                "level": 2,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 5.4,
+              "duration_sec": 0.65,
+              "reason": "「いいひらめき！」に向かう称賛の箇所で、工夫を温かく評価する大きな笑顔を短く示します。文内の配置は実測時間に基づく仮置きです。",
+              "id": "aeaa37d0-2e9a-4ace-8b59-c10ed16ce015"
+            },
+            {
+              "type": "face",
+              "face": {
+                "type": "emotion",
+                "emotion": "AffiliativeSmile",
+                "level": 3,
+                "smile_overlay": {
+                  "enabled": true,
+                  "level": 1
+                }
+              },
+              "start_sec": 6.05,
+              "duration_sec": 4.8455625,
+              "reason": "称賛の開口笑顔から、口を閉じた穏やかな笑顔へつなぎます。焼き上がりと友達との思い出に共感する締めまで、相手の楽しみを丁寧に受け止めます。",
+              "id": "3abc73a7-bca4-4fe9-8826-a2373af189e2"
+            },
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 5.45,
+              "duration_sec": 0.6,
+              "reason": "「いいひらめき！」に合わせ、曲がった形を猫の耳に生かした工夫への称賛を強調する。語句の開始位置は暫定。",
+              "id": "597c3915-9cf8-460d-861b-456fa530d33d"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 5,
+      "reason": "テンション高めで話をしてくれてよかったです。こちらの話をしっかりと聞いて、話を広げてくれていて印象がよかったです。"
+    }
+  },
+  "method": "proposed"
+}

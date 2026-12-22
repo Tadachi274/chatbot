@@ -1,0 +1,393 @@
+{
+  "schema_version": "dialogue_experience_survey.v2",
+  "id": "f3752fd81d924be3bc70240eaf2d85b4",
+  "answered_at": "2026-12-11T14:04:32",
+  "experience": {
+    "id": "0875b9a7bbb24762aba3bad4bf70e21c",
+    "started_at": "2026-12-11T14:02:08",
+    "researcher_preview": false,
+    "project_id": "default_project",
+    "project": {
+      "participant_id": "user_ty",
+      "scene_id": "return_happy",
+      "scene_label": "楽しい気分で帰宅",
+      "created_at": "2026-12-11T13:53:03",
+      "method": "free"
+    },
+    "request_refs": [
+      0
+    ],
+    "requests": [
+      {
+        "history_index": 0,
+        "request": "テンションを高くして話してください。こちらの話をしっかりと聞いてください。",
+        "scope": {
+          "type": "global",
+          "target_ids": []
+        },
+        "individual_conditions": [
+          {
+            "kind": "wish",
+            "text": "テンションを高くして話す。",
+            "quote": "テンションを高くして話してください。",
+            "scope": "ロボットの話し方",
+            "id": "93509d8ae27f5183951e"
+          },
+          {
+            "kind": "wish",
+            "text": "利用者の話をしっかり聞く。",
+            "quote": "こちらの話をしっかりと聞いてください。",
+            "scope": "利用者の発話を聞く姿勢と応答の仕方",
+            "id": "9200de82eafb21fc9538"
+          }
+        ]
+      }
+    ],
+    "plot_snapshot": {
+      "schema_version": "llm_dialogue_plot.v1",
+      "request_history_refs": [
+        0
+      ],
+      "project": {
+        "participant_id": "user_ty",
+        "scene_id": "return_happy",
+        "scene_label": "楽しい気分で帰宅",
+        "created_at": "2026-12-11T13:53:03",
+        "method": "free"
+      },
+      "runtime_defaults": {
+        "gaze_mode": "auto",
+        "default_face": {
+          "type": "emotion",
+          "emotion": "neutral",
+          "level": 1,
+          "priority": 5,
+          "keeptime_ms": 3000,
+          "smile_overlay": {
+            "enabled": false,
+            "level": 3
+          }
+        },
+        "mic": {
+          "volume_threshold": 0.03,
+          "default_silence_hold_sec": 0.6
+        },
+        "tts": {
+          "engine": "aitalk",
+          "playback_target": "robot",
+          "speaker": "nozomi_emo_22_standard",
+          "openai_voice": "marin"
+        }
+      },
+      "turns": [
+        {
+          "id": "turn_001",
+          "speaker": "user",
+          "text": "ただいま！今日、友達と陶芸をやってきたんだけど、もう大笑いしちゃった！"
+        },
+        {
+          "id": "turn_002",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.3,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "79518610-eebf-4037-aab0-741cb2c3b51c",
+              "type": "sentence",
+              "text": "おかえり！",
+              "duration_sec": 0.5100625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "帰宅を迎える挨拶",
+              "topic": "帰宅",
+              "discourse_group": "帰宅の歓迎",
+              "audio": {
+                "key": "97b26aad6f29642e4beb56609912efa88c2197d886ffb34af06e55d94d7be136",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "8299ff97dda9a00f339fa298",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 0.5100625
+              }
+            },
+            {
+              "id": "57edd0b3-d8c1-4bb6-ab03-5cd1e94c0fb0",
+              "type": "pause",
+              "duration_sec": 0.5
+            },
+            {
+              "id": "c01b0a3c-320d-4919-b2b1-cb32d945ffd7",
+              "type": "sentence",
+              "text": "陶芸で大笑い？何があったの？",
+              "duration_sec": 2.779375,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.06,
+                "pitch": 1.08,
+                "emphasis": 1.3,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "関心を示して出来事の説明を促す質問",
+              "topic": "陶芸で笑った出来事",
+              "discourse_group": "楽しかった出来事の問いかけ",
+              "audio": {
+                "key": "2309034cd91c14272dabc4c8dfe0e1d360581eee23a0f7eb009ebaf38dbbd362",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "f74582edbbc5c71c8e1ad054",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.779375
+              }
+            }
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "turn_003",
+          "speaker": "user",
+          "text": "小さなコーヒーカップを作るつもりが、どんどん大きくなっちゃって。友達に「それ、朝のコーヒー何杯分？」って言われたの！"
+        },
+        {
+          "id": "turn_004",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.3,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "2547946c-07bc-4b19-b9d5-8ed7c57575c0",
+              "type": "sentence",
+              "text": "あはは、小さなカップのはずが、たっぷり飲めるサイズになったんだ！",
+              "duration_sec": 4.1428125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "笑いを共有しながら出来事への理解を示す反応",
+              "topic": "大きくなったコーヒーカップ",
+              "discourse_group": "カップの大きさへの反応",
+              "audio": {
+                "key": "a57adb6bf059e2e016f8128fb13f98362c060ffe67847ee05e4a1d49c778eb1c",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "39068c113870024d48f9525e",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 4.1428125
+              }
+            },
+            {
+              "id": "3397fcf1-fd05-4ee7-a62e-c6f03b52b87c",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "78174557-3736-4f09-a898-a100730c63ca",
+              "type": "sentence",
+              "text": "お友達のひと言も絶妙だね。",
+              "duration_sec": 2.0398125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.08,
+                "pitch": 1.08,
+                "emphasis": 1.3,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "友人の発言への肯定的評価",
+              "topic": "友人のユーモア",
+              "discourse_group": "友人のひと言への評価",
+              "audio": {
+                "key": "652c959c89783881ca182c700360c578df938636fdff51d8e8f6ed635f2aee88",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "a2fa3a8cb85eaa79609624bd",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.0398125
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 5.9,
+              "duration_sec": 0.6,
+              "reason": "「お友達のひと言も絶妙だね」の評価部分に合わせ、友人のユーモアへの肯定を示す。時刻は暫定。",
+              "id": "21889f93-ea1a-4585-856c-491a4e0448d5"
+            }
+          ]
+        },
+        {
+          "id": "turn_005",
+          "speaker": "user",
+          "text": "そうなの！でも、その友達のカップは取っ手が小さすぎて、指が入らないの。お互いのを見て、また笑っちゃった。焼き上がったら二人で使ってみようって話してるんだ。"
+        },
+        {
+          "id": "turn_006",
+          "speaker": "robot",
+          "intention": "",
+          "response_timing": {
+            "silence_hold_sec": 0.6,
+            "additional_delay_sec": 0.3,
+            "reason": ""
+          },
+          "segments": [
+            {
+              "id": "be6c6c39-39bd-4a21-a01b-abc4c366a0f4",
+              "type": "sentence",
+              "text": "そっちは指が入らない取っ手だったんだ！",
+              "duration_sec": 2.6273125,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "対照的な出来事への理解と驚きを示す反応",
+              "topic": "友人のカップの小さな取っ手",
+              "discourse_group": "取っ手への反応",
+              "audio": {
+                "key": "8b2d67ca8648727def045bfa7fbd1d509900a0d8be198030ee4c7d8996085306",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "7b158234b28a725ea44e4019",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 2.6273125
+              }
+            },
+            {
+              "id": "e93895ec-c25e-4b03-95e5-1c68cb386f29",
+              "type": "pause",
+              "duration_sec": 0.55
+            },
+            {
+              "id": "23cce876-5b5a-4314-91a1-4c2d24c8e8c6",
+              "type": "sentence",
+              "text": "二人で使ったら、作っていたときの笑いまでよみがえりそう。",
+              "duration_sec": 3.6960625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.06,
+                "pitch": 1.08,
+                "emphasis": 1.28,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "今後の使用場面を想像して楽しさを共有する",
+              "topic": "二人でカップを使う楽しみ",
+              "discourse_group": "思い出がよみがえる場面の想像",
+              "audio": {
+                "key": "bd554e83c1aeb5a968de5d4ea43ea93757d86a23c5c486a55f24d99757ae5ea4",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "bcb31c928cabb43532f29369",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 3.6960625
+              }
+            },
+            {
+              "id": "4852742e-bfdc-4099-83ff-eef535f30c05",
+              "type": "pause",
+              "duration_sec": 0.45
+            },
+            {
+              "id": "aaedf113-dc7e-4aa7-8fe4-467ff6ae6fba",
+              "type": "sentence",
+              "text": "焼き上がりが楽しみだね！",
+              "duration_sec": 1.4395625,
+              "voice": {
+                "volume": 1.3,
+                "rate": 1.1,
+                "pitch": 1.1,
+                "emphasis": 1.4,
+                "joy": 0.4,
+                "anger": 0.0,
+                "sadness": 0.0
+              },
+              "source_segment_ids": [],
+              "communicative_function": "完成への期待を共有する",
+              "topic": "カップの焼き上がり",
+              "discourse_group": "完成への期待",
+              "audio": {
+                "key": "2c99064b4612d431b7b3c04943f8cae96cdb0c78142fcf1bad85ef7d8cc565ae",
+                "engine": "aitalk",
+                "target": "robot",
+                "remote_audio_id": "b235b4236583a75fb77076e3",
+                "remote_endpoint": "http://192.168.0.168:15003/play",
+                "duration_sec": 1.4395625
+              }
+            }
+          ],
+          "behaviors": [
+            {
+              "type": "nod",
+              "strength": "small_one",
+              "start_sec": 8.0,
+              "duration_sec": 0.6,
+              "reason": "「焼き上がりが楽しみだね！」に合わせ、二人のカップの完成への期待を共有する。会話終了を示す動作ではなく、肯定が主目的。時刻は暫定。",
+              "id": "f4a7f250-76c5-47a7-9719-ee74506387fc"
+            }
+          ]
+        }
+      ],
+      "interaction_context": {
+        "person": "",
+        "state": "",
+        "situation": "",
+        "task": "",
+        "relationship": ""
+      }
+    }
+  },
+  "run_state_at_answer": "finished",
+  "response_mode": "robot_experience",
+  "questions": [
+    {
+      "id": "liking",
+      "text": "今の話し方はどのくらい好みですか",
+      "scale_min": 1,
+      "scale_max": 7,
+      "low_label": "全く好ましくない",
+      "high_label": "非常に好ましい"
+    }
+  ],
+  "answers": {
+    "liking": {
+      "score": 6,
+      "reason": "テンションを高くして楽しそうに話してくれてよかったです。こちらの話に対してしっかりと感想を述べつつ、話を広げながら会話してくれたのがよかったです。"
+    }
+  },
+  "method": "free"
+}
